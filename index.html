@@ -18,8 +18,9 @@
       --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
       --emerald: #34d399;
       --emerald-glow: rgba(52, 211, 153, 0.35);
-      --amber: #fbbf24;
-      --amber-glow: rgba(251, 191, 36, 0.32);
+      --teal: #2dd4bf;
+      --teal-dark: #0d9488;
+      --teal-glow: rgba(45, 212, 191, 0.32);
       --blue: #60a5fa;
       --red: #f87171;
       --text: #f8fafc;
@@ -42,24 +43,24 @@
       position: relative;
     }
 
-    /* Ambient Flowing Liquid Orbs Background */
+    /* Ambient Flowing Liquid Orbs Background (Emerald & Teal) */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       overflow: hidden;
-      background: linear-gradient(160deg, #040d0a 0%, #071e15 45%, #0c1712 100%);
+      background: linear-gradient(160deg, #040d0a 0%, #071e15 45%, #061918 100%);
     }
     .orb {
       position: absolute;
       border-radius: 50%;
       filter: blur(70px);
-      opacity: 0.55;
+      opacity: 0.52;
       animation: float 14s ease-in-out infinite alternate;
     }
     .orb-1 { width: 280px; height: 280px; background: #10b981; top: -60px; left: -60px; }
-    .orb-2 { width: 260px; height: 260px; background: #d97706; bottom: 80px; right: -80px; animation-delay: -5s; opacity: 0.38; }
-    .orb-3 { width: 220px; height: 220px; background: #0d9488; top: 42%; left: 35%; animation-delay: -9s; opacity: 0.35; }
+    .orb-2 { width: 260px; height: 260px; background: #0d9488; bottom: 80px; right: -80px; animation-delay: -5s; opacity: 0.42; }
+    .orb-3 { width: 220px; height: 220px; background: #0f766e; top: 42%; left: 35%; animation-delay: -9s; opacity: 0.35; }
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(28px, 34px) scale(1.12); }
@@ -107,8 +108,8 @@
       box-shadow: var(--glass-highlight);
     }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
-    .status.offline { background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
-    .status.offline .status-dot { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+    .status.offline { background: rgba(45, 212, 191, 0.18); border-color: rgba(45, 212, 191, 0.45); color: #99f6e4; }
+    .status.offline .status-dot { background: var(--teal); box-shadow: 0 0 10px var(--teal); }
 
     /* Stats */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 12px 0; }
@@ -157,13 +158,13 @@
 
     .edit-banner {
       margin: 8px 12px 0; padding: 10px 14px; border-radius: 16px;
-      background: rgba(251, 191, 36, 0.18); border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a; font-size: 0.8rem; font-weight: 700;
+      background: rgba(45, 212, 191, 0.18); border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #99f6e4; font-size: 0.8rem; font-weight: 700;
       display: flex; justify-content: space-between; align-items: center;
       backdrop-filter: blur(14px);
     }
     .edit-banner button {
-      background: rgba(251, 191, 36, 0.9); color: #1c1917; border: none;
+      background: rgba(45, 212, 191, 0.9); color: #042f2e; border: none;
       border-radius: 9px; padding: 5px 12px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
     }
 
@@ -203,10 +204,10 @@
       box-shadow: var(--glass-highlight);
     }
     .qty-box.dine { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.35); }
-    .qty-box.parcel { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.35); }
+    .qty-box.parcel { background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.42); }
     .qty-label { font-size: 0.64rem; font-weight: 700; margin-bottom: 6px; text-align: center; text-transform: uppercase; letter-spacing: 0.4px; }
     .qty-box.dine .qty-label { color: #a7f3d0; }
-    .qty-box.parcel .qty-label { color: #fde68a; }
+    .qty-box.parcel .qty-label { color: #99f6e4; }
     .qty-ctrl {
       display: flex; align-items: center; justify-content: space-between;
       background: rgba(0, 0, 0, 0.25); border-radius: 11px; padding: 3px;
@@ -218,7 +219,7 @@
     }
     .qty-btn:active { transform: scale(0.92); }
     .qty-box.dine .qty-btn { background: linear-gradient(135deg, #10b981, #059669); }
-    .qty-box.parcel .qty-btn { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .qty-box.parcel .qty-btn { background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #042f2e; }
     .qty-val { font-weight: 800; font-size: 1rem; min-width: 24px; text-align: center; color: #fff; }
 
     /* Floating Liquid Bottom Bar */
@@ -263,7 +264,7 @@
       font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 5px;
     }
     .badge { font-size: 0.62rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); }
-    .badge.parcel { background: rgba(245, 158, 11, 0.25); color: #fde68a; }
+    .badge.parcel { background: rgba(45, 212, 191, 0.25); color: #99f6e4; }
     .badge.dine { background: rgba(16, 185, 129, 0.25); color: #a7f3d0; }
     .badge.mixed { background: rgba(59, 130, 246, 0.25); color: #bfdbfe; }
     .badge.cash { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; }
@@ -280,7 +281,7 @@
       flex: 1; padding: 8px; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
       font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
-    .act-btn.edit { background: rgba(59, 130, 246, 0.22); color: #bfdbfe; }
+    .act-btn.edit { background: rgba(45, 212, 191, 0.22); color: #99f6e4; }
     .act-btn.del { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
 
     /* Expense Form */
@@ -703,7 +704,7 @@
         ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
         <div class="order-foot">
           <span>₹${o.total}${o.parcel_charge > 0 ? ` <small style="font-weight:500;opacity:0.75;">(incl. ₹${o.parcel_charge} parcel)</small>` : ""}</span>
-          <span style="font-size:0.7rem;color:${o.synced ? '#34d399' : '#fbbf24'};">${o.synced ? 'Cloud' : 'Local'}</span>
+          <span style="font-size:0.7rem;color:${o.synced ? '#34d399' : '#2dd4bf'};">${o.synced ? 'Cloud' : 'Local'}</span>
         </div>
         <div class="action-row">
           <button class="act-btn edit" onclick="editOrder(${idx})">✏️ Edit</button>
