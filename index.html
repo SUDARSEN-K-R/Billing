@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mom's MoMo — Billing</title>
+  <title>Mom's MoMo — Smart POS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --green: #16a34a;
@@ -15,10 +16,13 @@
       --green-soft: #dcfce7;
       --amber: #d97706;
       --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
       --dark: #0f172a;
       --slate: #475569;
-      --muted: #94a3b8;
-      --card: rgba(255, 255, 255, 0.92);
+      --card: rgba(255, 255, 255, 0.94);
       --border: rgba(226, 232, 240, 0.9);
       --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.14);
     }
@@ -29,11 +33,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Premium Cafe Wallpaper Background */
     body {
       margin: 0;
       color: var(--dark);
-      padding-bottom: 110px;
+      padding-bottom: 125px;
       min-height: 100vh;
       background-color: #0b2217;
       background-image:
@@ -45,7 +48,6 @@
       background-attachment: fixed;
     }
 
-    /* Premium Header */
     header {
       background: linear-gradient(135deg, rgba(20, 83, 45, 0.92) 0%, rgba(22, 163, 74, 0.88) 100%);
       backdrop-filter: blur(12px);
@@ -54,494 +56,188 @@
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
       box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.45);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .header-top { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .logo-badge {
-      width: 42px;
-      height: 42px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
+      width: 42px; height: 42px; background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35); border-radius: 13px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
     }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-
-    .brand small {
-      font-size: 0.72rem;
-      opacity: 0.88;
-      font-weight: 500;
-      display: block;
-    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
+    .brand small { font-size: 0.72rem; opacity: 0.9; font-weight: 500; display: block; }
 
     .status {
-      font-size: 0.7rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 5px 10px;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      font-size: 0.7rem; font-weight: 700; background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3); padding: 5px 10px; border-radius: 99px;
+      display: flex; align-items: center; gap: 5px;
     }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .status.offline .status-dot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-    }
-
-    .status.offline .status-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 8px #fbbf24;
-    }
-
-    /* Floating Stats */
     .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 0 14px;
-      margin-top: -16px;
-      position: relative;
-      z-index: 25;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding: 0 14px; margin-top: -16px; position: relative; z-index: 25;
     }
-
     .stat-card {
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      padding: 12px 8px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: var(--card); backdrop-filter: blur(10px); padding: 11px 8px;
+      border-radius: 16px; text-align: center; box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.9);
     }
+    .stat-card small { color: var(--slate); font-size: 0.64rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-card strong { font-size: 1.1rem; font-weight: 800; color: var(--green-dark); }
 
-    .stat-card small {
-      color: var(--slate);
-      font-size: 0.66rem;
-      font-weight: 700;
-      display: block;
-      margin-bottom: 2px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .stat-card strong {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--green-dark);
-    }
-
-    /* Main 3 Tabs */
-    .tabs-wrap {
-      padding: 14px 14px 6px;
-    }
-
+    .tabs-wrap { padding: 14px 12px 6px; }
     .tabs {
-      display: flex;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(10px);
-      padding: 4px;
-      border-radius: 14px;
-      gap: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(10px);
+      padding: 4px; border-radius: 14px; gap: 4px; border: 1px solid rgba(255,255,255,0.14);
     }
-
     .tab {
-      flex: 1;
-      padding: 10px 6px;
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 9px 4px; border: none; background: transparent; color: #e2e8f0;
+      border-radius: 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
+    .tab.active { background: #fff; color: var(--green-dark); box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
 
-    .tab.active {
-      background: #ffffff;
-      color: var(--green-dark);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-    }
-
-    /* Category Filter Pills */
-    .filters {
-      display: flex;
-      gap: 8px;
-      padding: 8px 14px 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .filters { display: flex; gap: 8px; padding: 8px 14px 4px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
-
     .pill {
-      padding: 7px 14px;
-      border-radius: 99px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      color: #f8fafc;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.14); color: #f8fafc; font-size: 0.76rem;
+      font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: #fff; color: var(--dark); border-color: #fff; }
+
+    .edit-banner {
+      margin: 8px 14px 0; background: #fef3c7; color: #92400e; padding: 10px 12px;
+      border-radius: 12px; font-size: 0.8rem; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .edit-banner button {
+      background: #92400e; color: #fff; border: none; border-radius: 8px;
+      padding: 5px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
 
-    .pill.active {
-      background: #ffffff;
-      color: var(--dark);
-      border-color: #ffffff;
-    }
-
-    /* Section & Menu Cards */
-    .section-title {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #bbf7d0;
-      margin: 14px 14px 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-    }
-
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 0 14px;
-    }
-
+    .section-title { font-size: 0.75rem; font-weight: 800; color: #bbf7d0; margin: 14px 14px 8px; text-transform: uppercase; letter-spacing: 0.9px; }
+    .menu-list { display: flex; flex-direction: column; gap: 10px; padding: 0 14px; }
     .item-card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      background: var(--card); border-radius: 18px; padding: 14px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
     }
-
-    .item-card.has-qty {
-      border: 2px solid #22c55e;
-      background: rgba(240, 253, 244, 0.97);
-    }
-
-    .item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .item-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .diet-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      border: 1.5px solid #16a34a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .diet-dot::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #16a34a;
-    }
+    .item-card.has-qty { border: 2px solid #22c55e; background: rgba(240, 253, 244, 0.97); }
+    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .item-name-wrap { display: flex; align-items: center; gap: 8px; }
+    .diet-dot { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #16a34a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .diet-dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #16a34a; }
     .diet-dot.nonveg { border-color: #dc2626; }
     .diet-dot.nonveg::after { background: #dc2626; }
+    .item-name { font-weight: 700; font-size: 0.94rem; }
+    .item-price { background: #f1f5f9; padding: 4px 10px; border-radius: 8px; font-size: 0.84rem; font-weight: 800; }
 
-    .item-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--dark);
-    }
-
-    .item-price {
-      background: #f1f5f9;
-      color: var(--dark);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 800;
-    }
-
-    .split-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .qty-box {
-      border-radius: 12px;
-      padding: 8px;
-    }
-
-    .qty-box.dine {
-      background: var(--green-soft);
-      border: 1px solid #bbf7d0;
-    }
-
-    .qty-box.parcel {
-      background: var(--amber-soft);
-      border: 1px solid #fde68a;
-    }
-
-    .qty-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
+    .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .qty-box { border-radius: 12px; padding: 8px; }
+    .qty-box.dine { background: var(--green-soft); border: 1px solid #bbf7d0; }
+    .qty-box.parcel { background: var(--amber-soft); border: 1px solid #fde68a; }
+    .qty-label { font-size: 0.66rem; font-weight: 700; margin-bottom: 6px; text-align: center; text-transform: uppercase; }
     .qty-box.dine .qty-label { color: #166534; }
     .qty-box.parcel .qty-label { color: #92400e; }
-
-    .qty-ctrl {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.78);
-      border-radius: 9px;
-      padding: 3px;
-    }
-
-    .qty-btn {
-      width: 34px;
-      height: 34px;
-      border: none;
-      color: #fff;
-      font-size: 1.2rem;
-      font-weight: 700;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.1s ease;
-    }
-
-    .qty-btn:active { transform: scale(0.92); }
+    .qty-ctrl { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.8); border-radius: 9px; padding: 3px; }
+    .qty-btn { width: 34px; height: 34px; border: none; color: #fff; font-size: 1.2rem; font-weight: 700; border-radius: 8px; cursor: pointer; }
     .qty-box.dine .qty-btn { background: var(--green); }
     .qty-box.parcel .qty-btn { background: var(--amber); }
+    .qty-val { font-weight: 800; font-size: 1rem; min-width: 24px; text-align: center; }
 
-    .qty-val {
-      font-weight: 800;
-      font-size: 1rem;
-      min-width: 24px;
-      text-align: center;
-    }
-
-    /* Floating Glass Bottom Bar */
-    .bottom-bar-wrap {
-      position: fixed;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 30;
-    }
-
+    /* Bottom Bar with Payment Mode */
+    .bottom-bar-wrap { position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 30; }
     .bottom-bar {
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(14px);
-      color: #fff;
-      padding: 12px 14px 12px 18px;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(14px); color: #fff;
+      padding: 10px 12px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     }
-
-    .total-box small {
-      display: block;
-      font-size: 0.72rem;
-      color: #cbd5e1;
-      font-weight: 500;
+    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .pay-btn {
+      padding: 7px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); color: #cbd5e1; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-
-    .total-box strong {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #4ade80;
-    }
-
+    .pay-btn.active { background: #22c55e; color: #052e16; border-color: #22c55e; }
+    .pay-btn.upi.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .total-box small { display: block; font-size: 0.7rem; color: #cbd5e1; }
+    .total-box strong { font-size: 1.3rem; font-weight: 800; color: #4ade80; }
     .save-btn {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #fff;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 14px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
-      transition: transform 0.15s ease;
+      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: none;
+      padding: 12px 20px; border-radius: 12px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
     }
+    .save-btn:disabled { background: #475569; color: #94a3b8; }
 
-    .save-btn:active { transform: scale(0.96); }
-
-    .save-btn:disabled {
-      background: #475569;
-      color: #94a3b8;
-      box-shadow: none;
-    }
-
-    /* History & Report Cards */
     .panel { padding: 8px 14px 24px; }
-
-    .order-card, .report-card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      padding: 14px;
-      border-radius: 16px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+    .card {
+      background: var(--card); padding: 14px; border-radius: 16px;
+      margin-bottom: 10px; box-shadow: var(--shadow); border: 1px solid var(--border);
     }
-
-    .report-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .report-mini {
-      background: #f1f5f9;
-      padding: 10px 6px;
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .report-mini small {
-      display: block;
-      font-size: 0.65rem;
-      color: var(--slate);
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .report-mini strong {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--green-dark);
-    }
-
     .order-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #cbd5e1;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 800; font-size: 0.9rem; margin-bottom: 8px;
+      padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1;
     }
-
-    .time-pill {
-      display: inline-block;
-      background: #e2e8f0;
-      color: #334155;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-left: 6px;
-    }
-
-    .badge {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 99px;
-      text-transform: uppercase;
-    }
-
+    .time-pill { display: inline-block; background: #e2e8f0; color: #334155; font-size: 0.66rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-left: 4px; }
+    .badge { font-size: 0.64rem; font-weight: 800; padding: 3px 7px; border-radius: 99px; text-transform: uppercase; }
     .badge.parcel { background: var(--amber-soft); color: #92400e; }
     .badge.dine { background: var(--green-soft); color: #166534; }
-    .badge.mixed { background: #dbeafe; color: #1e40af; }
-
-    .item-line {
-      display: flex;
-      justify-content: space-between;
-      color: var(--slate);
-      font-size: 0.84rem;
-      margin: 4px 0;
-      font-weight: 500;
-    }
-
+    .badge.mixed { background: var(--blue-soft); color: #1e40af; }
+    .badge.cash { background: #dcfce7; color: #166534; }
+    .badge.upi { background: #dbeafe; color: #1e40af; }
+    .item-line { display: flex; justify-content: space-between; color: var(--slate); font-size: 0.82rem; margin: 4px 0; }
     .order-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-weight: 800; font-size: 0.88rem;
+    }
+    .action-row { display: flex; gap: 6px; margin-top: 8px; }
+    .act-btn {
+      flex: 1; padding: 7px; border: none; border-radius: 8px;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .act-btn.edit { background: var(--blue-soft); color: #1e40af; }
+    .act-btn.del { background: var(--red-soft); color: var(--red); }
+
+    /* Expense Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .inp {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
+      font-size: 0.88rem; font-weight: 600; background: #fff;
+    }
+    .primary-btn {
+      width: 100%; margin-top: 10px; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;
+      font-size: 0.9rem; font-weight: 800; cursor: pointer;
+    }
+    .pdf-btn {
+      width: 100%; margin-bottom: 10px; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+      font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2);
     }
 
-    .sync-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .sync-tag.ok { background: var(--green-soft); color: #166534; }
-    .sync-tag.off { background: var(--amber-soft); color: #92400e; }
+    .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .report-mini { background: #f1f5f9; padding: 10px 8px; border-radius: 12px; text-align: center; }
+    .report-mini small { display: block; font-size: 0.65rem; color: var(--slate); font-weight: 700; text-transform: uppercase; }
+    .report-mini strong { font-size: 1.05rem; font-weight: 800; color: var(--dark); }
+    .report-mini.profit strong { color: var(--green-dark); }
+    .report-mini.loss strong { color: var(--red); }
+
+    table.item-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.78rem; }
+    table.item-tbl th, table.item-tbl td { padding: 7px 4px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    table.item-tbl th { color: var(--slate); font-size: 0.68rem; text-transform: uppercase; }
+    table.item-tbl td:last-child, table.item-tbl th:last-child { text-align: right; }
 
     .empty-box {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      text-align: center;
-      padding: 36px 20px;
-      font-weight: 600;
+      background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px; text-align: center; padding: 32px 16px; font-weight: 600; font-size: 0.88rem;
     }
-
     .hidden { display: none; }
   </style>
 </head>
@@ -562,19 +258,25 @@
 
 <div class="stats">
   <div class="stat-card"><small>Next Order</small><strong id="nextOrderNo">#1</strong></div>
-  <div class="stat-card"><small>Orders</small><strong id="todayOrders">0</strong></div>
-  <div class="stat-card"><small>Sales</small><strong id="todaySales">₹0</strong></div>
+  <div class="stat-card"><small>Today Sales</small><strong id="todaySales">₹0</strong></div>
+  <div class="stat-card"><small>Net Profit</small><strong id="todayProfit">₹0</strong></div>
 </div>
 
 <div class="tabs-wrap">
   <div class="tabs">
     <button class="tab active" id="tabBilling" onclick="switchView('billing')">🧾 Bill</button>
     <button class="tab" id="tabHistory" onclick="switchView('history')">🕒 History</button>
+    <button class="tab" id="tabExpenses" onclick="switchView('expenses')">💸 Expense</button>
     <button class="tab" id="tabReports" onclick="switchView('reports')">📊 Reports</button>
   </div>
 </div>
 
+<!-- BILLING VIEW -->
 <div id="billingView">
+  <div id="editBanner" class="edit-banner hidden">
+    <span id="editBannerText">Editing Order #1</span>
+    <button onclick="cancelEdit()">Cancel</button>
+  </div>
   <div class="filters">
     <button class="pill active" onclick="setFilter('All', this)">All Items</button>
     <button class="pill" onclick="setFilter('Veg', this)">🟢 Veg</button>
@@ -584,24 +286,60 @@
   <div id="menuContainer"></div>
 </div>
 
+<!-- HISTORY VIEW -->
 <div id="historyView" class="panel hidden"></div>
 
+<!-- EXPENSES VIEW -->
+<div id="expensesView" class="panel hidden">
+  <div class="card">
+    <div style="font-weight:800;font-size:0.95rem;">Add Daily Expense</div>
+    <div class="form-grid">
+      <input type="text" id="expTitle" class="inp" placeholder="Item (Gas, Oil, Veg...)" />
+      <input type="number" id="expAmount" class="inp" placeholder="Amount (₹)" min="1" />
+    </div>
+    <div class="form-grid">
+      <select id="expCat" class="inp">
+        <option value="Raw Materials">Raw Materials</option>
+        <option value="Gas / Fuel">Gas / Fuel</option>
+        <option value="Disposables">Disposables</option>
+        <option value="Staff / Tea">Staff / Tea</option>
+        <option value="Other">Other</option>
+      </select>
+      <select id="expPay" class="inp">
+        <option value="Cash">💵 Cash</option>
+        <option value="UPI">📱 UPI</option>
+      </select>
+    </div>
+    <button class="primary-btn" onclick="addExpense()">+ Save Expense</button>
+  </div>
+  <div id="expenseList"></div>
+</div>
+
+<!-- REPORTS VIEW -->
 <div id="reportsView" class="panel hidden">
-  <div class="filters" style="padding: 4px 0 12px;">
+  <div class="filters" style="padding: 4px 0 10px;">
     <button class="pill active" onclick="setReportPeriod('daily', this)">Daily</button>
     <button class="pill" onclick="setReportPeriod('weekly', this)">Weekly</button>
     <button class="pill" onclick="setReportPeriod('monthly', this)">Monthly</button>
   </div>
+  <button class="pdf-btn" onclick="downloadPDF()">📄 Download PDF Report</button>
   <div id="reportContent"></div>
 </div>
 
+<!-- BOTTOM BAR -->
 <div class="bottom-bar-wrap" id="bottomBar">
   <div class="bottom-bar">
-    <div class="total-box">
-      <small id="cartSummary">0 Dine-In • 0 Parcel</small>
-      <strong id="grandTotal">₹0</strong>
+    <div class="pay-row">
+      <button class="pay-btn active" id="payCash" onclick="setPayMode('Cash')">💵 Cash</button>
+      <button class="pay-btn upi" id="payUpi" onclick="setPayMode('UPI')">📱 UPI / GPay</button>
     </div>
-    <button class="save-btn" id="saveBtn" onclick="saveOrder()" disabled>Save Order →</button>
+    <div class="bar-main">
+      <div class="total-box">
+        <small id="cartSummary">0 Dine-In • 0 Parcel</small>
+        <strong id="grandTotal">₹0</strong>
+      </div>
+      <button class="save-btn" id="saveBtn" onclick="saveOrder()" disabled>Save Order →</button>
+    </div>
   </div>
 </div>
 
@@ -624,33 +362,36 @@
   const PARCEL_CHARGE_PER_PLATE = 5;
   let cart = {};
   let activeFilter = "All";
+  let payMode = "Cash";
+  let editingOrderIndex = null;
   let reportPeriod = "daily";
+  let lastReportData = null;
 
   function getTodayStr() {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
-
   const todayStr = getTodayStr();
   document.getElementById("todayDateLabel").innerText = new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
 
-  function getOrders() {
-    return JSON.parse(localStorage.getItem("moms_momo_orders") || "[]");
-  }
-
-  function saveOrdersLocal(orders) {
-    localStorage.setItem("moms_momo_orders", JSON.stringify(orders));
-  }
+  function getOrders() { return JSON.parse(localStorage.getItem("moms_momo_orders") || "[]"); }
+  function saveOrdersLocal(list) { localStorage.setItem("moms_momo_orders", JSON.stringify(list)); }
+  function getExpenses() { return JSON.parse(localStorage.getItem("moms_momo_expenses") || "[]"); }
+  function saveExpensesLocal(list) { localStorage.setItem("moms_momo_expenses", JSON.stringify(list)); }
 
   function updateStats() {
     const todayOrders = getOrders().filter(o => o.date === todayStr);
-    const totalSales = todayOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+    const todaySales = todayOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+    const todayExp = getExpenses().filter(e => e.date === todayStr).reduce((s, e) => s + Number(e.amount || 0), 0);
     document.getElementById("nextOrderNo").innerText = "#" + (todayOrders.length + 1);
-    document.getElementById("todayOrders").innerText = todayOrders.length;
-    document.getElementById("todaySales").innerText = "₹" + totalSales;
+    document.getElementById("todaySales").innerText = "₹" + todaySales;
+    document.getElementById("todayProfit").innerText = "₹" + (todaySales - todayExp);
+  }
+
+  function setPayMode(mode) {
+    payMode = mode;
+    document.getElementById("payCash").classList.toggle("active", mode === "Cash");
+    document.getElementById("payUpi").classList.toggle("active", mode === "UPI");
   }
 
   function setFilter(cat, btn) {
@@ -733,7 +474,9 @@
     const extra = parcelCharge > 0 ? ` (+₹${parcelCharge})` : "";
     document.getElementById("cartSummary").innerText = `${dineCount} Dine-In • ${parcelCount} Parcel${extra}`;
     document.getElementById("grandTotal").innerText = `₹${total}`;
-    document.getElementById("saveBtn").disabled = totalItems === 0;
+    const btn = document.getElementById("saveBtn");
+    btn.disabled = totalItems === 0;
+    btn.innerText = editingOrderIndex !== null ? "Update Order ✓" : "Save Order →";
   }
 
   function speakTamil(orderNo, total) {
@@ -749,11 +492,6 @@
     if (totalItems === 0) return;
 
     const orders = getOrders();
-    const todayOrders = orders.filter(o => o.date === todayStr);
-    const orderNo = todayOrders.length + 1;
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
-
     const itemsList = [];
     for (const [id, entry] of Object.entries(cart)) {
       const m = MENU.find(x => x.id === id);
@@ -761,16 +499,31 @@
       if (entry.parcel > 0) itemsList.push({ name: m.name, type: "Parcel", qty: entry.parcel, price: m.price });
     }
 
+    if (editingOrderIndex !== null) {
+      const existing = orders[editingOrderIndex];
+      existing.order_type = orderType;
+      existing.items = itemsList;
+      existing.subtotal = subtotal;
+      existing.parcel_charge = parcelCharge;
+      existing.total = total;
+      existing.payment_mode = payMode;
+      saveOrdersLocal(orders);
+      const editedNo = existing.order_no;
+      cancelEdit();
+      updateStats();
+      alert(`Order #${editedNo} updated! Total: ₹${total}`);
+      return;
+    }
+
+    const todayOrders = orders.filter(o => o.date === todayStr);
+    const orderNo = todayOrders.length + 1;
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+
     const newOrder = {
-      order_no: orderNo,
-      date: todayStr,
-      time: timeStr,
-      order_type: orderType,
-      items: itemsList,
-      subtotal,
-      parcel_charge: parcelCharge,
-      total,
-      synced: false
+      order_no: orderNo, date: todayStr, time: timeStr,
+      order_type: orderType, payment_mode: payMode,
+      items: itemsList, subtotal, parcel_charge: parcelCharge, total, synced: false
     };
 
     if (db && navigator.onLine) {
@@ -778,7 +531,7 @@
         order_no: newOrder.order_no,
         order_date: newOrder.date,
         order_time: newOrder.time,
-        order_type: newOrder.order_type,
+        order_type: `${newOrder.order_type} (${newOrder.payment_mode})`,
         items: newOrder.items,
         subtotal: newOrder.subtotal,
         parcel_charge: newOrder.parcel_charge,
@@ -795,49 +548,136 @@
     renderMenu();
     updateTotal();
     updateStats();
-    alert(`Order #${orderNo} saved at ${timeStr}! Total: ₹${total}`);
+    alert(`Order #${orderNo} saved (${payMode})! Total: ₹${total}`);
   }
 
-  function switchView(view) {
-    document.getElementById("billingView").classList.toggle("hidden", view !== "billing");
-    document.getElementById("bottomBar").classList.toggle("hidden", view !== "billing");
-    document.getElementById("historyView").classList.toggle("hidden", view !== "history");
-    document.getElementById("reportsView").classList.toggle("hidden", view !== "reports");
+  function editOrder(idx) {
+    const orders = getOrders();
+    const o = orders[idx];
+    if (!o) return;
+    editingOrderIndex = idx;
+    cart = {};
+    o.items.forEach(it => {
+      const m = MENU.find(x => x.name === it.name);
+      if (!m) return;
+      if (!cart[m.id]) cart[m.id] = { dine: 0, parcel: 0 };
+      if ((it.type || o.order_type) === "Parcel") cart[m.id].parcel += it.qty;
+      else cart[m.id].dine += it.qty;
+    });
+    setPayMode(o.payment_mode === "UPI" ? "UPI" : "Cash");
+    document.getElementById("editBannerText").innerText = `Editing Order #${o.order_no}`;
+    document.getElementById("editBanner").classList.remove("hidden");
+    switchView("billing");
+    renderMenu();
+    updateTotal();
+  }
 
-    document.getElementById("tabBilling").classList.toggle("active", view === "billing");
-    document.getElementById("tabHistory").classList.toggle("active", view === "history");
-    document.getElementById("tabReports").classList.toggle("active", view === "reports");
+  function cancelEdit() {
+    editingOrderIndex = null;
+    cart = {};
+    document.getElementById("editBanner").classList.add("hidden");
+    renderMenu();
+    updateTotal();
+  }
 
-    if (view === "history") renderHistory();
-    if (view === "reports") renderReports();
+  function deleteOrder(idx) {
+    if (!confirm("Indha order-ai delete pannalama?")) return;
+    const orders = getOrders();
+    orders.splice(idx, 1);
+    saveOrdersLocal(orders);
+    updateStats();
+    renderHistory();
   }
 
   function renderHistory() {
-    const list = getOrders().filter(o => o.date === todayStr);
+    const all = getOrders();
+    const todayEntries = all.map((o, idx) => ({ o, idx })).filter(x => x.o.date === todayStr);
     const el = document.getElementById("historyView");
-    if (list.length === 0) {
-      el.innerHTML = `<div class="empty-box">🥟 Innaiku innum orders illa.<br><small style="opacity:0.8;">Bill tab-la order podunga!</small></div>`;
+    if (todayEntries.length === 0) {
+      el.innerHTML = `<div class="empty-box">🥟 Innaiku innum orders illa.</div>`;
       return;
     }
-    el.innerHTML = list.map(o => {
+    el.innerHTML = todayEntries.map(({ o, idx }) => {
+      const pm = o.payment_mode || "Cash";
       const badgeCls = o.order_type === "Parcel" ? "parcel" : (o.order_type === "Mixed" ? "mixed" : "dine");
       return `
-      <div class="order-card">
+      <div class="card">
         <div class="order-top">
-          <span>Order #${o.order_no}<span class="time-pill">🕒 ${o.time}</span></span>
-          <span class="badge ${badgeCls}">${o.order_type}</span>
+          <span>#${o.order_no}<span class="time-pill">🕒 ${o.time}</span></span>
+          <span>
+            <span class="badge ${pm === 'UPI' ? 'upi' : 'cash'}">${pm}</span>
+            <span class="badge ${badgeCls}">${o.order_type}</span>
+          </span>
         </div>
-        <div>
-          ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
-        </div>
+        ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
         <div class="order-foot">
           <span>₹${o.total}${o.parcel_charge > 0 ? ` <small style="font-weight:500;color:#64748b;">(incl. ₹${o.parcel_charge} parcel)</small>` : ""}</span>
-          <span class="sync-tag ${o.synced ? 'ok' : 'off'}">${o.synced ? 'Cloud Saved' : 'Offline Saved'}</span>
+          <span style="font-size:0.7rem;color:${o.synced ? '#166534' : '#92400e'};">${o.synced ? 'Cloud' : 'Local'}</span>
+        </div>
+        <div class="action-row">
+          <button class="act-btn edit" onclick="editOrder(${idx})">✏️ Edit</button>
+          <button class="act-btn del" onclick="deleteOrder(${idx})">🗑️ Delete</button>
         </div>
       </div>`;
     }).join("");
   }
 
+  /* EXPENSES */
+  function addExpense() {
+    const title = document.getElementById("expTitle").value.trim();
+    const amount = Number(document.getElementById("expAmount").value);
+    const cat = document.getElementById("expCat").value;
+    const pay = document.getElementById("expPay").value;
+    if (!title || !amount || amount <= 0) { alert("Expense name & amount enter pannunga!"); return; }
+    const list = getExpenses();
+    list.unshift({
+      date: todayStr,
+      time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true }),
+      title, amount, cat, pay
+    });
+    saveExpensesLocal(list);
+    document.getElementById("expTitle").value = "";
+    document.getElementById("expAmount").value = "";
+    updateStats();
+    renderExpenses();
+  }
+
+  function deleteExpense(idx) {
+    const list = getExpenses();
+    list.splice(idx, 1);
+    saveExpensesLocal(list);
+    updateStats();
+    renderExpenses();
+  }
+
+  function renderExpenses() {
+    const all = getExpenses();
+    const todayEntries = all.map((e, idx) => ({ e, idx })).filter(x => x.e.date === todayStr);
+    const total = todayEntries.reduce((s, x) => s + Number(x.e.amount), 0);
+    const el = document.getElementById("expenseList");
+    if (todayEntries.length === 0) {
+      el.innerHTML = `<div class="empty-box">💸 Innaiku expenses ethuvum add pannala.</div>`;
+      return;
+    }
+    el.innerHTML = `
+      <div class="card" style="display:flex;justify-content:space-between;font-weight:800;">
+        <span>Today Total Expense</span><span style="color:var(--red);">₹${total}</span>
+      </div>
+      ${todayEntries.map(({ e, idx }) => `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">${e.title}</div>
+            <small style="color:var(--slate);">${e.cat} • ${e.pay} • ${e.time}</small>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800;color:var(--red);">₹${e.amount}</div>
+            <button onclick="deleteExpense(${idx})" style="border:none;background:none;color:var(--slate);font-size:0.7rem;cursor:pointer;">Delete</button>
+          </div>
+        </div>`).join("")}
+    `;
+  }
+
+  /* REPORTS + ITEM-WISE + PDF */
   function setReportPeriod(period, btn) {
     reportPeriod = period;
     btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
@@ -845,69 +685,116 @@
     renderReports();
   }
 
-  async function renderReports() {
-    const el = document.getElementById("reportContent");
-    el.innerHTML = `<div class="empty-box">Loading ${reportPeriod} report...</div>`;
-
-    let allOrders = getOrders();
-    if (db && navigator.onLine) {
-      const { data, error } = await db.from("orders").select("*").order("created_at", { ascending: false }).limit(500);
-      if (!error && data && data.length > 0) {
-        allOrders = data.map(r => ({
-          order_no: r.order_no,
-          date: r.order_date,
-          time: r.order_time,
-          order_type: r.order_type,
-          items: r.items || [],
-          parcel_charge: Number(r.parcel_charge || 0),
-          total: Number(r.total || 0),
-          synced: true
-        }));
-      }
-    }
-
+  function inPeriod(dateStr, period) {
+    if (!dateStr) return false;
     const now = new Date();
-    const filtered = allOrders.filter(o => {
-      if (!o.date) return false;
-      const d = new Date(o.date + "T00:00:00");
-      if (reportPeriod === "daily") return o.date === todayStr;
-      if (reportPeriod === "weekly") {
-        const diffDays = (now - d) / (1000 * 60 * 60 * 24);
-        return diffDays >= 0 && diffDays < 7;
-      }
-      if (reportPeriod === "monthly") {
-        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-      }
-      return true;
+    const d = new Date(dateStr + "T00:00:00");
+    if (period === "daily") return dateStr === todayStr;
+    if (period === "weekly") { const diff = (now - d) / 86400000; return diff >= 0 && diff < 7; }
+    if (period === "monthly") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    return true;
+  }
+
+  function renderReports() {
+    const orders = getOrders().filter(o => inPeriod(o.date, reportPeriod));
+    const expenses = getExpenses().filter(e => inPeriod(e.date, reportPeriod));
+
+    const totalSales = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+    const cashSales = orders.filter(o => (o.payment_mode || "Cash") === "Cash").reduce((s, o) => s + Number(o.total || 0), 0);
+    const upiSales = orders.filter(o => o.payment_mode === "UPI").reduce((s, o) => s + Number(o.total || 0), 0);
+    const totalExp = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+    const profit = totalSales - totalExp;
+
+    // Item-wise breakdown
+    const itemMap = {};
+    orders.forEach(o => {
+      (o.items || []).forEach(it => {
+        if (!itemMap[it.name]) itemMap[it.name] = { name: it.name, dine: 0, parcel: 0, rev: 0 };
+        if ((it.type || o.order_type) === "Parcel") itemMap[it.name].parcel += Number(it.qty || 0);
+        else itemMap[it.name].dine += Number(it.qty || 0);
+        itemMap[it.name].rev += Number(it.qty || 0) * Number(it.price || 0);
+      });
     });
+    const itemRows = Object.values(itemMap).sort((a, b) => (b.dine + b.parcel) - (a.dine + a.parcel));
+    const label = reportPeriod === "daily" ? "Daily Report (Today)" : (reportPeriod === "weekly" ? "Weekly Report (Last 7 Days)" : "Monthly Report");
 
-    const totalSales = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-    const totalParcel = filtered.reduce((s, o) => s + Number(o.parcel_charge || 0), 0);
-    const label = reportPeriod === "daily" ? "Today's Report" : (reportPeriod === "weekly" ? "Last 7 Days" : "This Month");
+    lastReportData = { label, ordersCount: orders.length, totalSales, cashSales, upiSales, totalExp, profit, itemRows };
 
-    el.innerHTML = `
-      <div class="report-card">
-        <div style="font-weight:800;font-size:1rem;color:var(--dark);">${label}</div>
+    document.getElementById("reportContent").innerHTML = `
+      <div class="card">
+        <div style="font-weight:800;font-size:0.98rem;">${label}</div>
         <div class="report-grid">
-          <div class="report-mini"><small>Orders</small><strong>${filtered.length}</strong></div>
-          <div class="report-mini"><small>Sales</small><strong>₹${totalSales}</strong></div>
-          <div class="report-mini"><small>Parcel Fee</small><strong>₹${totalParcel}</strong></div>
+          <div class="report-mini"><small>Total Sales</small><strong>₹${totalSales}</strong></div>
+          <div class="report-mini"><small>Expenses</small><strong style="color:var(--red);">₹${totalExp}</strong></div>
+          <div class="report-mini"><small>💵 Cash</small><strong>₹${cashSales}</strong></div>
+          <div class="report-mini"><small>📱 UPI</small><strong>₹${upiSales}</strong></div>
+          <div class="report-mini"><small>Orders</small><strong>${orders.length}</strong></div>
+          <div class="report-mini ${profit >= 0 ? 'profit' : 'loss'}"><small>Net Profit</small><strong>₹${profit}</strong></div>
         </div>
       </div>
-      ${filtered.length === 0 ? `<div class="empty-box">No orders found for ${label.toLowerCase()}.</div>` :
-        filtered.map(o => `
-        <div class="order-card">
-          <div class="order-top">
-            <span>#${o.order_no} • ${o.date}<span class="time-pill">🕒 ${o.time || '--'}</span></span>
-            <span class="badge ${o.order_type === 'Parcel' ? 'parcel' : (o.order_type === 'Mixed' ? 'mixed' : 'dine')}">${o.order_type}</span>
-          </div>
-          <div style="font-size:0.82rem;color:var(--slate);margin-bottom:4px;">
-            ${o.items.map(i => `${i.name} × ${i.qty} (${i.type || o.order_type})`).join(", ")}
-          </div>
-          <div style="font-weight:800;color:var(--green-dark);">Total: ₹${o.total}</div>
-        </div>`).join("")
-      }
+      <div class="card">
+        <div style="font-weight:800;font-size:0.92rem;">Item-wise Sales Summary</div>
+        ${itemRows.length === 0 ? `<div style="color:var(--slate);font-size:0.82rem;margin-top:8px;">No item sales in this period.</div>` : `
+          <table class="item-tbl">
+            <thead><tr><th>Item</th><th>Dine</th><th>Pcl</th><th>Sales</th></tr></thead>
+            <tbody>
+              ${itemRows.map(r => `<tr><td><b>${r.name}</b></td><td>${r.dine}</td><td>${r.parcel}</td><td><b>₹${r.rev}</b></td></tr>`).join("")}
+            </tbody>
+          </table>`}
+      </div>
     `;
+  }
+
+  function downloadPDF() {
+    if (!lastReportData) renderReports();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const r = lastReportData;
+
+    doc.setFontSize(18);
+    doc.text("Mom's MoMo — Sales Report", 14, 18);
+    doc.setFontSize(11);
+    doc.text(`${r.label}   |   Date: ${todayStr}`, 14, 26);
+
+    doc.line(14, 30, 196, 30);
+    doc.setFontSize(12);
+    doc.text(`Total Orders : ${r.ordersCount}`, 14, 40);
+    doc.text(`Total Sales  : Rs. ${r.totalSales}`, 14, 48);
+    doc.text(`Cash Sales   : Rs. ${r.cashSales}`, 14, 56);
+    doc.text(`UPI Sales    : Rs. ${r.upiSales}`, 14, 64);
+    doc.text(`Expenses     : Rs. ${r.totalExp}`, 14, 72);
+    doc.text(`Net Profit   : Rs. ${r.profit}`, 14, 80);
+
+    doc.line(14, 86, 196, 86);
+    doc.setFontSize(13);
+    doc.text("Item-wise Breakdown", 14, 96);
+    doc.setFontSize(10);
+    let y = 104;
+    doc.text("Item Name", 14, y);
+    doc.text("Dine-In", 105, y);
+    doc.text("Parcel", 135, y);
+    doc.text("Amount", 165, y);
+    y += 6;
+    r.itemRows.forEach(row => {
+      doc.text(row.name, 14, y);
+      doc.text(String(row.dine), 110, y);
+      doc.text(String(row.parcel), 140, y);
+      doc.text(`Rs. ${row.rev}`, 165, y);
+      y += 7;
+    });
+
+    doc.save(`MomsMoMo_${reportPeriod}_${todayStr}.pdf`);
+  }
+
+  function switchView(view) {
+    ["billing", "history", "expenses", "reports"].forEach(v => {
+      document.getElementById(v + "View").classList.toggle("hidden", view !== v);
+      document.getElementById("tab" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("active", view === v);
+    });
+    document.getElementById("bottomBar").classList.toggle("hidden", view !== "billing");
+    if (view === "history") renderHistory();
+    if (view === "expenses") renderExpenses();
+    if (view === "reports") renderReports();
   }
 
   function updateNet() {
