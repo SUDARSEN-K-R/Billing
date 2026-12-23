@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mom's MoMo — Smart POS</title>
+  <title>Mom's MoMo — Liquid Glass POS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,20 +11,19 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --green-soft: #dcfce7;
-      --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
-      --blue: #2563eb;
-      --blue-soft: #dbeafe;
-      --dark: #0f172a;
-      --slate: #475569;
-      --card: rgba(255, 255, 255, 0.94);
-      --border: rgba(226, 232, 240, 0.9);
-      --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.14);
+      --glass-bg: rgba(255, 255, 255, 0.10);
+      --glass-bg-strong: rgba(255, 255, 255, 0.16);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 0 rgba(255, 255, 255, 0.06);
+      --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+      --emerald: #34d399;
+      --emerald-glow: rgba(52, 211, 153, 0.35);
+      --amber: #fbbf24;
+      --amber-glow: rgba(251, 191, 36, 0.32);
+      --blue: #60a5fa;
+      --red: #f87171;
+      --text: #f8fafc;
+      --text-muted: rgba(241, 245, 249, 0.72);
     }
 
     * {
@@ -35,221 +34,313 @@
 
     body {
       margin: 0;
-      color: var(--dark);
-      padding-bottom: 125px;
+      color: var(--text);
+      padding-bottom: 130px;
       min-height: 100vh;
-      background-color: #0b2217;
-      background-image:
-        radial-gradient(at 10% 10%, rgba(34, 197, 94, 0.28) 0px, transparent 48%),
-        radial-gradient(at 90% 20%, rgba(217, 119, 6, 0.20) 0px, transparent 45%),
-        radial-gradient(at 50% 80%, rgba(22, 163, 74, 0.22) 0px, transparent 55%),
-        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-      background-attachment: fixed;
+      background: #06130e;
+      overflow-x: hidden;
+      position: relative;
     }
 
+    /* Ambient Flowing Liquid Orbs Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(160deg, #040d0a 0%, #071e15 45%, #0c1712 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      animation: float 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 280px; height: 280px; background: #10b981; top: -60px; left: -60px; }
+    .orb-2 { width: 260px; height: 260px; background: #d97706; bottom: 80px; right: -80px; animation-delay: -5s; opacity: 0.38; }
+    .orb-3 { width: 220px; height: 220px; background: #0d9488; top: 42%; left: 35%; animation-delay: -9s; opacity: 0.35; }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 34px) scale(1.12); }
+    }
+
+    /* Liquid Glass Utility */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+    }
+
+    /* Header */
     header {
-      background: linear-gradient(135deg, rgba(20, 83, 45, 0.92) 0%, rgba(22, 163, 74, 0.88) 100%);
-      backdrop-filter: blur(12px);
-      color: #fff;
-      padding: 16px 16px 26px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.45);
+      margin: 12px 12px 0;
+      padding: 14px 16px;
+      border-radius: 24px;
       position: sticky;
-      top: 0;
+      top: 10px;
       z-index: 20;
     }
-
     .header-top { display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .logo-badge {
-      width: 42px; height: 42px; background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35); border-radius: 13px;
-      display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.35), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: var(--glass-highlight), 0 8px 20px rgba(16, 185, 129, 0.25);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
     }
     .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
-    .brand small { font-size: 0.72rem; opacity: 0.9; font-weight: 500; display: block; }
+    .brand small { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; display: block; }
 
     .status {
-      font-size: 0.7rem; font-weight: 700; background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.3); padding: 5px 10px; border-radius: 99px;
-      display: flex; align-items: center; gap: 5px;
+      font-size: 0.7rem; font-weight: 700;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+      padding: 6px 12px; border-radius: 99px;
+      display: flex; align-items: center; gap: 6px;
+      box-shadow: var(--glass-highlight);
     }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
-    .status.offline .status-dot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .status.offline { background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .status.offline .status-dot { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
 
-    .stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      padding: 0 14px; margin-top: -16px; position: relative; z-index: 25;
-    }
-    .stat-card {
-      background: var(--card); backdrop-filter: blur(10px); padding: 11px 8px;
-      border-radius: 16px; text-align: center; box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.9);
-    }
-    .stat-card small { color: var(--slate); font-size: 0.64rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.4px; }
-    .stat-card strong { font-size: 1.1rem; font-weight: 800; color: var(--green-dark); }
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 12px 0; }
+    .stat-card { padding: 12px 8px; border-radius: 20px; text-align: center; }
+    .stat-card small { color: var(--text-muted); font-size: 0.62rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.6px; }
+    .stat-card strong { font-size: 1.15rem; font-weight: 800; color: #ffffff; display: block; margin-top: 2px; }
+    .stat-card.accent strong { color: var(--emerald); text-shadow: 0 0 16px var(--emerald-glow); }
 
-    .tabs-wrap { padding: 14px 12px 6px; }
+    /* Liquid Segmented Tabs */
+    .tabs-wrap { padding: 12px 12px 4px; }
     .tabs {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(10px);
-      padding: 4px; border-radius: 14px; gap: 4px; border: 1px solid rgba(255,255,255,0.14);
+      padding: 5px; border-radius: 18px; gap: 4px;
     }
     .tab {
-      padding: 9px 4px; border: none; background: transparent; color: #e2e8f0;
-      border-radius: 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      padding: 10px 4px; border: none; background: transparent;
+      color: var(--text-muted); border-radius: 13px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      transition: all 0.25s ease;
     }
-    .tab.active { background: #fff; color: var(--green-dark); box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+    .tab.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: var(--glass-highlight), 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
 
-    .filters { display: flex; gap: 8px; padding: 8px 14px 4px; overflow-x: auto; scrollbar-width: none; }
+    /* Filter Pills */
+    .filters { display: flex; gap: 8px; padding: 8px 12px 4px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .pill {
-      padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.14); color: #f8fafc; font-size: 0.76rem;
-      font-weight: 700; white-space: nowrap; cursor: pointer;
+      padding: 7px 14px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-muted); font-size: 0.76rem; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
     }
-    .pill.active { background: #fff; color: var(--dark); border-color: #fff; }
+    .pill.active {
+      background: rgba(52, 211, 153, 0.25);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.25), var(--glass-highlight);
+    }
 
     .edit-banner {
-      margin: 8px 14px 0; background: #fef3c7; color: #92400e; padding: 10px 12px;
-      border-radius: 12px; font-size: 0.8rem; font-weight: 700;
+      margin: 8px 12px 0; padding: 10px 14px; border-radius: 16px;
+      background: rgba(251, 191, 36, 0.18); border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a; font-size: 0.8rem; font-weight: 700;
       display: flex; justify-content: space-between; align-items: center;
+      backdrop-filter: blur(14px);
     }
     .edit-banner button {
-      background: #92400e; color: #fff; border: none; border-radius: 8px;
-      padding: 5px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      background: rgba(251, 191, 36, 0.9); color: #1c1917; border: none;
+      border-radius: 9px; padding: 5px 12px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
     }
 
-    .section-title { font-size: 0.75rem; font-weight: 800; color: #bbf7d0; margin: 14px 14px 8px; text-transform: uppercase; letter-spacing: 0.9px; }
-    .menu-list { display: flex; flex-direction: column; gap: 10px; padding: 0 14px; }
+    .section-title { font-size: 0.72rem; font-weight: 800; color: #a7f3d0; margin: 14px 14px 8px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+    .menu-list { display: flex; flex-direction: column; gap: 11px; padding: 0 12px; }
+
+    /* Menu Cards */
     .item-card {
-      background: var(--card); border-radius: 18px; padding: 14px;
-      box-shadow: var(--shadow); border: 1px solid var(--border);
+      border-radius: 22px; padding: 14px;
+      transition: all 0.2s ease;
     }
-    .item-card.has-qty { border: 2px solid #22c55e; background: rgba(240, 253, 244, 0.97); }
-    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .item-name-wrap { display: flex; align-items: center; gap: 8px; }
-    .diet-dot { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #16a34a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .diet-dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #16a34a; }
-    .diet-dot.nonveg { border-color: #dc2626; }
-    .diet-dot.nonveg::after { background: #dc2626; }
-    .item-name { font-weight: 700; font-size: 0.94rem; }
-    .item-price { background: #f1f5f9; padding: 4px 10px; border-radius: 8px; font-size: 0.84rem; font-weight: 800; }
+    .item-card.has-qty {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.18), var(--glass-highlight);
+    }
+    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+    .item-name-wrap { display: flex; align-items: center; gap: 9px; }
+    .diet-dot {
+      width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #34d399;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .diet-dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+    .diet-dot.nonveg { border-color: #f87171; }
+    .diet-dot.nonveg::after { background: #f87171; }
+    .item-name { font-weight: 700; font-size: 0.95rem; color: #fff; }
+    .item-price {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 10px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; color: #fff;
+    }
 
     .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .qty-box { border-radius: 12px; padding: 8px; }
-    .qty-box.dine { background: var(--green-soft); border: 1px solid #bbf7d0; }
-    .qty-box.parcel { background: var(--amber-soft); border: 1px solid #fde68a; }
-    .qty-label { font-size: 0.66rem; font-weight: 700; margin-bottom: 6px; text-align: center; text-transform: uppercase; }
-    .qty-box.dine .qty-label { color: #166534; }
-    .qty-box.parcel .qty-label { color: #92400e; }
-    .qty-ctrl { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.8); border-radius: 9px; padding: 3px; }
-    .qty-btn { width: 34px; height: 34px; border: none; color: #fff; font-size: 1.2rem; font-weight: 700; border-radius: 8px; cursor: pointer; }
-    .qty-box.dine .qty-btn { background: var(--green); }
-    .qty-box.parcel .qty-btn { background: var(--amber); }
-    .qty-val { font-weight: 800; font-size: 1rem; min-width: 24px; text-align: center; }
+    .qty-box {
+      border-radius: 15px; padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: var(--glass-highlight);
+    }
+    .qty-box.dine { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.35); }
+    .qty-box.parcel { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.35); }
+    .qty-label { font-size: 0.64rem; font-weight: 700; margin-bottom: 6px; text-align: center; text-transform: uppercase; letter-spacing: 0.4px; }
+    .qty-box.dine .qty-label { color: #a7f3d0; }
+    .qty-box.parcel .qty-label { color: #fde68a; }
+    .qty-ctrl {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0, 0, 0, 0.25); border-radius: 11px; padding: 3px;
+    }
+    .qty-btn {
+      width: 34px; height: 34px; border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff; font-size: 1.2rem; font-weight: 700; border-radius: 9px; cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .qty-btn:active { transform: scale(0.92); }
+    .qty-box.dine .qty-btn { background: linear-gradient(135deg, #10b981, #059669); }
+    .qty-box.parcel .qty-btn { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .qty-val { font-weight: 800; font-size: 1rem; min-width: 24px; text-align: center; color: #fff; }
 
-    /* Bottom Bar with Payment Mode */
-    .bottom-bar-wrap { position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 30; }
+    /* Floating Liquid Bottom Bar */
+    .bottom-bar-wrap { position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 30; }
     .bottom-bar {
-      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(14px); color: #fff;
-      padding: 10px 12px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      background: rgba(6, 20, 14, 0.72);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      padding: 10px 12px 12px; border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), var(--glass-highlight);
     }
     .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     .pay-btn {
-      padding: 7px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.08); color: #cbd5e1; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      padding: 7px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06); color: var(--text-muted);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    .pay-btn.active { background: #22c55e; color: #052e16; border-color: #22c55e; }
-    .pay-btn.upi.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .pay-btn.active { background: rgba(52, 211, 153, 0.28); color: #fff; border-color: var(--emerald); }
+    .pay-btn.upi.active { background: rgba(96, 165, 250, 0.30); color: #fff; border-color: var(--blue); }
     .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .total-box small { display: block; font-size: 0.7rem; color: #cbd5e1; }
-    .total-box strong { font-size: 1.3rem; font-weight: 800; color: #4ade80; }
+    .total-box small { display: block; font-size: 0.7rem; color: var(--text-muted); }
+    .total-box strong { font-size: 1.35rem; font-weight: 800; color: var(--emerald); text-shadow: 0 0 14px var(--emerald-glow); }
     .save-btn {
-      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: none;
-      padding: 12px 20px; border-radius: 12px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #022c22; border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 12px 22px; border-radius: 14px; font-size: 0.92rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.38), var(--glass-highlight);
     }
-    .save-btn:disabled { background: #475569; color: #94a3b8; }
+    .save-btn:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.4); box-shadow: none; border-color: rgba(255,255,255,0.1); }
 
-    .panel { padding: 8px 14px 24px; }
-    .card {
-      background: var(--card); padding: 14px; border-radius: 16px;
-      margin-bottom: 10px; box-shadow: var(--shadow); border: 1px solid var(--border);
-    }
+    /* Panels & Cards */
+    .panel { padding: 8px 12px 28px; }
+    .card { border-radius: 20px; padding: 14px; margin-bottom: 11px; }
     .order-top {
       display: flex; justify-content: space-between; align-items: center;
       font-weight: 800; font-size: 0.9rem; margin-bottom: 8px;
-      padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .time-pill { display: inline-block; background: #e2e8f0; color: #334155; font-size: 0.66rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-left: 4px; }
-    .badge { font-size: 0.64rem; font-weight: 800; padding: 3px 7px; border-radius: 99px; text-transform: uppercase; }
-    .badge.parcel { background: var(--amber-soft); color: #92400e; }
-    .badge.dine { background: var(--green-soft); color: #166534; }
-    .badge.mixed { background: var(--blue-soft); color: #1e40af; }
-    .badge.cash { background: #dcfce7; color: #166534; }
-    .badge.upi { background: #dbeafe; color: #1e40af; }
-    .item-line { display: flex; justify-content: space-between; color: var(--slate); font-size: 0.82rem; margin: 4px 0; }
+    .time-pill {
+      display: inline-block; background: rgba(255, 255, 255, 0.14); color: #e2e8f0;
+      font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 5px;
+    }
+    .badge { font-size: 0.62rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); }
+    .badge.parcel { background: rgba(245, 158, 11, 0.25); color: #fde68a; }
+    .badge.dine { background: rgba(16, 185, 129, 0.25); color: #a7f3d0; }
+    .badge.mixed { background: rgba(59, 130, 246, 0.25); color: #bfdbfe; }
+    .badge.cash { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; }
+    .badge.upi { background: rgba(59, 130, 246, 0.22); color: #bfdbfe; }
+
+    .item-line { display: flex; justify-content: space-between; color: #e2e8f0; font-size: 0.82rem; margin: 4px 0; }
     .order-foot {
       display: flex; justify-content: space-between; align-items: center;
-      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-weight: 800; font-size: 0.88rem;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-weight: 800; font-size: 0.9rem;
     }
-    .action-row { display: flex; gap: 6px; margin-top: 8px; }
+    .action-row { display: flex; gap: 8px; margin-top: 10px; }
     .act-btn {
-      flex: 1; padding: 7px; border: none; border-radius: 8px;
+      flex: 1; padding: 8px; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
       font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
-    .act-btn.edit { background: var(--blue-soft); color: #1e40af; }
-    .act-btn.del { background: var(--red-soft); color: var(--red); }
+    .act-btn.edit { background: rgba(59, 130, 246, 0.22); color: #bfdbfe; }
+    .act-btn.del { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
 
     /* Expense Form */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .inp {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
-      font-size: 0.88rem; font-weight: 600; background: #fff;
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.28); color: #fff;
+      font-size: 0.86rem; font-weight: 600; outline: none;
     }
+    .inp::placeholder { color: rgba(255, 255, 255, 0.45); }
+    .inp option { background: #0f172a; color: #fff; }
+
     .primary-btn {
-      width: 100%; margin-top: 10px; padding: 12px; border: none; border-radius: 12px;
-      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;
-      font-size: 0.9rem; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 13px; background: linear-gradient(135deg, #34d399, #059669);
+      color: #022c22; font-size: 0.9rem; font-weight: 800; cursor: pointer;
     }
     .pdf-btn {
-      width: 100%; margin-bottom: 10px; padding: 12px; border: none; border-radius: 12px;
-      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+      width: 100%; margin-bottom: 10px; padding: 12px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.35); color: #fff;
       font-size: 0.88rem; font-weight: 800; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(14px); box-shadow: var(--glass-highlight);
     }
 
     .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-    .report-mini { background: #f1f5f9; padding: 10px 8px; border-radius: 12px; text-align: center; }
-    .report-mini small { display: block; font-size: 0.65rem; color: var(--slate); font-weight: 700; text-transform: uppercase; }
-    .report-mini strong { font-size: 1.05rem; font-weight: 800; color: var(--dark); }
-    .report-mini.profit strong { color: var(--green-dark); }
+    .report-mini {
+      background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 8px; border-radius: 14px; text-align: center;
+    }
+    .report-mini small { display: block; font-size: 0.64rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .report-mini strong { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .report-mini.profit strong { color: var(--emerald); }
     .report-mini.loss strong { color: var(--red); }
 
-    table.item-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.78rem; }
-    table.item-tbl th, table.item-tbl td { padding: 7px 4px; text-align: left; border-bottom: 1px solid #e2e8f0; }
-    table.item-tbl th { color: var(--slate); font-size: 0.68rem; text-transform: uppercase; }
+    table.item-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.78rem; color: #e2e8f0; }
+    table.item-tbl th, table.item-tbl td { padding: 8px 4px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    table.item-tbl th { color: #a7f3d0; font-size: 0.66rem; text-transform: uppercase; }
     table.item-tbl td:last-child, table.item-tbl th:last-child { text-align: right; }
 
-    .empty-box {
-      background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 16px; text-align: center; padding: 32px 16px; font-weight: 600; font-size: 0.88rem;
-    }
+    .empty-box { border-radius: 18px; text-align: center; padding: 32px 16px; color: var(--text-muted); font-weight: 600; font-size: 0.88rem; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
 
-<header>
+<div class="ambient-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<header class="glass">
   <div class="header-top">
     <div class="brand">
       <div class="logo-badge">🥟</div>
       <div>
         <h1>Mom's MoMo</h1>
-        <small id="todayDateLabel">Smart POS Billing</small>
+        <small id="todayDateLabel">Liquid Glass POS</small>
       </div>
     </div>
     <span class="status" id="netStatus"><span class="status-dot"></span>Online</span>
@@ -257,13 +348,13 @@
 </header>
 
 <div class="stats">
-  <div class="stat-card"><small>Next Order</small><strong id="nextOrderNo">#1</strong></div>
-  <div class="stat-card"><small>Today Sales</small><strong id="todaySales">₹0</strong></div>
-  <div class="stat-card"><small>Net Profit</small><strong id="todayProfit">₹0</strong></div>
+  <div class="stat-card glass"><small>Next Order</small><strong id="nextOrderNo">#1</strong></div>
+  <div class="stat-card glass"><small>Today Sales</small><strong id="todaySales">₹0</strong></div>
+  <div class="stat-card glass accent"><small>Net Profit</small><strong id="todayProfit">₹0</strong></div>
 </div>
 
 <div class="tabs-wrap">
-  <div class="tabs">
+  <div class="tabs glass">
     <button class="tab active" id="tabBilling" onclick="switchView('billing')">🧾 Bill</button>
     <button class="tab" id="tabHistory" onclick="switchView('history')">🕒 History</button>
     <button class="tab" id="tabExpenses" onclick="switchView('expenses')">💸 Expense</button>
@@ -291,7 +382,7 @@
 
 <!-- EXPENSES VIEW -->
 <div id="expensesView" class="panel hidden">
-  <div class="card">
+  <div class="card glass">
     <div style="font-weight:800;font-size:0.95rem;">Add Daily Expense</div>
     <div class="form-grid">
       <input type="text" id="expTitle" class="inp" placeholder="Item (Gas, Oil, Veg...)" />
@@ -411,7 +502,7 @@
           const entry = cart[i.id] || { dine: 0, parcel: 0 };
           const hasQty = (entry.dine + entry.parcel) > 0;
           return `
-          <div class="item-card ${hasQty ? 'has-qty' : ''}" id="card_${i.id}">
+          <div class="item-card glass ${hasQty ? 'has-qty' : ''}" id="card_${i.id}">
             <div class="item-head">
               <div class="item-name-wrap">
                 <span class="diet-dot ${i.veg ? '' : 'nonveg'}"></span>
@@ -594,14 +685,14 @@
     const todayEntries = all.map((o, idx) => ({ o, idx })).filter(x => x.o.date === todayStr);
     const el = document.getElementById("historyView");
     if (todayEntries.length === 0) {
-      el.innerHTML = `<div class="empty-box">🥟 Innaiku innum orders illa.</div>`;
+      el.innerHTML = `<div class="empty-box glass">🥟 Innaiku innum orders illa.</div>`;
       return;
     }
     el.innerHTML = todayEntries.map(({ o, idx }) => {
       const pm = o.payment_mode || "Cash";
       const badgeCls = o.order_type === "Parcel" ? "parcel" : (o.order_type === "Mixed" ? "mixed" : "dine");
       return `
-      <div class="card">
+      <div class="card glass">
         <div class="order-top">
           <span>#${o.order_no}<span class="time-pill">🕒 ${o.time}</span></span>
           <span>
@@ -611,8 +702,8 @@
         </div>
         ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
         <div class="order-foot">
-          <span>₹${o.total}${o.parcel_charge > 0 ? ` <small style="font-weight:500;color:#64748b;">(incl. ₹${o.parcel_charge} parcel)</small>` : ""}</span>
-          <span style="font-size:0.7rem;color:${o.synced ? '#166534' : '#92400e'};">${o.synced ? 'Cloud' : 'Local'}</span>
+          <span>₹${o.total}${o.parcel_charge > 0 ? ` <small style="font-weight:500;opacity:0.75;">(incl. ₹${o.parcel_charge} parcel)</small>` : ""}</span>
+          <span style="font-size:0.7rem;color:${o.synced ? '#34d399' : '#fbbf24'};">${o.synced ? 'Cloud' : 'Local'}</span>
         </div>
         <div class="action-row">
           <button class="act-btn edit" onclick="editOrder(${idx})">✏️ Edit</button>
@@ -656,22 +747,22 @@
     const total = todayEntries.reduce((s, x) => s + Number(x.e.amount), 0);
     const el = document.getElementById("expenseList");
     if (todayEntries.length === 0) {
-      el.innerHTML = `<div class="empty-box">💸 Innaiku expenses ethuvum add pannala.</div>`;
+      el.innerHTML = `<div class="empty-box glass">💸 Innaiku expenses ethuvum add pannala.</div>`;
       return;
     }
     el.innerHTML = `
-      <div class="card" style="display:flex;justify-content:space-between;font-weight:800;">
+      <div class="card glass" style="display:flex;justify-content:space-between;font-weight:800;">
         <span>Today Total Expense</span><span style="color:var(--red);">₹${total}</span>
       </div>
       ${todayEntries.map(({ e, idx }) => `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="card glass" style="display:flex;justify-content:space-between;align-items:center;">
           <div>
             <div style="font-weight:700;font-size:0.9rem;">${e.title}</div>
-            <small style="color:var(--slate);">${e.cat} • ${e.pay} • ${e.time}</small>
+            <small style="color:var(--text-muted);">${e.cat} • ${e.pay} • ${e.time}</small>
           </div>
           <div style="text-align:right;">
             <div style="font-weight:800;color:var(--red);">₹${e.amount}</div>
-            <button onclick="deleteExpense(${idx})" style="border:none;background:none;color:var(--slate);font-size:0.7rem;cursor:pointer;">Delete</button>
+            <button onclick="deleteExpense(${idx})" style="border:none;background:none;color:var(--text-muted);font-size:0.7rem;cursor:pointer;">Delete</button>
           </div>
         </div>`).join("")}
     `;
@@ -705,7 +796,6 @@
     const totalExp = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
     const profit = totalSales - totalExp;
 
-    // Item-wise breakdown
     const itemMap = {};
     orders.forEach(o => {
       (o.items || []).forEach(it => {
@@ -721,7 +811,7 @@
     lastReportData = { label, ordersCount: orders.length, totalSales, cashSales, upiSales, totalExp, profit, itemRows };
 
     document.getElementById("reportContent").innerHTML = `
-      <div class="card">
+      <div class="card glass">
         <div style="font-weight:800;font-size:0.98rem;">${label}</div>
         <div class="report-grid">
           <div class="report-mini"><small>Total Sales</small><strong>₹${totalSales}</strong></div>
@@ -732,9 +822,9 @@
           <div class="report-mini ${profit >= 0 ? 'profit' : 'loss'}"><small>Net Profit</small><strong>₹${profit}</strong></div>
         </div>
       </div>
-      <div class="card">
+      <div class="card glass">
         <div style="font-weight:800;font-size:0.92rem;">Item-wise Sales Summary</div>
-        ${itemRows.length === 0 ? `<div style="color:var(--slate);font-size:0.82rem;margin-top:8px;">No item sales in this period.</div>` : `
+        ${itemRows.length === 0 ? `<div style="color:var(--text-muted);font-size:0.82rem;margin-top:8px;">No item sales in this period.</div>` : `
           <table class="item-tbl">
             <thead><tr><th>Item</th><th>Dine</th><th>Pcl</th><th>Sales</th></tr></thead>
             <tbody>
