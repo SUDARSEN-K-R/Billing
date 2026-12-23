@@ -2,104 +2,557 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mom's MoMo — Billing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root { --green: #4e9a3d; --dark: #1f2937; --bg: #f4f7f3; --card: #ffffff; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--dark); padding-bottom: 90px; }
-    header { background: var(--green); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    .status { font-size: 0.75rem; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
-    .stat-card { background: var(--card); padding: 10px; border-radius: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    .stat-card small { color: #6b7280; font-size: 0.7rem; display: block; }
-    .stat-card strong { font-size: 1.1rem; color: var(--green); }
-    .tabs { display: flex; gap: 8px; padding: 0 12px 10px; }
-    .tab { flex: 1; padding: 10px; border: 2px solid var(--green); background: #fff; color: var(--green); border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .tab.active { background: var(--green); color: #fff; }
-    .section-title { font-size: 0.85rem; font-weight: 700; color: var(--green); margin: 12px 12px 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px; }
-    .item-card { background: var(--card); border-radius: 10px; padding: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
-    .item-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
-    .item-price { color: #4b5563; font-size: 0.85rem; margin-bottom: 8px; }
-    .qty-row { display: flex; align-items: center; justify-content: space-between; background: #eef5ec; border-radius: 6px; padding: 2px; }
-    .qty-btn { width: 32px; height: 32px; border: none; background: var(--green); color: #fff; font-size: 1.1rem; font-weight: bold; border-radius: 6px; cursor: pointer; }
-    .qty-val { font-weight: 700; font-size: 1rem; }
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 12px 16px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .total-box small { display: block; font-size: 0.72rem; color: #6b7280; }
-    .total-box strong { font-size: 1.25rem; color: var(--dark); }
-    .save-btn { background: var(--green); color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; flex: 1; max-width: 200px; }
-    .save-btn:disabled { background: #9ca3af; }
-    .history { padding: 12px; }
-    .order-card { background: #fff; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); font-size: 0.85rem; }
-    .order-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
-    .badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: #e5e7eb; }
-    .badge.parcel { background: #fef3c7; color: #92400e; }
-    .badge.dine { background: #dcfce7; color: #166534; }
+    :root {
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --dark: #0f172a;
+      --slate: #475569;
+      --muted: #94a3b8;
+      --bg: #f1f5f2;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--dark);
+      padding-bottom: 110px;
+      min-height: 100vh;
+    }
+
+    /* Premium Header */
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #16a34a 100%);
+      color: #fff;
+      padding: 16px 16px 24px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 25px -10px rgba(20, 83, 45, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand small {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      font-weight: 500;
+      display: block;
+    }
+
+    .status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 10px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .status.offline .status-dot {
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+    }
+
+    /* Floating Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 0 14px;
+      margin-top: -16px;
+      position: relative;
+      z-index: 25;
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 12px 8px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-card small {
+      color: var(--slate);
+      font-size: 0.68rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-card strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    /* Main Tabs */
+    .tabs-wrap {
+      padding: 14px 14px 6px;
+    }
+
+    .tabs {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab.active {
+      background: var(--card);
+      color: var(--green-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Category Filter Pills */
+    .filters {
+      display: flex;
+      gap: 8px;
+      padding: 8px 14px 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--slate);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    /* Section & Menu Cards */
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--slate);
+      margin: 14px 14px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 14px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .item-card.has-qty {
+      border-color: var(--green);
+      background: linear-gradient(to bottom right, #ffffff, #f0fdf4);
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .item-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .diet-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1.5px solid #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .diet-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+    .diet-dot.nonveg { border-color: #dc2626; }
+    .diet-dot.nonveg::after { background: #dc2626; }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .item-price {
+      background: #f1f5f9;
+      color: var(--dark);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .qty-box {
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .qty-box.dine {
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+    }
+
+    .qty-box.parcel {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+    }
+
+    .qty-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .qty-box.dine .qty-label { color: #166534; }
+    .qty-box.parcel .qty-label { color: #92400e; }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 9px;
+      padding: 3px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+
+    .qty-btn:active { transform: scale(0.92); }
+    .qty-box.dine .qty-btn { background: var(--green); }
+    .qty-box.parcel .qty-btn { background: var(--amber); }
+
+    .qty-val {
+      font-weight: 800;
+      font-size: 1rem;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* Floating Glass Bottom Bar */
+    .bottom-bar-wrap {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 30;
+    }
+
+    .bottom-bar {
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 12px 14px 12px 18px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .total-box small {
+      display: block;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .total-box strong {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .save-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+      transition: transform 0.15s ease;
+    }
+
+    .save-btn:active { transform: scale(0.96); }
+
+    .save-btn:disabled {
+      background: #475569;
+      color: #94a3b8;
+      box-shadow: none;
+    }
+
+    /* History Cards */
+    .history { padding: 8px 14px 20px; }
+
+    .order-card {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    .badge.parcel { background: var(--amber-soft); color: #92400e; }
+    .badge.dine { background: var(--green-soft); color: #166534; }
+    .badge.mixed { background: #dbeafe; color: #1e40af; }
+
+    .item-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--slate);
+      font-size: 0.84rem;
+      margin: 4px 0;
+      font-weight: 500;
+    }
+
+    .order-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-weight: 800;
+    }
+
+    .sync-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .sync-tag.ok { background: var(--green-soft); color: #166534; }
+    .sync-tag.off { background: var(--amber-soft); color: #92400e; }
+
     .hidden { display: none; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Mom's MoMo Billing</h1>
-  <span class="status" id="netStatus">Online</span>
+  <div class="header-top">
+    <div class="brand">
+      <div class="logo-badge">🥟</div>
+      <div>
+        <h1>Mom's MoMo</h1>
+        <small>Smart POS Billing</small>
+      </div>
+    </div>
+    <span class="status" id="netStatus"><span class="status-dot"></span>Online</span>
+  </div>
 </header>
 
 <div class="stats">
   <div class="stat-card"><small>Next Order</small><strong id="nextOrderNo">#1</strong></div>
-  <div class="stat-card"><small>Today Orders</small><strong id="todayOrders">0</strong></div>
-  <div class="stat-card"><small>Today Sales</small><strong id="todaySales">₹0</strong></div>
+  <div class="stat-card"><small>Orders</small><strong id="todayOrders">0</strong></div>
+  <div class="stat-card"><small>Sales</small><strong id="todaySales">₹0</strong></div>
 </div>
 
-<div class="tabs">
-  <button class="tab active" id="tabBilling" onclick="switchView('billing')">New Bill</button>
-  <button class="tab" id="tabHistory" onclick="switchView('history')">Today History</button>
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" id="tabBilling" onclick="switchView('billing')">🧾 New Bill</button>
+    <button class="tab" id="tabHistory" onclick="switchView('history')">📋 Today History</button>
+  </div>
 </div>
 
 <div id="billingView">
-  <div class="tabs" style="margin-top:4px;">
-    <button class="tab active" id="btnDine" onclick="setOrderType('Dine-In')">Dine-In (₹0)</button>
-    <button class="tab" id="btnParcel" onclick="setOrderType('Parcel')">Parcel (+₹5)</button>
+  <div class="filters">
+    <button class="pill active" onclick="setFilter('All', this)">All Items</button>
+    <button class="pill" onclick="setFilter('Veg', this)">🟢 Veg</button>
+    <button class="pill" onclick="setFilter('Paneer', this)">🟡 Paneer</button>
+    <button class="pill" onclick="setFilter('Chicken', this)">🔴 Chicken</button>
   </div>
-
   <div id="menuContainer"></div>
 </div>
 
 <div id="historyView" class="history hidden"></div>
 
-<div class="bottom-bar" id="bottomBar">
-  <div class="total-box">
-    <small id="cartSummary">0 items • Dine-In</small>
-    <strong id="grandTotal">₹0</strong>
+<div class="bottom-bar-wrap" id="bottomBar">
+  <div class="bottom-bar">
+    <div class="total-box">
+      <small id="cartSummary">0 Dine-In • 0 Parcel</small>
+      <strong id="grandTotal">₹0</strong>
+    </div>
+    <button class="save-btn" id="saveBtn" onclick="saveOrder()" disabled>Save Order →</button>
   </div>
-  <button class="save-btn" id="saveBtn" onclick="saveOrder()" disabled>Save Order</button>
 </div>
 
 <script>
-  
   const SUPABASE_URL = "https://xegtbimprhidxtonlxgk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_oD3bawSwszjgZP_0m6EEHQ_KENSTDh3";
-  
-
-  const db = SUPABASE_KEY.startsWith("PASTE_") ? null : supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const MENU = [
-    { cat: "Veg", id: "veg_stm_maida", name: "Veg Steamed Maida", price: 70 },
-    { cat: "Veg", id: "veg_stm_ragi", name: "Veg Steamed Ragi", price: 80 },
-    { cat: "Veg", id: "veg_fri_maida", name: "Veg Fried Maida", price: 85 },
-    { cat: "Paneer", id: "pan_stm_maida", name: "Paneer Steamed Maida", price: 80 },
-    { cat: "Paneer", id: "pan_stm_ragi", name: "Paneer Steamed Ragi", price: 90 },
-    { cat: "Paneer", id: "pan_fri_maida", name: "Paneer Fried Maida", price: 95 },
-    { cat: "Chicken", id: "chk_stm", name: "Chicken Steamed", price: 100 },
-    { cat: "Chicken", id: "chk_fri", name: "Chicken Fried", price: 115 }
+    { cat: "Veg", id: "veg_stm_maida", name: "Veg Steamed Maida", price: 70, veg: true },
+    { cat: "Veg", id: "veg_stm_ragi", name: "Veg Steamed Ragi", price: 80, veg: true },
+    { cat: "Veg", id: "veg_fri_maida", name: "Veg Fried Maida", price: 85, veg: true },
+    { cat: "Paneer", id: "pan_stm_maida", name: "Paneer Steamed Maida", price: 80, veg: true },
+    { cat: "Paneer", id: "pan_stm_ragi", name: "Paneer Steamed Ragi", price: 90, veg: true },
+    { cat: "Paneer", id: "pan_fri_maida", name: "Paneer Fried Maida", price: 95, veg: true },
+    { cat: "Chicken", id: "chk_stm", name: "Chicken Steamed", price: 100, veg: false },
+    { cat: "Chicken", id: "chk_fri", name: "Chicken Fried", price: 115, veg: false }
   ];
 
-  const PARCEL_CHARGE = 5;
+  const PARCEL_CHARGE_PER_PLATE = 5;
   let cart = {};
-  let orderType = "Dine-In";
+  let activeFilter = "All";
   const todayStr = new Date().toISOString().split("T")[0];
 
   function getOrders() {
@@ -118,59 +571,87 @@
     document.getElementById("todaySales").innerText = "₹" + totalSales;
   }
 
+  function setFilter(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    renderMenu();
+  }
+
   function renderMenu() {
     const container = document.getElementById("menuContainer");
-    const cats = ["Veg", "Paneer", "Chicken"];
+    const cats = activeFilter === "All" ? ["Veg", "Paneer", "Chicken"] : [activeFilter];
     container.innerHTML = cats.map(cat => `
-      <div class="section-title">${cat}</div>
-      <div class="menu-grid">
-        ${MENU.filter(i => i.cat === cat).map(i => `
-          <div class="item-card">
-            <div>
-              <div class="item-name">${i.name}</div>
-              <div class="item-price">₹${i.price}</div>
+      <div class="section-title">${cat} Momos</div>
+      <div class="menu-list">
+        ${MENU.filter(i => i.cat === cat).map(i => {
+          const entry = cart[i.id] || { dine: 0, parcel: 0 };
+          const hasQty = (entry.dine + entry.parcel) > 0;
+          return `
+          <div class="item-card ${hasQty ? 'has-qty' : ''}" id="card_${i.id}">
+            <div class="item-head">
+              <div class="item-name-wrap">
+                <span class="diet-dot ${i.veg ? '' : 'nonveg'}"></span>
+                <span class="item-name">${i.name}</span>
+              </div>
+              <span class="item-price">₹${i.price}</span>
             </div>
-            <div class="qty-row">
-              <button class="qty-btn" onclick="changeQty('${i.id}', -1)">−</button>
-              <span class="qty-val" id="qty_${i.id}">${cart[i.id] || 0}</span>
-              <button class="qty-btn" onclick="changeQty('${i.id}', 1)">+</button>
+            <div class="split-row">
+              <div class="qty-box dine">
+                <div class="qty-label">Dine-In (₹0)</div>
+                <div class="qty-ctrl">
+                  <button class="qty-btn" onclick="changeQty('${i.id}', 'dine', -1)">−</button>
+                  <span class="qty-val" id="dine_${i.id}">${entry.dine}</span>
+                  <button class="qty-btn" onclick="changeQty('${i.id}', 'dine', 1)">+</button>
+                </div>
+              </div>
+              <div class="qty-box parcel">
+                <div class="qty-label">Parcel (+₹5/plate)</div>
+                <div class="qty-ctrl">
+                  <button class="qty-btn" onclick="changeQty('${i.id}', 'parcel', -1)">−</button>
+                  <span class="qty-val" id="parcel_${i.id}">${entry.parcel}</span>
+                  <button class="qty-btn" onclick="changeQty('${i.id}', 'parcel', 1)">+</button>
+                </div>
+              </div>
             </div>
-          </div>
-        `).join("")}
+          </div>`;
+        }).join("")}
       </div>
     `).join("");
   }
 
-  function changeQty(id, delta) {
-    cart[id] = Math.max(0, (cart[id] || 0) + delta);
-    if (cart[id] === 0) delete cart[id];
-    document.getElementById("qty_" + id).innerText = cart[id] || 0;
-    updateTotal();
-  }
-
-  function setOrderType(type) {
-    orderType = type;
-    document.getElementById("btnDine").classList.toggle("active", type === "Dine-In");
-    document.getElementById("btnParcel").classList.toggle("active", type === "Parcel");
+  function changeQty(id, type, delta) {
+    if (!cart[id]) cart[id] = { dine: 0, parcel: 0 };
+    cart[id][type] = Math.max(0, cart[id][type] + delta);
+    const total = cart[id].dine + cart[id].parcel;
+    if (total === 0) delete cart[id];
+    document.getElementById(`${type}_${id}`).innerText = cart[id] ? cart[id][type] : 0;
+    document.getElementById(`card_${id}`).classList.toggle("has-qty", total > 0);
     updateTotal();
   }
 
   function calcTotals() {
-    let itemsCount = 0, subtotal = 0;
-    for (const [id, qty] of Object.entries(cart)) {
+    let dineCount = 0, parcelCount = 0, subtotal = 0;
+    for (const [id, entry] of Object.entries(cart)) {
       const item = MENU.find(m => m.id === id);
-      itemsCount += qty;
-      subtotal += item.price * qty;
+      dineCount += entry.dine;
+      parcelCount += entry.parcel;
+      subtotal += item.price * (entry.dine + entry.parcel);
     }
-    const parcel = (itemsCount > 0 && orderType === "Parcel") ? PARCEL_CHARGE : 0;
-    return { itemsCount, subtotal, parcel, total: subtotal + parcel };
+    const parcelCharge = parcelCount * PARCEL_CHARGE_PER_PLATE;
+    const totalItems = dineCount + parcelCount;
+    let orderType = "Dine-In";
+    if (dineCount > 0 && parcelCount > 0) orderType = "Mixed";
+    else if (parcelCount > 0) orderType = "Parcel";
+    return { dineCount, parcelCount, totalItems, subtotal, parcelCharge, total: subtotal + parcelCharge, orderType };
   }
 
   function updateTotal() {
-    const { itemsCount, total } = calcTotals();
-    document.getElementById("cartSummary").innerText = `${itemsCount} items • ${orderType}`;
+    const { dineCount, parcelCount, totalItems, parcelCharge, total } = calcTotals();
+    const extra = parcelCharge > 0 ? ` (+₹${parcelCharge})` : "";
+    document.getElementById("cartSummary").innerText = `${dineCount} Dine-In • ${parcelCount} Parcel${extra}`;
     document.getElementById("grandTotal").innerText = `₹${total}`;
-    document.getElementById("saveBtn").disabled = itemsCount === 0;
+    document.getElementById("saveBtn").disabled = totalItems === 0;
   }
 
   function speakTamil(orderNo, total) {
@@ -182,18 +663,20 @@
   }
 
   async function saveOrder() {
-    const { itemsCount, subtotal, parcel, total } = calcTotals();
-    if (itemsCount === 0) return;
+    const { totalItems, subtotal, parcelCharge, total, orderType } = calcTotals();
+    if (totalItems === 0) return;
 
     const orders = getOrders();
     const todayOrders = orders.filter(o => o.date === todayStr);
     const orderNo = todayOrders.length + 1;
     const now = new Date();
 
-    const itemsList = Object.entries(cart).map(([id, qty]) => {
+    const itemsList = [];
+    for (const [id, entry] of Object.entries(cart)) {
       const m = MENU.find(x => x.id === id);
-      return { name: m.name, qty, price: m.price };
-    });
+      if (entry.dine > 0) itemsList.push({ name: m.name, type: "Dine-In", qty: entry.dine, price: m.price });
+      if (entry.parcel > 0) itemsList.push({ name: m.name, type: "Parcel", qty: entry.parcel, price: m.price });
+    }
 
     const newOrder = {
       order_no: orderNo,
@@ -202,7 +685,7 @@
       order_type: orderType,
       items: itemsList,
       subtotal,
-      parcel_charge: parcel,
+      parcel_charge: parcelCharge,
       total,
       synced: false
     };
@@ -229,50 +712,9 @@
     renderMenu();
     updateTotal();
     updateStats();
-    alert(`Order #${orderNo} saved! Total: ₹${total}`);
+    alert(`✅ Order #${orderNo} saved! Total: ₹${total}`);
   }
 
   function switchView(view) {
     const isBill = view === "billing";
-    document.getElementById("billingView").classList.toggle("hidden", !isBill);
-    document.getElementById("bottomBar").classList.toggle("hidden", !isBill);
-    document.getElementById("historyView").classList.toggle("hidden", isBill);
-    document.getElementById("tabBilling").classList.toggle("active", isBill);
-    document.getElementById("tabHistory").classList.toggle("active", !isBill);
-    if (!isBill) renderHistory();
-  }
-
-  function renderHistory() {
-    const list = getOrders().filter(o => o.date === todayStr);
-    const el = document.getElementById("historyView");
-    if (list.length === 0) {
-      el.innerHTML = `<p style="text-align:center;color:#6b7280;">Innaiku innum orders illa.</p>`;
-      return;
-    }
-    el.innerHTML = list.map(o => `
-      <div class="order-card">
-        <div class="order-top">
-          <span>#${o.order_no} • ${o.time}</span>
-          <span class="badge ${o.order_type === 'Parcel' ? 'parcel' : 'dine'}">${o.order_type}</span>
-        </div>
-        <div style="color:#4b5563;margin-bottom:4px;">
-          ${o.items.map(i => `${i.name} × ${i.qty}`).join(", ")}
-        </div>
-        <div style="display:flex;justify-content:space-between;font-weight:700;">
-          <span>Total: ₹${o.total}</span>
-          <span style="font-size:0.7rem;color:${o.synced ? '#166534' : '#b45309'};">${o.synced ? 'Cloud Saved' : 'Offline Saved'}</span>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  window.addEventListener("online", () => document.getElementById("netStatus").innerText = "Online");
-  window.addEventListener("offline", () => document.getElementById("netStatus").innerText = "Offline");
-  document.getElementById("netStatus").innerText = navigator.onLine ? "Online" : "Offline";
-
-  renderMenu();
-  updateTotal();
-  updateStats();
-</script>
-</body>
-</html>
+    document.getElementById("billi
