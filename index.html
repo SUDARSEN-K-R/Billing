@@ -715,6 +715,57 @@
     alert(`✅ Order #${orderNo} saved! Total: ₹${total}`);
   }
 
-  function switchView(view) {
+    function switchView(view) {
     const isBill = view === "billing";
-    document.getElementById("billi
+    document.getElementById("billingView").classList.toggle("hidden", !isBill);
+    document.getElementById("bottomBar").classList.toggle("hidden", !isBill);
+    document.getElementById("historyView").classList.toggle("hidden", isBill);
+    document.getElementById("tabBilling").classList.toggle("active", isBill);
+    document.getElementById("tabHistory").classList.toggle("active", !isBill);
+    if (!isBill) renderHistory();
+  }
+
+  function renderHistory() {
+    const list = getOrders().filter(o => o.date === todayStr);
+    const el = document.getElementById("historyView");
+    if (list.length === 0) {
+      el.innerHTML = `<div style="text-align:center;color:#64748b;padding:40px 20px;font-weight:600;">🥟 Innaiku innum orders illa.<br><small style="font-weight:400;">New Bill tab-la order podunga!</small></div>`;
+      return;
+    }
+    el.innerHTML = list.map(o => {
+      const badgeCls = o.order_type === "Parcel" ? "parcel" : (o.order_type === "Mixed" ? "mixed" : "dine");
+      return `
+      <div class="order-card">
+        <div class="order-top">
+          <span>Order #${o.order_no} <small style="color:#64748b;font-weight:500;">• ${o.time}</small></span>
+          <span class="badge ${badgeCls}">${o.order_type}</span>
+        </div>
+        <div>
+          ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
+        </div>
+        <div class="order-foot">
+          <span>₹${o.total}${o.parcel_charge > 0 ? ` <small style="font-weight:500;color:#64748b;">(incl. ₹${o.parcel_charge} parcel)</small>` : ""}</span>
+          <span class="sync-tag ${o.synced ? 'ok' : 'off'}">${o.synced ? 'Cloud Saved' : 'Offline Saved'}</span>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function updateNet() {
+    const el = document.getElementById("netStatus");
+    const online = navigator.onLine;
+    el.classList.toggle("offline", !online);
+    el.innerHTML = `<span class="status-dot"></span>${online ? 'Online' : 'Offline'}`;
+  }
+
+  window.addEventListener("online", updateNet);
+  window.addEventListener("offline", updateNet);
+  updateNet();
+
+  renderMenu();
+  updateTotal();
+  updateStats();
+</script>
+</body>
+</html>
+
