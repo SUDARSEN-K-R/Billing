@@ -128,6 +128,28 @@
       box-shadow: 0 4px 14px rgba(229, 193, 88, 0.35);
     }
 
+    /* Customer Details Card */
+    .cust-card {
+      margin: 8px 12px 4px;
+      padding: 11px 12px;
+      border-radius: 18px;
+    }
+    .cust-title {
+      font-size: 0.68rem; font-weight: 800; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 7px;
+    }
+    .cust-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+    }
+    .cust-inp {
+      width: 100%; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid rgba(229, 193, 88, 0.25);
+      background: rgba(0, 0, 0, 0.38); color: #fff;
+      font-size: 0.8rem; font-weight: 600; outline: none;
+    }
+    .cust-inp::placeholder { color: rgba(248, 243, 230, 0.45); }
+    .cust-inp.full { grid-column: span 2; }
+
     .filters { display: flex; gap: 8px; padding: 8px 12px 4px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .pill {
@@ -191,7 +213,7 @@
     .qty-box.dine .qty-val { color: #14110a; }
     .qty-box.parcel .qty-val { color: #fff; }
 
-    /* Bottom Bar with Cash Calculator & Print Toggle */
+    /* Bottom Bar */
     .bottom-bar-wrap { position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 30; }
     .bottom-bar {
       background: rgba(12, 11, 9, 0.92);
@@ -208,29 +230,16 @@
       padding: 8px 10px;
       margin-bottom: 8px;
     }
-    .calc-row {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 8px;
-      align-items: center;
-    }
+    .calc-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; align-items: center; }
     .calc-inp {
-      width: 100%;
-      padding: 7px 10px;
-      border-radius: 10px;
+      width: 100%; padding: 7px 10px; border-radius: 10px;
       border: 1px solid rgba(229, 193, 88, 0.35);
-      background: rgba(0, 0, 0, 0.48);
-      color: var(--gold-light);
-      font-size: 0.92rem;
-      font-weight: 800;
-      outline: none;
+      background: rgba(0, 0, 0, 0.48); color: var(--gold-light);
+      font-size: 0.92rem; font-weight: 800; outline: none;
     }
     .change-box {
-      background: rgba(229, 193, 88, 0.14);
-      border: 1px solid rgba(229, 193, 88, 0.35);
-      border-radius: 10px;
-      padding: 4px 8px;
-      text-align: center;
+      background: rgba(229, 193, 88, 0.14); border: 1px solid rgba(229, 193, 88, 0.35);
+      border-radius: 10px; padding: 4px 8px; text-align: center;
     }
     .change-box small { display: block; font-size: 0.58rem; color: var(--ivory-muted); text-transform: uppercase; font-weight: 700; }
     .change-box strong { font-size: 0.98rem; font-weight: 800; color: var(--gold); }
@@ -243,9 +252,7 @@
       background: rgba(229, 193, 88, 0.12); color: var(--gold-light);
       font-size: 0.66rem; font-weight: 700; cursor: pointer;
     }
-    .print-toggle {
-      display: flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 700; color: var(--gold-light);
-    }
+    .print-toggle { display: flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 700; color: var(--gold-light); }
     .pt-btn {
       padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(229, 193, 88, 0.3);
       background: rgba(255, 255, 255, 0.06); color: var(--ivory-muted);
@@ -277,9 +284,18 @@
     .card { border-radius: 20px; padding: 14px; margin-bottom: 11px; }
     .order-top {
       display: flex; justify-content: space-between; align-items: center;
-      font-weight: 800; font-size: 0.9rem; margin-bottom: 8px;
+      font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;
       padding-bottom: 8px; border-bottom: 1px solid rgba(229, 193, 88, 0.18);
     }
+    .cust-meta {
+      font-size: 0.76rem; color: var(--gold-light);
+      background: rgba(229, 193, 88, 0.10);
+      border: 1px solid rgba(229, 193, 88, 0.22);
+      padding: 6px 9px; border-radius: 9px; margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .cust-meta a { color: var(--gold); text-decoration: none; font-weight: 700; }
+
     .time-pill {
       display: inline-block; background: rgba(229, 193, 88, 0.16); color: var(--gold-light);
       font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 5px;
@@ -345,7 +361,6 @@
     .empty-box { border-radius: 18px; text-align: center; padding: 32px 16px; color: var(--ivory-muted); font-weight: 600; font-size: 0.88rem; }
     .hidden { display: none; }
 
-    /* Print Area (Hidden on screen, visible when printing) */
     #printReceipt { display: none; }
     @media print {
       body * { visibility: hidden; }
@@ -413,6 +428,17 @@
     <span id="editBannerText">Editing Order #1</span>
     <button onclick="cancelEdit()">Cancel</button>
   </div>
+
+  <!-- Customer Details -->
+  <div class="cust-card glass">
+    <div class="cust-title">👤 Customer Details (Optional)</div>
+    <div class="cust-grid">
+      <input type="text" id="custName" class="cust-inp" placeholder="Customer Name" />
+      <input type="tel" id="custPhone" class="cust-inp" placeholder="Phone Number" />
+      <input type="text" id="custLocation" class="cust-inp full" placeholder="Location / Area" />
+    </div>
+  </div>
+
   <div class="filters">
     <button class="pill active" onclick="setFilter('All', this)">All Items</button>
     <button class="pill" onclick="setFilter('Veg', this)">🟢 Veg</button>
@@ -462,7 +488,7 @@
   <div id="reportContent"></div>
 </div>
 
-<!-- BOTTOM BAR: CASH CALCULATOR + OPTIONAL PRINT + PAYMENT -->
+<!-- BOTTOM BAR -->
 <div class="bottom-bar-wrap" id="bottomBar">
   <div class="bottom-bar">
     <div class="calc-box" id="cashCalcBox">
@@ -501,7 +527,7 @@
   </div>
 </div>
 
-<!-- THERMAL PRINT RECEIPT WITH MOM'S MOMO LOGO -->
+<!-- THERMAL PRINT RECEIPT -->
 <div id="printReceipt"></div>
 
 <script>
@@ -690,8 +716,20 @@
     }
   }
 
+  function clearCustomerFields() {
+    document.getElementById("custName").value = "";
+    document.getElementById("custPhone").value = "";
+    document.getElementById("custLocation").value = "";
+  }
+
   function printOrderReceipt(order) {
     const el = document.getElementById("printReceipt");
+    const custBlock = (order.customer_name || order.customer_phone || order.customer_location)
+      ? `<div class="pr-line"></div>
+         ${order.customer_name ? `<div class="pr-row"><span>Customer:</span><span>${order.customer_name}</span></div>` : ""}
+         ${order.customer_phone ? `<div class="pr-row"><span>Phone:</span><span>${order.customer_phone}</span></div>` : ""}
+         ${order.customer_location ? `<div class="pr-row"><span>Location:</span><span>${order.customer_location}</span></div>` : ""}`
+      : "";
     const paidLine = (order.cash_received && order.payment_mode === "Cash")
       ? `<div class="pr-row"><span>Cash Paid:</span><span>Rs.${order.cash_received}</span></div>
          <div class="pr-row pr-bold"><span>Change Return:</span><span>Rs.${order.change_return}</span></div>`
@@ -705,6 +743,7 @@
       <div class="pr-line"></div>
       <div class="pr-row"><span>Order #${order.order_no}</span><span>${order.time}</span></div>
       <div class="pr-row"><span>Date: ${order.date}</span><span>${order.payment_mode || 'Cash'}</span></div>
+      ${custBlock}
       <div class="pr-line"></div>
       ${order.items.map(i => `
         <div class="pr-row">
@@ -724,6 +763,10 @@
   async function saveOrder() {
     const { totalItems, subtotal, parcelCharge, total, orderType } = calcTotals();
     if (totalItems === 0) return;
+
+    const custName = document.getElementById("custName").value.trim();
+    const custPhone = document.getElementById("custPhone").value.trim();
+    const custLocation = document.getElementById("custLocation").value.trim();
 
     const cashRec = payMode === "Cash" ? Number(document.getElementById("cashReceived").value || 0) : 0;
     const changeRet = (payMode === "Cash" && cashRec >= total) ? (cashRec - total) : 0;
@@ -746,6 +789,9 @@
       existing.payment_mode = payMode;
       existing.cash_received = cashRec;
       existing.change_return = changeRet;
+      existing.customer_name = custName;
+      existing.customer_phone = custPhone;
+      existing.customer_location = custLocation;
       saveOrdersLocal(orders);
       const editedNo = existing.order_no;
       if (shouldPrint) printOrderReceipt(existing);
@@ -763,6 +809,7 @@
     const newOrder = {
       order_no: orderNo, date: todayStr, time: timeStr,
       order_type: orderType, payment_mode: payMode,
+      customer_name: custName, customer_phone: custPhone, customer_location: custLocation,
       cash_received: cashRec, change_return: changeRet,
       items: itemsList, subtotal, parcel_charge: parcelCharge, total, synced: false
     };
@@ -788,6 +835,7 @@
     if (shouldPrint) printOrderReceipt(newOrder);
 
     cart = {};
+    clearCustomerFields();
     document.getElementById("cashReceived").value = "";
     renderMenu();
     updateTotal();
@@ -812,6 +860,9 @@
     });
     setPayMode(o.payment_mode === "UPI" ? "UPI" : "Cash");
     document.getElementById("cashReceived").value = o.cash_received || "";
+    document.getElementById("custName").value = o.customer_name || "";
+    document.getElementById("custPhone").value = o.customer_phone || "";
+    document.getElementById("custLocation").value = o.customer_location || "";
     document.getElementById("editBannerText").innerText = `Editing Order #${o.order_no}`;
     document.getElementById("editBanner").classList.remove("hidden");
     switchView("billing");
@@ -822,6 +873,7 @@
   function cancelEdit() {
     editingOrderIndex = null;
     cart = {};
+    clearCustomerFields();
     document.getElementById("cashReceived").value = "";
     document.getElementById("editBanner").classList.add("hidden");
     renderMenu();
@@ -848,6 +900,13 @@
     el.innerHTML = todayEntries.map(({ o, idx }) => {
       const pm = o.payment_mode || "Cash";
       const badgeCls = o.order_type === "Parcel" ? "parcel" : (o.order_type === "Mixed" ? "mixed" : "dine");
+      const hasCust = o.customer_name || o.customer_phone || o.customer_location;
+      const custHtml = hasCust ? `
+        <div class="cust-meta">
+          ${o.customer_name ? `👤 <b>${o.customer_name}</b>` : ""}
+          ${o.customer_phone ? ` &nbsp;•&nbsp; 📞 <a href="tel:${o.customer_phone}">${o.customer_phone}</a>` : ""}
+          ${o.customer_location ? `<br/>📍 ${o.customer_location}` : ""}
+        </div>` : "";
       return `
       <div class="card glass">
         <div class="order-top">
@@ -857,6 +916,7 @@
             <span class="badge ${badgeCls}">${o.order_type}</span>
           </span>
         </div>
+        ${custHtml}
         ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
         <div class="order-foot">
           <span>₹${o.total}${o.change_return > 0 ? ` <small style="font-weight:600;color:var(--gold);">(Paid ₹${o.cash_received}, Bal ₹${o.change_return})</small>` : ""}</span>
