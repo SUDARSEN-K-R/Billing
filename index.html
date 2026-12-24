@@ -18,12 +18,13 @@
       --ivory: #f8f3e6;
       --ivory-muted: rgba(248, 243, 230, 0.72);
       --obsidian: #0a0a0c;
-      --glass-bg: rgba(20, 19, 16, 0.72);
+      --glass-bg: rgba(20, 19, 16, 0.74);
       --glass-border: rgba(229, 193, 88, 0.28);
       --glass-highlight: inset 0 1px 0 0 rgba(255, 248, 220, 0.28), inset 0 -1px 0 0 rgba(229, 193, 88, 0.08);
       --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75);
       --red: #f87171;
       --blue: #60a5fa;
+      --green: #4ade80;
     }
 
     * {
@@ -35,14 +36,13 @@
     body {
       margin: 0;
       color: var(--ivory);
-      padding-bottom: 132px;
+      padding-bottom: 245px;
       min-height: 100vh;
       background: var(--obsidian);
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Ambient Royal Gold & Black Liquid Orbs */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -54,18 +54,17 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(80px);
-      opacity: 0.38;
+      opacity: 0.36;
       animation: float 16s ease-in-out infinite alternate;
     }
     .orb-1 { width: 300px; height: 300px; background: #c59d35; top: -80px; left: -60px; }
-    .orb-2 { width: 280px; height: 280px; background: #e5c158; bottom: 60px; right: -90px; animation-delay: -6s; opacity: 0.28; }
+    .orb-2 { width: 280px; height: 280px; background: #e5c158; bottom: 60px; right: -90px; animation-delay: -6s; opacity: 0.26; }
     .orb-3 { width: 240px; height: 240px; background: #f8f3e6; top: 45%; left: 30%; animation-delay: -10s; opacity: 0.10; }
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(26px, 32px) scale(1.1); }
     }
 
-    /* Liquid Glass Utility */
     .glass {
       background: var(--glass-bg);
       backdrop-filter: blur(24px) saturate(160%);
@@ -74,7 +73,6 @@
       box-shadow: var(--glass-shadow), var(--glass-highlight);
     }
 
-    /* Header */
     header {
       margin: 12px 12px 0;
       padding: 14px 16px;
@@ -103,20 +101,17 @@
       color: #14110a;
       padding: 6px 12px; border-radius: 99px;
       display: flex; align-items: center; gap: 6px;
-      box-shadow: 0 4px 14px rgba(248, 243, 230, 0.2);
     }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
     .status.offline { background: rgba(229, 193, 88, 0.2); color: var(--gold); border: 1px solid var(--gold); }
     .status.offline .status-dot { background: var(--gold); }
 
-    /* Stats */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 12px 0; }
     .stat-card { padding: 12px 8px; border-radius: 18px; text-align: center; }
     .stat-card small { color: var(--ivory-muted); font-size: 0.62rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.6px; }
     .stat-card strong { font-size: 1.15rem; font-weight: 800; color: #fff; display: block; margin-top: 2px; }
     .stat-card.accent strong { color: var(--gold); text-shadow: 0 0 14px var(--gold-glow); }
 
-    /* Tabs */
     .tabs-wrap { padding: 12px 12px 4px; }
     .tabs {
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -126,7 +121,6 @@
       padding: 10px 4px; border: none; background: transparent;
       color: var(--ivory-muted); border-radius: 12px;
       font-size: 0.72rem; font-weight: 700; cursor: pointer;
-      transition: all 0.2s ease;
     }
     .tab.active {
       background: linear-gradient(135deg, #f3dc93, #c59d35);
@@ -134,7 +128,6 @@
       box-shadow: 0 4px 14px rgba(229, 193, 88, 0.35);
     }
 
-    /* Filter Pills */
     .filters { display: flex; gap: 8px; padding: 8px 12px 4px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .pill {
@@ -144,12 +137,7 @@
       color: var(--ivory-muted); font-size: 0.76rem; font-weight: 700;
       white-space: nowrap; cursor: pointer;
     }
-    .pill.active {
-      background: var(--gold-light);
-      border-color: var(--gold-light);
-      color: #14110a;
-      box-shadow: 0 0 14px rgba(248, 243, 230, 0.25);
-    }
+    .pill.active { background: var(--gold-light); border-color: var(--gold-light); color: #14110a; }
 
     .edit-banner {
       margin: 8px 12px 0; padding: 10px 14px; border-radius: 14px;
@@ -165,55 +153,37 @@
     .section-title { font-size: 0.72rem; font-weight: 800; color: var(--gold); margin: 14px 14px 8px; text-transform: uppercase; letter-spacing: 1px; }
     .menu-list { display: flex; flex-direction: column; gap: 11px; padding: 0 12px; }
 
-    /* Menu Cards */
-    .item-card { border-radius: 20px; padding: 14px; transition: all 0.2s ease; }
-    .item-card.has-qty {
-      border-color: var(--gold);
-      box-shadow: 0 0 22px rgba(229, 193, 88, 0.22), var(--glass-highlight);
-    }
+    .item-card { border-radius: 20px; padding: 14px; }
+    .item-card.has-qty { border-color: var(--gold); box-shadow: 0 0 22px rgba(229, 193, 88, 0.22), var(--glass-highlight); }
     .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
     .item-name-wrap { display: flex; align-items: center; gap: 9px; }
-    .diet-dot {
-      width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #4ade80;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .diet-dot { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #4ade80; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .diet-dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
     .diet-dot.nonveg { border-color: #f87171; }
     .diet-dot.nonveg::after { background: #f87171; }
     .item-name { font-weight: 700; font-size: 0.95rem; color: #fff; }
     .item-price {
-      background: rgba(229, 193, 88, 0.14);
-      border: 1px solid rgba(229, 193, 88, 0.35);
+      background: rgba(229, 193, 88, 0.14); border: 1px solid rgba(229, 193, 88, 0.35);
       padding: 4px 10px; border-radius: 9px; font-size: 0.84rem; font-weight: 800; color: var(--gold);
     }
 
-    /* Golden White (Dine-In) vs Golden Black (Parcel) */
     .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .qty-box { border-radius: 15px; padding: 9px 8px; }
     .qty-box.dine {
       background: linear-gradient(145deg, #f8f3e6 0%, #e6dcc5 100%);
       border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
     }
     .qty-box.parcel {
       background: linear-gradient(145deg, rgba(168, 134, 48, 0.32) 0%, rgba(28, 23, 12, 0.9) 100%);
       border: 1px solid rgba(229, 193, 88, 0.52);
-      box-shadow: inset 0 1px 0 rgba(229, 193, 88, 0.3);
     }
     .qty-label { font-size: 0.64rem; font-weight: 800; margin-bottom: 6px; text-align: center; text-transform: uppercase; letter-spacing: 0.4px; }
     .qty-box.dine .qty-label { color: #3d3115; }
     .qty-box.parcel .qty-label { color: var(--gold); }
-    .qty-ctrl {
-      display: flex; align-items: center; justify-content: space-between;
-      border-radius: 10px; padding: 3px;
-    }
+    .qty-ctrl { display: flex; align-items: center; justify-content: space-between; border-radius: 10px; padding: 3px; }
     .qty-box.dine .qty-ctrl { background: rgba(20, 17, 10, 0.08); }
     .qty-box.parcel .qty-ctrl { background: rgba(0, 0, 0, 0.38); }
-    .qty-btn {
-      width: 34px; height: 34px; border: none;
-      font-size: 1.2rem; font-weight: 800; border-radius: 9px; cursor: pointer;
-      transition: transform 0.1s ease;
-    }
+    .qty-btn { width: 34px; height: 34px; border: none; font-size: 1.2rem; font-weight: 800; border-radius: 9px; cursor: pointer; }
     .qty-btn:active { transform: scale(0.92); }
     .qty-box.dine .qty-btn { background: #1e1b14; color: var(--gold-light); }
     .qty-box.parcel .qty-btn { background: linear-gradient(135deg, #f3dc93, #b38b2d); color: #14110a; }
@@ -221,16 +191,68 @@
     .qty-box.dine .qty-val { color: #14110a; }
     .qty-box.parcel .qty-val { color: #fff; }
 
-    /* Floating Bottom Bar */
-    .bottom-bar-wrap { position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 30; }
+    /* Bottom Bar with Cash Calculator & Print Toggle */
+    .bottom-bar-wrap { position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 30; }
     .bottom-bar {
-      background: rgba(12, 11, 9, 0.88);
+      background: rgba(12, 11, 9, 0.92);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
       padding: 10px 12px 12px; border-radius: 22px;
-      border: 1px solid rgba(229, 193, 88, 0.38);
+      border: 1px solid rgba(229, 193, 88, 0.42);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), var(--glass-highlight);
     }
+    .calc-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 193, 88, 0.25);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .calc-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .calc-inp {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      background: rgba(0, 0, 0, 0.48);
+      color: var(--gold-light);
+      font-size: 0.92rem;
+      font-weight: 800;
+      outline: none;
+    }
+    .change-box {
+      background: rgba(229, 193, 88, 0.14);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      border-radius: 10px;
+      padding: 4px 8px;
+      text-align: center;
+    }
+    .change-box small { display: block; font-size: 0.58rem; color: var(--ivory-muted); text-transform: uppercase; font-weight: 700; }
+    .change-box strong { font-size: 0.98rem; font-weight: 800; color: var(--gold); }
+    .change-box.short strong { color: var(--red); }
+
+    .quick-cash { display: flex; gap: 5px; margin-top: 6px; align-items: center; justify-content: space-between; }
+    .q-btns { display: flex; gap: 5px; }
+    .q-btn {
+      padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(229, 193, 88, 0.3);
+      background: rgba(229, 193, 88, 0.12); color: var(--gold-light);
+      font-size: 0.66rem; font-weight: 700; cursor: pointer;
+    }
+    .print-toggle {
+      display: flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 700; color: var(--gold-light);
+    }
+    .pt-btn {
+      padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(229, 193, 88, 0.3);
+      background: rgba(255, 255, 255, 0.06); color: var(--ivory-muted);
+      font-size: 0.65rem; font-weight: 800; cursor: pointer;
+    }
+    .pt-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); }
+
     .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     .pay-btn {
       padding: 7px; border-radius: 10px; border: 1px solid rgba(229, 193, 88, 0.25);
@@ -239,6 +261,7 @@
     }
     .pay-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); }
     .pay-btn.upi.active { background: rgba(96, 165, 250, 0.28); color: #fff; border-color: var(--blue); }
+
     .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .total-box small { display: block; font-size: 0.7rem; color: var(--ivory-muted); }
     .total-box strong { font-size: 1.35rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 12px var(--gold-glow); }
@@ -250,7 +273,6 @@
     }
     .save-btn:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.35); box-shadow: none; }
 
-    /* Panels & Cards */
     .panel { padding: 8px 12px 28px; }
     .card { border-radius: 20px; padding: 14px; margin-bottom: 11px; }
     .order-top {
@@ -275,15 +297,15 @@
       margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(229, 193, 88, 0.14);
       font-weight: 800; font-size: 0.9rem;
     }
-    .action-row { display: flex; gap: 8px; margin-top: 10px; }
+    .action-row { display: flex; gap: 6px; margin-top: 10px; }
     .act-btn {
-      flex: 1; padding: 8px; border: 1px solid rgba(229, 193, 88, 0.28); border-radius: 10px;
-      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      flex: 1; padding: 8px 4px; border: 1px solid rgba(229, 193, 88, 0.28); border-radius: 10px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
     .act-btn.edit { background: rgba(248, 243, 230, 0.15); color: var(--gold-light); }
+    .act-btn.print { background: rgba(229, 193, 88, 0.22); color: var(--gold); }
     .act-btn.del { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: rgba(239, 68, 68, 0.35); }
 
-    /* Expense Form */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .inp {
       width: 100%; padding: 11px 12px; border-radius: 12px;
@@ -303,7 +325,6 @@
       width: 100%; margin-bottom: 10px; padding: 12px; border-radius: 14px;
       background: var(--gold-light); border: none; color: #14110a;
       font-size: 0.88rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(248, 243, 230, 0.18);
     }
 
     .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
@@ -323,6 +344,31 @@
 
     .empty-box { border-radius: 18px; text-align: center; padding: 32px 16px; color: var(--ivory-muted); font-weight: 600; font-size: 0.88rem; }
     .hidden { display: none; }
+
+    /* Print Area (Hidden on screen, visible when printing) */
+    #printReceipt { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #printReceipt, #printReceipt * { visibility: visible; }
+      #printReceipt {
+        display: block !important;
+        position: fixed;
+        top: 0; left: 0;
+        width: 72mm;
+        padding: 10px;
+        background: #fff;
+        color: #000;
+        font-family: monospace;
+        font-size: 12px;
+      }
+      .pr-center { text-align: center; }
+      .pr-logo { font-size: 28px; margin-bottom: 2px; }
+      .pr-title { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+      .pr-sub { font-size: 10px; margin-bottom: 6px; }
+      .pr-line { border-top: 1px dashed #000; margin: 6px 0; }
+      .pr-row { display: flex; justify-content: space-between; margin: 3px 0; }
+      .pr-bold { font-weight: 800; }
+    }
   </style>
 </head>
 <body>
@@ -416,9 +462,31 @@
   <div id="reportContent"></div>
 </div>
 
-<!-- BOTTOM BAR -->
+<!-- BOTTOM BAR: CASH CALCULATOR + OPTIONAL PRINT + PAYMENT -->
 <div class="bottom-bar-wrap" id="bottomBar">
   <div class="bottom-bar">
+    <div class="calc-box" id="cashCalcBox">
+      <div class="calc-row">
+        <input type="number" id="cashReceived" class="calc-inp" placeholder="Cash Received ₹" oninput="updateChange()" />
+        <div class="change-box" id="changeBox">
+          <small>Change Return</small>
+          <strong id="changeReturn">₹0</strong>
+        </div>
+      </div>
+      <div class="quick-cash">
+        <div class="q-btns">
+          <button class="q-btn" onclick="setQuickCash(100)">₹100</button>
+          <button class="q-btn" onclick="setQuickCash(200)">₹200</button>
+          <button class="q-btn" onclick="setQuickCash(500)">₹500</button>
+        </div>
+        <div class="print-toggle">
+          <span>🖨️ Print?</span>
+          <button class="pt-btn" id="ptYes" onclick="setPrintOpt(true)">YES</button>
+          <button class="pt-btn active" id="ptNo" onclick="setPrintOpt(false)">NO</button>
+        </div>
+      </div>
+    </div>
+
     <div class="pay-row">
       <button class="pay-btn active" id="payCash" onclick="setPayMode('Cash')">💵 Cash</button>
       <button class="pay-btn upi" id="payUpi" onclick="setPayMode('UPI')">📱 UPI / GPay</button>
@@ -432,6 +500,9 @@
     </div>
   </div>
 </div>
+
+<!-- THERMAL PRINT RECEIPT WITH MOM'S MOMO LOGO -->
+<div id="printReceipt"></div>
 
 <script>
   const SUPABASE_URL = "https://xegtbimprhidxtonlxgk.supabase.co";
@@ -453,6 +524,7 @@
   let cart = {};
   let activeFilter = "All";
   let payMode = "Cash";
+  let shouldPrint = false;
   let editingOrderIndex = null;
   let reportPeriod = "daily";
   let lastReportData = null;
@@ -482,6 +554,46 @@
     payMode = mode;
     document.getElementById("payCash").classList.toggle("active", mode === "Cash");
     document.getElementById("payUpi").classList.toggle("active", mode === "UPI");
+    document.getElementById("cashReceived").disabled = (mode === "UPI");
+    if (mode === "UPI") {
+      document.getElementById("cashReceived").value = "";
+      document.getElementById("changeReturn").innerText = "UPI";
+    } else {
+      updateChange();
+    }
+  }
+
+  function setPrintOpt(val) {
+    shouldPrint = val;
+    document.getElementById("ptYes").classList.toggle("active", val);
+    document.getElementById("ptNo").classList.toggle("active", !val);
+  }
+
+  function setQuickCash(amt) {
+    setPayMode("Cash");
+    document.getElementById("cashReceived").value = amt;
+    updateChange();
+  }
+
+  function updateChange() {
+    if (payMode === "UPI") return;
+    const { total } = calcTotals();
+    const rec = Number(document.getElementById("cashReceived").value || 0);
+    const box = document.getElementById("changeBox");
+    const out = document.getElementById("changeReturn");
+    if (!rec) {
+      box.classList.remove("short");
+      out.innerText = "₹0";
+      return;
+    }
+    const diff = rec - total;
+    if (diff < 0) {
+      box.classList.add("short");
+      out.innerText = `-₹${Math.abs(diff)}`;
+    } else {
+      box.classList.remove("short");
+      out.innerText = `₹${diff}`;
+    }
   }
 
   function setFilter(cat, btn) {
@@ -567,6 +679,7 @@
     const btn = document.getElementById("saveBtn");
     btn.disabled = totalItems === 0;
     btn.innerText = editingOrderIndex !== null ? "Update Order ✓" : "Save Order →";
+    updateChange();
   }
 
   function speakTamil(orderNo, total) {
@@ -577,9 +690,43 @@
     }
   }
 
+  function printOrderReceipt(order) {
+    const el = document.getElementById("printReceipt");
+    const paidLine = (order.cash_received && order.payment_mode === "Cash")
+      ? `<div class="pr-row"><span>Cash Paid:</span><span>Rs.${order.cash_received}</span></div>
+         <div class="pr-row pr-bold"><span>Change Return:</span><span>Rs.${order.change_return}</span></div>`
+      : "";
+    el.innerHTML = `
+      <div class="pr-center">
+        <div class="pr-logo">🥟</div>
+        <div class="pr-title">MOM'S MOMO</div>
+        <div class="pr-sub">Delicious Steamed & Fried Momos</div>
+      </div>
+      <div class="pr-line"></div>
+      <div class="pr-row"><span>Order #${order.order_no}</span><span>${order.time}</span></div>
+      <div class="pr-row"><span>Date: ${order.date}</span><span>${order.payment_mode || 'Cash'}</span></div>
+      <div class="pr-line"></div>
+      ${order.items.map(i => `
+        <div class="pr-row">
+          <span>${i.qty} x ${i.name} (${i.type === 'Parcel' ? 'Pcl' : 'Dine'})</span>
+          <span>Rs.${i.qty * i.price}</span>
+        </div>`).join("")}
+      <div class="pr-line"></div>
+      ${order.parcel_charge > 0 ? `<div class="pr-row"><span>Parcel Charge:</span><span>Rs.${order.parcel_charge}</span></div>` : ""}
+      <div class="pr-row pr-bold"><span>TOTAL:</span><span>Rs.${order.total}</span></div>
+      ${paidLine}
+      <div class="pr-line"></div>
+      <div class="pr-center pr-sub">Thank You! Visit Again!</div>
+    `;
+    setTimeout(() => window.print(), 150);
+  }
+
   async function saveOrder() {
     const { totalItems, subtotal, parcelCharge, total, orderType } = calcTotals();
     if (totalItems === 0) return;
+
+    const cashRec = payMode === "Cash" ? Number(document.getElementById("cashReceived").value || 0) : 0;
+    const changeRet = (payMode === "Cash" && cashRec >= total) ? (cashRec - total) : 0;
 
     const orders = getOrders();
     const itemsList = [];
@@ -597,8 +744,11 @@
       existing.parcel_charge = parcelCharge;
       existing.total = total;
       existing.payment_mode = payMode;
+      existing.cash_received = cashRec;
+      existing.change_return = changeRet;
       saveOrdersLocal(orders);
       const editedNo = existing.order_no;
+      if (shouldPrint) printOrderReceipt(existing);
       cancelEdit();
       updateStats();
       alert(`Order #${editedNo} updated! Total: ₹${total}`);
@@ -613,6 +763,7 @@
     const newOrder = {
       order_no: orderNo, date: todayStr, time: timeStr,
       order_type: orderType, payment_mode: payMode,
+      cash_received: cashRec, change_return: changeRet,
       items: itemsList, subtotal, parcel_charge: parcelCharge, total, synced: false
     };
 
@@ -634,11 +785,16 @@
     saveOrdersLocal(orders);
     speakTamil(orderNo, total);
 
+    if (shouldPrint) printOrderReceipt(newOrder);
+
     cart = {};
+    document.getElementById("cashReceived").value = "";
     renderMenu();
     updateTotal();
     updateStats();
-    alert(`Order #${orderNo} saved (${payMode})! Total: ₹${total}`);
+
+    const changeMsg = (payMode === "Cash" && cashRec >= total) ? `\nCash: ₹${cashRec} | Balance: ₹${changeRet}` : "";
+    alert(`Order #${orderNo} saved (${payMode})! Total: ₹${total}${changeMsg}`);
   }
 
   function editOrder(idx) {
@@ -655,6 +811,7 @@
       else cart[m.id].dine += it.qty;
     });
     setPayMode(o.payment_mode === "UPI" ? "UPI" : "Cash");
+    document.getElementById("cashReceived").value = o.cash_received || "";
     document.getElementById("editBannerText").innerText = `Editing Order #${o.order_no}`;
     document.getElementById("editBanner").classList.remove("hidden");
     switchView("billing");
@@ -665,6 +822,7 @@
   function cancelEdit() {
     editingOrderIndex = null;
     cart = {};
+    document.getElementById("cashReceived").value = "";
     document.getElementById("editBanner").classList.add("hidden");
     renderMenu();
     updateTotal();
@@ -701,10 +859,11 @@
         </div>
         ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
         <div class="order-foot">
-          <span>₹${o.total}${o.parcel_charge > 0 ? ` <small style="font-weight:500;opacity:0.75;">(incl. ₹${o.parcel_charge} parcel)</small>` : ""}</span>
+          <span>₹${o.total}${o.change_return > 0 ? ` <small style="font-weight:600;color:var(--gold);">(Paid ₹${o.cash_received}, Bal ₹${o.change_return})</small>` : ""}</span>
           <span style="font-size:0.7rem;color:${o.synced ? '#4ade80' : '#e5c158'};">${o.synced ? 'Cloud' : 'Local'}</span>
         </div>
         <div class="action-row">
+          <button class="act-btn print" onclick="printOrderReceipt(getOrders()[${idx}])">🖨️ Print</button>
           <button class="act-btn edit" onclick="editOrder(${idx})">✏️ Edit</button>
           <button class="act-btn del" onclick="deleteOrder(${idx})">🗑️ Delete</button>
         </div>
@@ -712,7 +871,6 @@
     }).join("");
   }
 
-  /* EXPENSES */
   function addExpense() {
     const title = document.getElementById("expTitle").value.trim();
     const amount = Number(document.getElementById("expAmount").value);
@@ -767,7 +925,6 @@
     `;
   }
 
-  /* REPORTS + ITEM-WISE + PDF */
   function setReportPeriod(period, btn) {
     reportPeriod = period;
     btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
