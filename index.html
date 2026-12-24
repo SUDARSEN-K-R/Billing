@@ -762,7 +762,7 @@
     document.getElementById("custLocation").value = "";
   }
 
-  function printOrderReceipt(order) {
+    function printOrderReceipt(order) {
     const el = document.getElementById("printReceipt");
     const custBlock = (order.customer_name || order.customer_phone || order.customer_location)
       ? `<div class="pr-line"></div>
@@ -774,10 +774,12 @@
       ? `<div class="pr-row"><span>Cash Paid:</span><span>Rs.${order.cash_received}</span></div>
          <div class="pr-row pr-bold"><span>Change Return:</span><span>Rs.${order.change_return}</span></div>`
       : "";
+
     el.innerHTML = `
       <div class="pr-center">
-        <img src="logo.png" class="pr-logo-img" alt="Mom's MoMo" />
-        <div class="pr-sub">Delicious Steamed & Fried Momos</div>
+        <img id="printLogoImg" src="logo.png" class="pr-logo-img" alt="Mom's MoMo" onerror="this.style.display='none';" />
+        <div class="pr-title">MOM'S MOMO</div>
+        <div class="pr-sub">Delicious Steamed &amp; Fried Momos</div>
       </div>
       <div class="pr-line"></div>
       <div class="pr-row"><span>Order #${order.order_no}</span><span>${order.time}</span></div>
@@ -796,8 +798,17 @@
       <div class="pr-line"></div>
       <div class="pr-center pr-sub">Thank You! Visit Again!</div>
     `;
-    setTimeout(() => window.print(), 200);
+
+    const img = document.getElementById("printLogoImg");
+    const doPrint = () => setTimeout(() => window.print(), 250);
+    if (img && !img.complete) {
+      img.onload = doPrint;
+      img.onerror = doPrint;
+    } else {
+      doPrint();
+    }
   }
+
 
   async function saveOrder() {
     const { totalItems, subtotal, parcelCharge, total, orderType } = calcTotals();
