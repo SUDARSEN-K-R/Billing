@@ -16,12 +16,12 @@
       --gold-light: #fdf6e3;
       --gold-glow: rgba(229, 193, 88, 0.35);
       --ivory: #f8f3e6;
-      --ivory-muted: rgba(248, 243, 230, 0.72);
+      --ivory-muted: rgba(248, 243, 230, 0.78);
       --obsidian: #0a0a0c;
-      --glass-bg: rgba(20, 19, 16, 0.74);
-      --glass-border: rgba(229, 193, 88, 0.28);
+      --glass-bg: rgba(20, 19, 16, 0.76);
+      --glass-border: rgba(229, 193, 88, 0.32);
       --glass-highlight: inset 0 1px 0 0 rgba(255, 248, 220, 0.28), inset 0 -1px 0 0 rgba(229, 193, 88, 0.08);
-      --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75);
+      --glass-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.78);
       --red: #f87171;
       --blue: #60a5fa;
       --green: #4ade80;
@@ -33,14 +33,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      font-size: 19px; /* Larger base scale for phone Desktop Mode */
+    }
+
     body {
       margin: 0;
       color: var(--ivory);
-      padding-bottom: 245px;
+      padding-bottom: 300px;
       min-height: 100vh;
       background: var(--obsidian);
       overflow-x: hidden;
       position: relative;
+    }
+
+    .app-wrap {
+      max-width: 980px;
+      margin: 0 auto;
     }
 
     .ambient-bg {
@@ -57,9 +66,9 @@
       opacity: 0.36;
       animation: float 16s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 300px; height: 300px; background: #c59d35; top: -80px; left: -60px; }
-    .orb-2 { width: 280px; height: 280px; background: #e5c158; bottom: 60px; right: -90px; animation-delay: -6s; opacity: 0.26; }
-    .orb-3 { width: 240px; height: 240px; background: #f8f3e6; top: 45%; left: 30%; animation-delay: -10s; opacity: 0.10; }
+    .orb-1 { width: 340px; height: 340px; background: #c59d35; top: -80px; left: -60px; }
+    .orb-2 { width: 320px; height: 320px; background: #e5c158; bottom: 60px; right: -90px; animation-delay: -6s; opacity: 0.26; }
+    .orb-3 { width: 280px; height: 280px; background: #f8f3e6; top: 45%; left: 30%; animation-delay: -10s; opacity: 0.10; }
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(26px, 32px) scale(1.1); }
@@ -74,53 +83,53 @@
     }
 
     header {
-      margin: 12px 12px 0;
-      padding: 14px 16px;
-      border-radius: 22px;
+      margin: 14px 14px 0;
+      padding: 18px 20px;
+      border-radius: 24px;
       position: sticky;
       top: 10px;
       z-index: 20;
     }
     .header-top { display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .logo-badge {
-      width: 44px; height: 44px;
+      width: 56px; height: 56px;
       background: linear-gradient(135deg, rgba(229, 193, 88, 0.28), rgba(179, 139, 45, 0.12));
-      border: 1px solid rgba(229, 193, 88, 0.55);
+      border: 1.5px solid rgba(229, 193, 88, 0.55);
       box-shadow: var(--glass-highlight), 0 6px 18px rgba(229, 193, 88, 0.2);
-      border-radius: 14px;
+      border-radius: 16px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.8rem;
     }
-    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--gold-light); letter-spacing: -0.3px; }
-    .brand small { font-size: 0.72rem; color: var(--ivory-muted); font-weight: 500; display: block; }
+    .brand h1 { margin: 0; font-size: 1.45rem; font-weight: 800; color: var(--gold-light); letter-spacing: -0.3px; }
+    .brand small { font-size: 0.85rem; color: var(--ivory-muted); font-weight: 600; display: block; }
 
     .status {
-      font-size: 0.7rem; font-weight: 700;
+      font-size: 0.85rem; font-weight: 800;
       background: var(--gold-light);
       color: #14110a;
-      padding: 6px 12px; border-radius: 99px;
-      display: flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 99px;
+      display: flex; align-items: center; gap: 7px;
     }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
-    .status.offline { background: rgba(229, 193, 88, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #16a34a; }
+    .status.offline { background: rgba(229, 193, 88, 0.2); color: var(--gold); border: 1.5px solid var(--gold); }
     .status.offline .status-dot { background: var(--gold); }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 12px 0; }
-    .stat-card { padding: 12px 8px; border-radius: 18px; text-align: center; }
-    .stat-card small { color: var(--ivory-muted); font-size: 0.62rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.6px; }
-    .stat-card strong { font-size: 1.15rem; font-weight: 800; color: #fff; display: block; margin-top: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 14px 14px 0; }
+    .stat-card { padding: 16px 10px; border-radius: 20px; text-align: center; }
+    .stat-card small { color: var(--ivory-muted); font-size: 0.72rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.6px; }
+    .stat-card strong { font-size: 1.45rem; font-weight: 800; color: #fff; display: block; margin-top: 4px; }
     .stat-card.accent strong { color: var(--gold); text-shadow: 0 0 14px var(--gold-glow); }
 
-    .tabs-wrap { padding: 12px 12px 4px; }
+    .tabs-wrap { padding: 14px 14px 6px; }
     .tabs {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 5px; border-radius: 16px; gap: 4px;
+      padding: 6px; border-radius: 18px; gap: 6px;
     }
     .tab {
-      padding: 10px 4px; border: none; background: transparent;
-      color: var(--ivory-muted); border-radius: 12px;
-      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      padding: 14px 6px; border: none; background: transparent;
+      color: var(--ivory-muted); border-radius: 14px;
+      font-size: 0.92rem; font-weight: 800; cursor: pointer;
     }
     .tab.active {
       background: linear-gradient(135deg, #f3dc93, #c59d35);
@@ -130,247 +139,257 @@
 
     /* Customer Details Card */
     .cust-card {
-      margin: 8px 12px 4px;
-      padding: 11px 12px;
-      border-radius: 18px;
+      margin: 10px 14px 6px;
+      padding: 14px 16px;
+      border-radius: 20px;
     }
     .cust-title {
-      font-size: 0.68rem; font-weight: 800; color: var(--gold);
-      text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 7px;
+      font-size: 0.82rem; font-weight: 800; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 10px;
     }
-    .cust-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
-    }
+    .cust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .cust-inp {
-      width: 100%; padding: 9px 10px; border-radius: 10px;
-      border: 1px solid rgba(229, 193, 88, 0.25);
-      background: rgba(0, 0, 0, 0.38); color: #fff;
-      font-size: 0.8rem; font-weight: 600; outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(229, 193, 88, 0.32);
+      background: rgba(0, 0, 0, 0.42); color: #fff;
+      font-size: 0.95rem; font-weight: 600; outline: none;
     }
-    .cust-inp::placeholder { color: rgba(248, 243, 230, 0.45); }
+    .cust-inp::placeholder { color: rgba(248, 243, 230, 0.48); }
     .cust-inp.full { grid-column: span 2; }
 
-    .filters { display: flex; gap: 8px; padding: 8px 12px 4px; overflow-x: auto; scrollbar-width: none; }
+    .filters { display: flex; gap: 10px; padding: 10px 14px 6px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .pill {
-      padding: 7px 14px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(229, 193, 88, 0.22);
-      color: var(--ivory-muted); font-size: 0.76rem; font-weight: 700;
+      padding: 10px 18px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(229, 193, 88, 0.25);
+      color: var(--ivory-muted); font-size: 0.9rem; font-weight: 700;
       white-space: nowrap; cursor: pointer;
     }
     .pill.active { background: var(--gold-light); border-color: var(--gold-light); color: #14110a; }
 
     .edit-banner {
-      margin: 8px 12px 0; padding: 10px 14px; border-radius: 14px;
-      background: rgba(229, 193, 88, 0.18); border: 1px solid var(--gold);
-      color: var(--gold-light); font-size: 0.8rem; font-weight: 700;
+      margin: 10px 14px 0; padding: 12px 16px; border-radius: 16px;
+      background: rgba(229, 193, 88, 0.18); border: 1.5px solid var(--gold);
+      color: var(--gold-light); font-size: 0.92rem; font-weight: 700;
       display: flex; justify-content: space-between; align-items: center;
     }
     .edit-banner button {
       background: var(--gold); color: #14110a; border: none;
-      border-radius: 8px; padding: 5px 12px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      border-radius: 9px; padding: 7px 14px; font-size: 0.85rem; font-weight: 800; cursor: pointer;
     }
 
-    .section-title { font-size: 0.72rem; font-weight: 800; color: var(--gold); margin: 14px 14px 8px; text-transform: uppercase; letter-spacing: 1px; }
-    .menu-list { display: flex; flex-direction: column; gap: 11px; padding: 0 12px; }
+    .section-title { font-size: 0.88rem; font-weight: 800; color: var(--gold); margin: 18px 16px 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .menu-list { display: flex; flex-direction: column; gap: 14px; padding: 0 14px; }
 
-    .item-card { border-radius: 20px; padding: 14px; }
-    .item-card.has-qty { border-color: var(--gold); box-shadow: 0 0 22px rgba(229, 193, 88, 0.22), var(--glass-highlight); }
-    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
-    .item-name-wrap { display: flex; align-items: center; gap: 9px; }
-    .diet-dot { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #4ade80; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .diet-dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+    .item-card { border-radius: 22px; padding: 18px; }
+    .item-card.has-qty { border-color: var(--gold); box-shadow: 0 0 24px rgba(229, 193, 88, 0.24), var(--glass-highlight); }
+    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .item-name-wrap { display: flex; align-items: center; gap: 11px; }
+    .diet-dot { width: 18px; height: 18px; border-radius: 5px; border: 2px solid #4ade80; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .diet-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
     .diet-dot.nonveg { border-color: #f87171; }
     .diet-dot.nonveg::after { background: #f87171; }
-    .item-name { font-weight: 700; font-size: 0.95rem; color: #fff; }
+    .item-name { font-weight: 800; font-size: 1.15rem; color: #fff; }
     .item-price {
-      background: rgba(229, 193, 88, 0.14); border: 1px solid rgba(229, 193, 88, 0.35);
-      padding: 4px 10px; border-radius: 9px; font-size: 0.84rem; font-weight: 800; color: var(--gold);
+      background: rgba(229, 193, 88, 0.16); border: 1px solid rgba(229, 193, 88, 0.42);
+      padding: 6px 14px; border-radius: 10px; font-size: 1.05rem; font-weight: 800; color: var(--gold);
     }
 
-    .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .qty-box { border-radius: 15px; padding: 9px 8px; }
+    .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .qty-box { border-radius: 16px; padding: 12px 10px; }
     .qty-box.dine {
       background: linear-gradient(145deg, #f8f3e6 0%, #e6dcc5 100%);
       border: 1px solid rgba(255, 255, 255, 0.8);
     }
     .qty-box.parcel {
-      background: linear-gradient(145deg, rgba(168, 134, 48, 0.32) 0%, rgba(28, 23, 12, 0.9) 100%);
-      border: 1px solid rgba(229, 193, 88, 0.52);
+      background: linear-gradient(145deg, rgba(168, 134, 48, 0.35) 0%, rgba(28, 23, 12, 0.92) 100%);
+      border: 1px solid rgba(229, 193, 88, 0.55);
     }
-    .qty-label { font-size: 0.64rem; font-weight: 800; margin-bottom: 6px; text-align: center; text-transform: uppercase; letter-spacing: 0.4px; }
+    .qty-label { font-size: 0.78rem; font-weight: 800; margin-bottom: 8px; text-align: center; text-transform: uppercase; letter-spacing: 0.4px; }
     .qty-box.dine .qty-label { color: #3d3115; }
     .qty-box.parcel .qty-label { color: var(--gold); }
-    .qty-ctrl { display: flex; align-items: center; justify-content: space-between; border-radius: 10px; padding: 3px; }
-    .qty-box.dine .qty-ctrl { background: rgba(20, 17, 10, 0.08); }
-    .qty-box.parcel .qty-ctrl { background: rgba(0, 0, 0, 0.38); }
-    .qty-btn { width: 34px; height: 34px; border: none; font-size: 1.2rem; font-weight: 800; border-radius: 9px; cursor: pointer; }
+    .qty-ctrl { display: flex; align-items: center; justify-content: space-between; border-radius: 12px; padding: 4px; }
+    .qty-box.dine .qty-ctrl { background: rgba(20, 17, 10, 0.09); }
+    .qty-box.parcel .qty-ctrl { background: rgba(0, 0, 0, 0.42); }
+    .qty-btn { width: 48px; height: 48px; border: none; font-size: 1.5rem; font-weight: 800; border-radius: 11px; cursor: pointer; }
     .qty-btn:active { transform: scale(0.92); }
     .qty-box.dine .qty-btn { background: #1e1b14; color: var(--gold-light); }
     .qty-box.parcel .qty-btn { background: linear-gradient(135deg, #f3dc93, #b38b2d); color: #14110a; }
-    .qty-val { font-weight: 800; font-size: 1rem; min-width: 24px; text-align: center; }
+    .qty-val { font-weight: 800; font-size: 1.3rem; min-width: 32px; text-align: center; }
     .qty-box.dine .qty-val { color: #14110a; }
     .qty-box.parcel .qty-val { color: #fff; }
 
     /* Bottom Bar */
-    .bottom-bar-wrap { position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 30; }
+    .bottom-bar-wrap { position: fixed; bottom: 10px; left: 0; right: 0; padding: 0 12px; z-index: 30; }
     .bottom-bar {
-      background: rgba(12, 11, 9, 0.92);
+      max-width: 956px;
+      margin: 0 auto;
+      background: rgba(12, 11, 9, 0.94);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
-      padding: 10px 12px 12px; border-radius: 22px;
-      border: 1px solid rgba(229, 193, 88, 0.42);
+      padding: 12px 14px 14px; border-radius: 24px;
+      border: 1.5px solid rgba(229, 193, 88, 0.45);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), var(--glass-highlight);
     }
     .calc-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(229, 193, 88, 0.25);
-      border-radius: 14px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(229, 193, 88, 0.28);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
-    .calc-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; align-items: center; }
+    .calc-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: center; }
     .calc-inp {
-      width: 100%; padding: 7px 10px; border-radius: 10px;
-      border: 1px solid rgba(229, 193, 88, 0.35);
-      background: rgba(0, 0, 0, 0.48); color: var(--gold-light);
-      font-size: 0.92rem; font-weight: 800; outline: none;
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid rgba(229, 193, 88, 0.4);
+      background: rgba(0, 0, 0, 0.5); color: var(--gold-light);
+      font-size: 1.1rem; font-weight: 800; outline: none;
     }
     .change-box {
-      background: rgba(229, 193, 88, 0.14); border: 1px solid rgba(229, 193, 88, 0.35);
-      border-radius: 10px; padding: 4px 8px; text-align: center;
+      background: rgba(229, 193, 88, 0.16); border: 1px solid rgba(229, 193, 88, 0.4);
+      border-radius: 11px; padding: 6px 10px; text-align: center;
     }
-    .change-box small { display: block; font-size: 0.58rem; color: var(--ivory-muted); text-transform: uppercase; font-weight: 700; }
-    .change-box strong { font-size: 0.98rem; font-weight: 800; color: var(--gold); }
+    .change-box small { display: block; font-size: 0.68rem; color: var(--ivory-muted); text-transform: uppercase; font-weight: 700; }
+    .change-box strong { font-size: 1.2rem; font-weight: 800; color: var(--gold); }
     .change-box.short strong { color: var(--red); }
 
-    .quick-cash { display: flex; gap: 5px; margin-top: 6px; align-items: center; justify-content: space-between; }
-    .q-btns { display: flex; gap: 5px; }
+    .quick-cash { display: flex; gap: 8px; margin-top: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .q-btns { display: flex; gap: 7px; }
     .q-btn {
-      padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(229, 193, 88, 0.3);
-      background: rgba(229, 193, 88, 0.12); color: var(--gold-light);
-      font-size: 0.66rem; font-weight: 700; cursor: pointer;
+      padding: 6px 12px; border-radius: 9px; border: 1px solid rgba(229, 193, 88, 0.35);
+      background: rgba(229, 193, 88, 0.14); color: var(--gold-light);
+      font-size: 0.82rem; font-weight: 800; cursor: pointer;
     }
-    .print-toggle { display: flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 700; color: var(--gold-light); }
+    .print-toggle { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 700; color: var(--gold-light); }
     .pt-btn {
-      padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(229, 193, 88, 0.3);
+      padding: 6px 14px; border-radius: 9px; border: 1px solid rgba(229, 193, 88, 0.35);
       background: rgba(255, 255, 255, 0.06); color: var(--ivory-muted);
-      font-size: 0.65rem; font-weight: 800; cursor: pointer;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
     }
     .pt-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); }
 
-    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .pay-btn {
-      padding: 7px; border-radius: 10px; border: 1px solid rgba(229, 193, 88, 0.25);
-      background: rgba(255, 255, 255, 0.05); color: var(--ivory-muted);
-      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      padding: 10px; border-radius: 12px; border: 1px solid rgba(229, 193, 88, 0.3);
+      background: rgba(255, 255, 255, 0.06); color: var(--ivory-muted);
+      font-size: 0.95rem; font-weight: 800; cursor: pointer;
     }
     .pay-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); }
-    .pay-btn.upi.active { background: rgba(96, 165, 250, 0.28); color: #fff; border-color: var(--blue); }
+    .pay-btn.upi.active { background: rgba(96, 165, 250, 0.32); color: #fff; border-color: var(--blue); }
 
-    .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .total-box small { display: block; font-size: 0.7rem; color: var(--ivory-muted); }
-    .total-box strong { font-size: 1.35rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 12px var(--gold-glow); }
+    .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .total-box small { display: block; font-size: 0.82rem; color: var(--ivory-muted); font-weight: 600; }
+    .total-box strong { font-size: 1.65rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 12px var(--gold-glow); }
     .save-btn {
       background: linear-gradient(135deg, #f3dc93, #c59d35);
       color: #14110a; border: none;
-      padding: 12px 22px; border-radius: 13px; font-size: 0.92rem; font-weight: 800;
+      padding: 14px 28px; border-radius: 14px; font-size: 1.05rem; font-weight: 800;
       cursor: pointer; box-shadow: 0 8px 20px rgba(229, 193, 88, 0.35);
     }
     .save-btn:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.35); box-shadow: none; }
 
-    .panel { padding: 8px 12px 28px; }
-    .card { border-radius: 20px; padding: 14px; margin-bottom: 11px; }
+    .panel { padding: 10px 14px 32px; }
+    .card { border-radius: 22px; padding: 18px; margin-bottom: 14px; }
     .order-top {
       display: flex; justify-content: space-between; align-items: center;
-      font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;
-      padding-bottom: 8px; border-bottom: 1px solid rgba(229, 193, 88, 0.18);
+      font-weight: 800; font-size: 1.05rem; margin-bottom: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(229, 193, 88, 0.2);
     }
     .cust-meta {
-      font-size: 0.76rem; color: var(--gold-light);
-      background: rgba(229, 193, 88, 0.10);
-      border: 1px solid rgba(229, 193, 88, 0.22);
-      padding: 6px 9px; border-radius: 9px; margin-bottom: 8px;
-      line-height: 1.45;
+      font-size: 0.9rem; color: var(--gold-light);
+      background: rgba(229, 193, 88, 0.12);
+      border: 1px solid rgba(229, 193, 88, 0.25);
+      padding: 8px 12px; border-radius: 10px; margin-bottom: 10px;
+      line-height: 1.5;
     }
-    .cust-meta a { color: var(--gold); text-decoration: none; font-weight: 700; }
+    .cust-meta a { color: var(--gold); text-decoration: none; font-weight: 800; }
 
     .time-pill {
-      display: inline-block; background: rgba(229, 193, 88, 0.16); color: var(--gold-light);
-      font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 5px;
+      display: inline-block; background: rgba(229, 193, 88, 0.18); color: var(--gold-light);
+      font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 7px; margin-left: 6px;
     }
-    .badge { font-size: 0.62rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; border: 1px solid rgba(229, 193, 88, 0.25); }
-    .badge.parcel { background: rgba(229, 193, 88, 0.22); color: var(--gold); }
+    .badge { font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; border: 1px solid rgba(229, 193, 88, 0.28); }
+    .badge.parcel { background: rgba(229, 193, 88, 0.24); color: var(--gold); }
     .badge.dine { background: var(--gold-light); color: #14110a; }
-    .badge.mixed { background: rgba(96, 165, 250, 0.22); color: #bfdbfe; }
-    .badge.cash { background: rgba(229, 193, 88, 0.18); color: var(--gold-light); }
-    .badge.upi { background: rgba(96, 165, 250, 0.22); color: #bfdbfe; }
+    .badge.mixed { background: rgba(96, 165, 250, 0.24); color: #bfdbfe; }
+    .badge.cash { background: rgba(229, 193, 88, 0.2); color: var(--gold-light); }
+    .badge.upi { background: rgba(96, 165, 250, 0.24); color: #bfdbfe; }
 
-    .item-line { display: flex; justify-content: space-between; color: var(--ivory); font-size: 0.82rem; margin: 4px 0; }
+    .item-line { display: flex; justify-content: space-between; color: var(--ivory); font-size: 0.96rem; margin: 6px 0; }
     .order-foot {
       display: flex; justify-content: space-between; align-items: center;
-      margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(229, 193, 88, 0.14);
-      font-weight: 800; font-size: 0.9rem;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(229, 193, 88, 0.16);
+      font-weight: 800; font-size: 1.05rem;
     }
-    .action-row { display: flex; gap: 6px; margin-top: 10px; }
+    .action-row { display: flex; gap: 8px; margin-top: 12px; }
     .act-btn {
-      flex: 1; padding: 8px 4px; border: 1px solid rgba(229, 193, 88, 0.28); border-radius: 10px;
-      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      flex: 1; padding: 11px 6px; border: 1px solid rgba(229, 193, 88, 0.3); border-radius: 12px;
+      font-size: 0.88rem; font-weight: 800; cursor: pointer;
     }
-    .act-btn.edit { background: rgba(248, 243, 230, 0.15); color: var(--gold-light); }
-    .act-btn.print { background: rgba(229, 193, 88, 0.22); color: var(--gold); }
-    .act-btn.del { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: rgba(239, 68, 68, 0.35); }
+    .act-btn.edit { background: rgba(248, 243, 230, 0.16); color: var(--gold-light); }
+    .act-btn.print { background: rgba(229, 193, 88, 0.24); color: var(--gold); }
+    .act-btn.del { background: rgba(239, 68, 68, 0.22); color: #fecaca; border-color: rgba(239, 68, 68, 0.38); }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .inp {
-      width: 100%; padding: 11px 12px; border-radius: 12px;
-      border: 1px solid rgba(229, 193, 88, 0.28);
-      background: rgba(0, 0, 0, 0.38); color: #fff;
-      font-size: 0.86rem; font-weight: 600; outline: none;
+      width: 100%; padding: 13px 14px; border-radius: 12px;
+      border: 1px solid rgba(229, 193, 88, 0.32);
+      background: rgba(0, 0, 0, 0.42); color: #fff;
+      font-size: 0.96rem; font-weight: 600; outline: none;
     }
-    .inp::placeholder { color: rgba(248, 243, 230, 0.45); }
+    .inp::placeholder { color: rgba(248, 243, 230, 0.48); }
     .inp option { background: #14110a; color: #fff; }
 
     .primary-btn {
-      width: 100%; margin-top: 10px; padding: 12px; border: none;
-      border-radius: 13px; background: linear-gradient(135deg, #f3dc93, #c59d35);
-      color: #14110a; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 12px; padding: 14px; border: none;
+      border-radius: 14px; background: linear-gradient(135deg, #f3dc93, #c59d35);
+      color: #14110a; font-size: 1rem; font-weight: 800; cursor: pointer;
     }
     .pdf-btn {
-      width: 100%; margin-bottom: 10px; padding: 12px; border-radius: 14px;
+      width: 100%; margin-bottom: 12px; padding: 14px; border-radius: 14px;
       background: var(--gold-light); border: none; color: #14110a;
-      font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
     }
 
-    .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
     .report-mini {
-      background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(229, 193, 88, 0.18);
-      padding: 10px 8px; border-radius: 14px; text-align: center;
+      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(229, 193, 88, 0.22);
+      padding: 14px 10px; border-radius: 16px; text-align: center;
     }
-    .report-mini small { display: block; font-size: 0.64rem; color: var(--ivory-muted); font-weight: 700; text-transform: uppercase; }
-    .report-mini strong { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .report-mini small { display: block; font-size: 0.76rem; color: var(--ivory-muted); font-weight: 700; text-transform: uppercase; }
+    .report-mini strong { font-size: 1.25rem; font-weight: 800; color: #fff; }
     .report-mini.profit strong { color: var(--gold); }
     .report-mini.loss strong { color: var(--red); }
 
-    table.item-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.78rem; color: var(--ivory); }
-    table.item-tbl th, table.item-tbl td { padding: 8px 4px; text-align: left; border-bottom: 1px solid rgba(229, 193, 88, 0.14); }
-    table.item-tbl th { color: var(--gold); font-size: 0.66rem; text-transform: uppercase; }
+    table.item-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; color: var(--ivory); }
+    table.item-tbl th, table.item-tbl td { padding: 10px 6px; text-align: left; border-bottom: 1px solid rgba(229, 193, 88, 0.16); }
+    table.item-tbl th { color: var(--gold); font-size: 0.78rem; text-transform: uppercase; }
     table.item-tbl td:last-child, table.item-tbl th:last-child { text-align: right; }
 
-    .empty-box { border-radius: 18px; text-align: center; padding: 32px 16px; color: var(--ivory-muted); font-weight: 600; font-size: 0.88rem; }
+    .empty-box { border-radius: 20px; text-align: center; padding: 36px 18px; color: var(--ivory-muted); font-weight: 600; font-size: 1rem; }
     .hidden { display: none; }
 
+    /* Fixed 1/1 Thermal Print Layout (No blank pages) */
     #printReceipt { display: none; }
     @media print {
-      body * { visibility: hidden; }
-      #printReceipt, #printReceipt * { visibility: visible; }
+      @page {
+        size: 80mm auto;
+        margin: 0;
+      }
+      html { font-size: 12px !important; }
+      body {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+      }
+      body > *:not(#printReceipt) {
+        display: none !important;
+      }
       #printReceipt {
         display: block !important;
-        position: fixed;
-        top: 0; left: 0;
         width: 72mm;
-        padding: 10px;
+        padding: 8px;
         background: #fff;
         color: #000;
         font-family: monospace;
@@ -394,98 +413,99 @@
   <div class="orb orb-3"></div>
 </div>
 
-<header class="glass">
-  <div class="header-top">
-    <div class="brand">
-      <div class="logo-badge">🥟</div>
-      <div>
-        <h1>Mom's MoMo</h1>
-        <small id="todayDateLabel">Royal Gold POS</small>
+<div class="app-wrap">
+  <header class="glass">
+    <div class="header-top">
+      <div class="brand">
+        <div class="logo-badge">🥟</div>
+        <div>
+          <h1>Mom's MoMo</h1>
+          <small id="todayDateLabel">Royal Gold POS</small>
+        </div>
+      </div>
+      <span class="status" id="netStatus"><span class="status-dot"></span>Online</span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card glass"><small>Next Order</small><strong id="nextOrderNo">#1</strong></div>
+    <div class="stat-card glass"><small>Today Sales</small><strong id="todaySales">₹0</strong></div>
+    <div class="stat-card glass accent"><small>Net Profit</small><strong id="todayProfit">₹0</strong></div>
+  </div>
+
+  <div class="tabs-wrap">
+    <div class="tabs glass">
+      <button class="tab active" id="tabBilling" onclick="switchView('billing')">🧾 Bill</button>
+      <button class="tab" id="tabHistory" onclick="switchView('history')">🕒 History</button>
+      <button class="tab" id="tabExpenses" onclick="switchView('expenses')">💸 Expense</button>
+      <button class="tab" id="tabReports" onclick="switchView('reports')">📊 Reports</button>
+    </div>
+  </div>
+
+  <!-- BILLING VIEW -->
+  <div id="billingView">
+    <div id="editBanner" class="edit-banner hidden">
+      <span id="editBannerText">Editing Order #1</span>
+      <button onclick="cancelEdit()">Cancel</button>
+    </div>
+
+    <div class="cust-card glass">
+      <div class="cust-title">👤 Customer Details (Optional)</div>
+      <div class="cust-grid">
+        <input type="text" id="custName" class="cust-inp" placeholder="Customer Name" />
+        <input type="tel" id="custPhone" class="cust-inp" placeholder="Phone Number" />
+        <input type="text" id="custLocation" class="cust-inp full" placeholder="Location / Area" />
       </div>
     </div>
-    <span class="status" id="netStatus"><span class="status-dot"></span>Online</span>
-  </div>
-</header>
 
-<div class="stats">
-  <div class="stat-card glass"><small>Next Order</small><strong id="nextOrderNo">#1</strong></div>
-  <div class="stat-card glass"><small>Today Sales</small><strong id="todaySales">₹0</strong></div>
-  <div class="stat-card glass accent"><small>Net Profit</small><strong id="todayProfit">₹0</strong></div>
-</div>
-
-<div class="tabs-wrap">
-  <div class="tabs glass">
-    <button class="tab active" id="tabBilling" onclick="switchView('billing')">🧾 Bill</button>
-    <button class="tab" id="tabHistory" onclick="switchView('history')">🕒 History</button>
-    <button class="tab" id="tabExpenses" onclick="switchView('expenses')">💸 Expense</button>
-    <button class="tab" id="tabReports" onclick="switchView('reports')">📊 Reports</button>
-  </div>
-</div>
-
-<!-- BILLING VIEW -->
-<div id="billingView">
-  <div id="editBanner" class="edit-banner hidden">
-    <span id="editBannerText">Editing Order #1</span>
-    <button onclick="cancelEdit()">Cancel</button>
-  </div>
-
-  <!-- Customer Details -->
-  <div class="cust-card glass">
-    <div class="cust-title">👤 Customer Details (Optional)</div>
-    <div class="cust-grid">
-      <input type="text" id="custName" class="cust-inp" placeholder="Customer Name" />
-      <input type="tel" id="custPhone" class="cust-inp" placeholder="Phone Number" />
-      <input type="text" id="custLocation" class="cust-inp full" placeholder="Location / Area" />
+    <div class="filters">
+      <button class="pill active" onclick="setFilter('All', this)">All Items</button>
+      <button class="pill" onclick="setFilter('Veg', this)">🟢 Veg</button>
+      <button class="pill" onclick="setFilter('Paneer', this)">🟡 Paneer</button>
+      <button class="pill" onclick="setFilter('Chicken', this)">🔴 Chicken</button>
     </div>
+    <div id="menuContainer"></div>
   </div>
 
-  <div class="filters">
-    <button class="pill active" onclick="setFilter('All', this)">All Items</button>
-    <button class="pill" onclick="setFilter('Veg', this)">🟢 Veg</button>
-    <button class="pill" onclick="setFilter('Paneer', this)">🟡 Paneer</button>
-    <button class="pill" onclick="setFilter('Chicken', this)">🔴 Chicken</button>
-  </div>
-  <div id="menuContainer"></div>
-</div>
+  <!-- HISTORY VIEW -->
+  <div id="historyView" class="panel hidden"></div>
 
-<!-- HISTORY VIEW -->
-<div id="historyView" class="panel hidden"></div>
-
-<!-- EXPENSES VIEW -->
-<div id="expensesView" class="panel hidden">
-  <div class="card glass">
-    <div style="font-weight:800;font-size:0.95rem;color:var(--gold-light);">Add Daily Expense</div>
-    <div class="form-grid">
-      <input type="text" id="expTitle" class="inp" placeholder="Item (Gas, Oil, Veg...)" />
-      <input type="number" id="expAmount" class="inp" placeholder="Amount (₹)" min="1" />
+  <!-- EXPENSES VIEW -->
+  <div id="expensesView" class="panel hidden">
+    <div class="card glass">
+      <div style="font-weight:800;font-size:1.1rem;color:var(--gold-light);">Add Daily Expense</div>
+      <div class="form-grid">
+        <input type="text" id="expTitle" class="inp" placeholder="Item (Gas, Oil, Veg...)" />
+        <input type="number" id="expAmount" class="inp" placeholder="Amount (₹)" min="1" />
+      </div>
+      <div class="form-grid">
+        <select id="expCat" class="inp">
+          <option value="Raw Materials">Raw Materials</option>
+          <option value="Gas / Fuel">Gas / Fuel</option>
+          <option value="Disposables">Disposables</option>
+          <option value="Staff / Tea">Staff / Tea</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="expPay" class="inp">
+          <option value="Cash">💵 Cash</option>
+          <option value="UPI">📱 UPI</option>
+        </select>
+      </div>
+      <button class="primary-btn" onclick="addExpense()">+ Save Expense</button>
     </div>
-    <div class="form-grid">
-      <select id="expCat" class="inp">
-        <option value="Raw Materials">Raw Materials</option>
-        <option value="Gas / Fuel">Gas / Fuel</option>
-        <option value="Disposables">Disposables</option>
-        <option value="Staff / Tea">Staff / Tea</option>
-        <option value="Other">Other</option>
-      </select>
-      <select id="expPay" class="inp">
-        <option value="Cash">💵 Cash</option>
-        <option value="UPI">📱 UPI</option>
-      </select>
-    </div>
-    <button class="primary-btn" onclick="addExpense()">+ Save Expense</button>
+    <div id="expenseList"></div>
   </div>
-  <div id="expenseList"></div>
-</div>
 
-<!-- REPORTS VIEW -->
-<div id="reportsView" class="panel hidden">
-  <div class="filters" style="padding: 4px 0 10px;">
-    <button class="pill active" onclick="setReportPeriod('daily', this)">Daily</button>
-    <button class="pill" onclick="setReportPeriod('weekly', this)">Weekly</button>
-    <button class="pill" onclick="setReportPeriod('monthly', this)">Monthly</button>
+  <!-- REPORTS VIEW -->
+  <div id="reportsView" class="panel hidden">
+    <div class="filters" style="padding: 4px 0 12px;">
+      <button class="pill active" onclick="setReportPeriod('daily', this)">Daily</button>
+      <button class="pill" onclick="setReportPeriod('weekly', this)">Weekly</button>
+      <button class="pill" onclick="setReportPeriod('monthly', this)">Monthly</button>
+    </div>
+    <button class="pdf-btn" onclick="downloadPDF()">📄 Download PDF Report</button>
+    <div id="reportContent"></div>
   </div>
-  <button class="pdf-btn" onclick="downloadPDF()">📄 Download PDF Report</button>
-  <div id="reportContent"></div>
 </div>
 
 <!-- BOTTOM BAR -->
@@ -920,7 +940,7 @@
         ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
         <div class="order-foot">
           <span>₹${o.total}${o.change_return > 0 ? ` <small style="font-weight:600;color:var(--gold);">(Paid ₹${o.cash_received}, Bal ₹${o.change_return})</small>` : ""}</span>
-          <span style="font-size:0.7rem;color:${o.synced ? '#4ade80' : '#e5c158'};">${o.synced ? 'Cloud' : 'Local'}</span>
+          <span style="font-size:0.8rem;color:${o.synced ? '#4ade80' : '#e5c158'};">${o.synced ? 'Cloud' : 'Local'}</span>
         </div>
         <div class="action-row">
           <button class="act-btn print" onclick="printOrderReceipt(getOrders()[${idx}])">🖨️ Print</button>
@@ -968,18 +988,18 @@
       return;
     }
     el.innerHTML = `
-      <div class="card glass" style="display:flex;justify-content:space-between;font-weight:800;">
+      <div class="card glass" style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;">
         <span>Today Total Expense</span><span style="color:var(--red);">₹${total}</span>
       </div>
       ${todayEntries.map(({ e, idx }) => `
         <div class="card glass" style="display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <div style="font-weight:700;font-size:0.9rem;">${e.title}</div>
-            <small style="color:var(--ivory-muted);">${e.cat} • ${e.pay} • ${e.time}</small>
+            <div style="font-weight:700;font-size:1.02rem;">${e.title}</div>
+            <small style="color:var(--ivory-muted);font-size:0.82rem;">${e.cat} • ${e.pay} • ${e.time}</small>
           </div>
           <div style="text-align:right;">
-            <div style="font-weight:800;color:var(--red);">₹${e.amount}</div>
-            <button onclick="deleteExpense(${idx})" style="border:none;background:none;color:var(--ivory-muted);font-size:0.7rem;cursor:pointer;">Delete</button>
+            <div style="font-weight:800;color:var(--red);font-size:1.05rem;">₹${e.amount}</div>
+            <button onclick="deleteExpense(${idx})" style="border:none;background:none;color:var(--ivory-muted);font-size:0.8rem;cursor:pointer;">Delete</button>
           </div>
         </div>`).join("")}
     `;
@@ -1028,7 +1048,7 @@
 
     document.getElementById("reportContent").innerHTML = `
       <div class="card glass">
-        <div style="font-weight:800;font-size:0.98rem;color:var(--gold-light);">${label}</div>
+        <div style="font-weight:800;font-size:1.1rem;color:var(--gold-light);">${label}</div>
         <div class="report-grid">
           <div class="report-mini"><small>Total Sales</small><strong>₹${totalSales}</strong></div>
           <div class="report-mini"><small>Expenses</small><strong style="color:var(--red);">₹${totalExp}</strong></div>
@@ -1039,8 +1059,8 @@
         </div>
       </div>
       <div class="card glass">
-        <div style="font-weight:800;font-size:0.92rem;color:var(--gold-light);">Item-wise Sales Summary</div>
-        ${itemRows.length === 0 ? `<div style="color:var(--ivory-muted);font-size:0.82rem;margin-top:8px;">No item sales in this period.</div>` : `
+        <div style="font-weight:800;font-size:1.05rem;color:var(--gold-light);">Item-wise Sales Summary</div>
+        ${itemRows.length === 0 ? `<div style="color:var(--ivory-muted);font-size:0.9rem;margin-top:8px;">No item sales in this period.</div>` : `
           <table class="item-tbl">
             <thead><tr><th>Item</th><th>Dine</th><th>Pcl</th><th>Sales</th></tr></thead>
             <tbody>
