@@ -23,7 +23,7 @@
       --glass-bg: rgba(20, 17, 11, 0.72);
       --glass-border: rgba(245, 208, 97, 0.55);
       --glass-highlight: inset 0 1px 0 0 rgba(255, 248, 220, 0.45), inset 0 -1px 0 0 rgba(245, 208, 97, 0.16);
-      --glass-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.85), 0 0 20px rgba(245, 208, 97, 0.18);
+      --glass-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(245, 208, 97, 0.18);
       --red: #f87171;
       --blue: #60a5fa;
       --green: #4ade80;
@@ -35,12 +35,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html { font-size: 19px; }
+    html { font-size: 16px; }
 
     body {
       margin: 0;
       color: var(--ivory);
-      padding-bottom: 305px;
+      padding-bottom: 270px;
       min-height: 100vh;
       background: var(--obsidian);
       overflow-x: hidden;
@@ -96,17 +96,17 @@
     }
 
     header {
-      margin: 14px 14px 0;
-      padding: 16px 20px;
-      border-radius: 24px;
+      margin: 12px 12px 0;
+      padding: 12px 16px;
+      border-radius: 22px;
       position: sticky;
-      top: 10px;
+      top: 8px;
       z-index: 20;
     }
     .header-top { display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .logo-badge {
-      width: 60px; height: 60px;
+      width: 50px; height: 50px;
       background: #fff;
       border: 2px solid var(--gold);
       border-radius: 50%;
@@ -116,23 +116,23 @@
       animation: logoPulse 3.5s ease-in-out infinite;
     }
     @keyframes logoPulse {
-      0%, 100% { box-shadow: 0 0 14px rgba(245, 208, 97, 0.45); transform: scale(1); }
-      50% { box-shadow: 0 0 28px rgba(245, 208, 97, 0.85); transform: scale(1.04); }
+      0%, 100% { box-shadow: 0 0 12px rgba(245, 208, 97, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 24px rgba(245, 208, 97, 0.85); transform: scale(1.04); }
     }
     .logo-badge img { width: 100%; height: 100%; object-fit: cover; }
-    .brand h1 { margin: 0; font-size: 1.48rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 0 14px var(--gold-glow-soft); letter-spacing: -0.3px; }
-    .brand small { font-size: 0.84rem; color: var(--gold-bright); font-weight: 600; display: block; }
+    .brand h1 { margin: 0; font-size: 1.32rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 0 12px var(--gold-glow-soft); letter-spacing: -0.3px; }
+    .brand small { font-size: 0.78rem; color: var(--gold-bright); font-weight: 600; display: block; }
 
     .status {
-      font-size: 0.85rem; font-weight: 800;
+      font-size: 0.78rem; font-weight: 800;
       background: rgba(22, 163, 74, 0.22);
       border: 1.5px solid #4ade80;
       color: #dcfce7;
-      padding: 8px 16px; border-radius: 99px;
-      display: flex; align-items: center; gap: 7px;
-      box-shadow: 0 0 16px rgba(74, 222, 128, 0.35);
+      padding: 6px 12px; border-radius: 99px;
+      display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
     }
-    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: dotBlink 1.8s infinite; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: dotBlink 1.8s infinite; }
     @keyframes dotBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.8); }
@@ -140,11 +140,11 @@
     .status.offline { background: rgba(245, 208, 97, 0.2); color: var(--gold); border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow-soft); }
     .status.offline .status-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 14px 14px 0; }
-    .stat-card { padding: 16px 10px; border-radius: 20px; text-align: center; }
-    .stat-card small { color: var(--ivory-muted); font-size: 0.72rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.6px; }
-    .stat-card strong { font-size: 1.48rem; font-weight: 800; color: #fff; display: block; margin-top: 4px; }
-    .stat-card.accent strong { color: var(--gold-bright); text-shadow: 0 0 20px var(--gold-glow); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px 0; }
+    .stat-card { padding: 12px 6px; border-radius: 16px; text-align: center; }
+    .stat-card small { color: var(--ivory-muted); font-size: 0.65rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-card strong { font-size: 1.25rem; font-weight: 800; color: #fff; display: block; margin-top: 2px; }
+    .stat-card.accent strong { color: var(--gold-bright); text-shadow: 0 0 16px var(--gold-glow); }
 
     .shimmer-btn { position: relative; overflow: hidden; }
     .shimmer-btn::after {
@@ -157,126 +157,134 @@
       55%, 100% { left: 160%; }
     }
 
-    .tabs-wrap { padding: 14px 14px 6px; }
-    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; border-radius: 18px; gap: 6px; }
+    .tabs-wrap { padding: 10px 12px 4px; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px; border-radius: 16px; gap: 4px; }
     .tab {
-      padding: 14px 6px; border: none; background: transparent;
-      color: var(--ivory-muted); border-radius: 14px;
-      font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      padding: 11px 4px; border: none; background: transparent;
+      color: var(--ivory-muted); border-radius: 12px;
+      font-size: 0.84rem; font-weight: 800; cursor: pointer;
       transition: all 0.25s ease;
     }
     .tab:active { transform: scale(0.94); }
     .tab.active {
       background: linear-gradient(135deg, #fff1b8, #d4a333);
       color: #14110a;
-      box-shadow: 0 0 24px var(--gold-glow);
-    }
-
-    .cust-card { margin: 10px 14px 6px; padding: 14px 16px; border-radius: 20px; }
-    .cust-title {
-      font-size: 0.82rem; font-weight: 800; color: var(--gold-bright);
-      text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 10px;
-      text-shadow: 0 0 10px var(--gold-glow-soft);
-    }
-    .cust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .cust-inp {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1.5px solid rgba(245, 208, 97, 0.42);
-      background: rgba(0, 0, 0, 0.48); color: #fff;
-      font-size: 0.95rem; font-weight: 600; outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .cust-inp:focus { border-color: var(--gold-bright); box-shadow: 0 0 16px var(--gold-glow-soft); }
-    .cust-inp::placeholder { color: rgba(253, 248, 236, 0.5); }
-    .cust-inp.full { grid-column: span 2; }
-
-    .filters { display: flex; gap: 10px; padding: 10px 14px 6px; overflow-x: auto; scrollbar-width: none; }
-    .filters::-webkit-scrollbar { display: none; }
-    .pill {
-      padding: 10px 18px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid rgba(245, 208, 97, 0.35);
-      color: var(--ivory-muted); font-size: 0.9rem; font-weight: 700;
-      white-space: nowrap; cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .pill:active { transform: scale(0.92); }
-    .pill.active {
-      background: var(--gold-light); border-color: var(--gold-light); color: #14110a;
       box-shadow: 0 0 20px var(--gold-glow);
     }
 
+    .cust-card { margin: 8px 12px 4px; padding: 12px; border-radius: 18px; }
+    .cust-title {
+      font-size: 0.72rem; font-weight: 800; color: var(--gold-bright);
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px;
+      text-shadow: 0 0 10px var(--gold-glow-soft);
+    }
+    .cust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cust-inp {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1.5px solid rgba(245, 208, 97, 0.42);
+      background: rgba(0, 0, 0, 0.48); color: #fff;
+      font-size: 0.88rem; font-weight: 600; outline: none;
+    }
+    .cust-inp:focus { border-color: var(--gold-bright); box-shadow: 0 0 14px var(--gold-glow-soft); }
+    .cust-inp::placeholder { color: rgba(253, 248, 236, 0.5); }
+    .cust-inp.full { grid-column: span 2; }
+
+    .filters { display: flex; gap: 8px; padding: 8px 12px 4px; overflow-x: auto; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 8px 14px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(245, 208, 97, 0.35);
+      color: var(--ivory-muted); font-size: 0.82rem; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .pill.active {
+      background: var(--gold-light); border-color: var(--gold-light); color: #14110a;
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
     .edit-banner {
-      margin: 10px 14px 0; padding: 12px 16px; border-radius: 16px;
+      margin: 8px 12px 0; padding: 10px 14px; border-radius: 14px;
       background: rgba(245, 208, 97, 0.22); border: 1.5px solid var(--gold);
-      color: var(--gold-light); font-size: 0.92rem; font-weight: 700;
+      color: var(--gold-light); font-size: 0.85rem; font-weight: 700;
       display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 0 18px var(--gold-glow-soft);
     }
     .edit-banner button {
       background: var(--gold); color: #14110a; border: none;
-      border-radius: 9px; padding: 7px 14px; font-size: 0.85rem; font-weight: 800; cursor: pointer;
+      border-radius: 8px; padding: 6px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
     }
 
-    .section-title { font-size: 0.88rem; font-weight: 800; color: var(--gold-bright); margin: 18px 16px 10px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 10px var(--gold-glow-soft); }
-    .menu-list { display: flex; flex-direction: column; gap: 14px; padding: 0 14px; }
+    /* COMPACT SIDE-BY-SIDE FULL & HALF PLATE GRID */
+    .section-title { font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); margin: 14px 14px 8px; text-transform: uppercase; letter-spacing: 0.9px; text-shadow: 0 0 10px var(--gold-glow-soft); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 0 12px;
+    }
 
     .item-card {
-      border-radius: 22px; padding: 18px;
-      animation: cardSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      border-radius: 16px;
+      padding: 10px 8px;
+      animation: cardSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     @keyframes cardSlideUp {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .item-card.has-qty {
       border-color: var(--gold-bright);
-      box-shadow: 0 0 30px rgba(245, 208, 97, 0.48), var(--glass-highlight);
-      transform: scale(1.01);
+      box-shadow: 0 0 22px rgba(245, 208, 97, 0.55), var(--glass-highlight);
     }
 
-    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .item-name-wrap { display: flex; align-items: center; gap: 11px; }
-    .diet-dot { width: 18px; height: 18px; border-radius: 5px; border: 2px solid #4ade80; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .diet-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; margin-bottom: 8px; }
+    .item-name-wrap { display: flex; align-items: flex-start; gap: 5px; }
+    .diet-dot { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid #4ade80; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .diet-dot::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #4ade80; }
     .diet-dot.nonveg { border-color: #f87171; }
     .diet-dot.nonveg::after { background: #f87171; }
-    .item-name { font-weight: 800; font-size: 1.15rem; color: #fff; }
+    .item-name { font-weight: 800; font-size: 0.78rem; color: #fff; line-height: 1.2; }
     .item-price {
-      background: rgba(245, 208, 97, 0.2); border: 1.5px solid var(--gold);
-      padding: 6px 14px; border-radius: 10px; font-size: 1.05rem; font-weight: 800; color: var(--gold-bright);
-      box-shadow: 0 0 12px var(--gold-glow-soft);
+      background: rgba(245, 208, 97, 0.22); border: 1px solid var(--gold);
+      padding: 2px 6px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; color: var(--gold-bright);
+      white-space: nowrap; flex-shrink: 0;
     }
 
-    .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .qty-box { border-radius: 16px; padding: 12px 10px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .qty-box.dine {
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 5px;
+      border-radius: 9px;
+      margin-top: 5px;
+    }
+    .mini-row.dine {
       background: linear-gradient(145deg, #fffaf0 0%, #f0e3c3 100%);
-      border: 1.5px solid #fff;
-      box-shadow: 0 0 16px rgba(255, 248, 220, 0.28);
+      border: 1px solid #fff;
+      color: #2c230f;
     }
-    .qty-box.parcel {
-      background: linear-gradient(145deg, rgba(197, 150, 44, 0.42) 0%, rgba(30, 24, 12, 0.92) 100%);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 0 16px var(--gold-glow-soft);
+    .mini-row.parcel {
+      background: linear-gradient(145deg, rgba(197, 150, 44, 0.45) 0%, rgba(30, 24, 12, 0.92) 100%);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
     }
-    .qty-label { font-size: 0.78rem; font-weight: 800; margin-bottom: 8px; text-align: center; text-transform: uppercase; letter-spacing: 0.4px; }
-    .qty-box.dine .qty-label { color: #3d3115; }
-    .qty-box.parcel .qty-label { color: var(--gold-bright); }
-    .qty-ctrl { display: flex; align-items: center; justify-content: space-between; border-radius: 12px; padding: 4px; }
-    .qty-box.dine .qty-ctrl { background: rgba(20, 17, 10, 0.09); }
-    .qty-box.parcel .qty-ctrl { background: rgba(0, 0, 0, 0.42); }
-    .qty-btn {
-      width: 48px; height: 48px; border: none; font-size: 1.5rem; font-weight: 800;
-      border-radius: 11px; cursor: pointer;
-      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    .mini-label { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2px; }
+    .mini-ctrl { display: flex; align-items: center; gap: 4px; }
+    .mini-btn {
+      width: 26px; height: 26px; border: none; font-size: 1rem; font-weight: 800;
+      border-radius: 7px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.12s ease;
     }
-    .qty-btn:active { transform: scale(0.84); }
-    .qty-box.dine .qty-btn { background: #1e1b14; color: var(--gold-light); }
-    .qty-box.parcel .qty-btn { background: linear-gradient(135deg, #fff1b8, #d4a333); color: #14110a; box-shadow: 0 0 12px var(--gold-glow); }
-    .qty-val { font-weight: 800; font-size: 1.3rem; min-width: 32px; text-align: center; display: inline-block; }
-    .qty-box.dine .qty-val { color: #14110a; }
-    .qty-box.parcel .qty-val { color: #fff; }
+    .mini-btn:active { transform: scale(0.84); }
+    .mini-row.dine .mini-btn { background: #1e1b14; color: var(--gold-light); }
+    .mini-row.parcel .mini-btn { background: linear-gradient(135deg, #fff1b8, #d4a333); color: #14110a; }
+    .mini-val { font-weight: 800; font-size: 0.88rem; min-width: 16px; text-align: center; }
+    .mini-row.dine .mini-val { color: #14110a; }
+    .mini-row.parcel .mini-val { color: #fff; }
+
     .pop { animation: qtyPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
     @keyframes qtyPop {
       0% { transform: scale(1); }
@@ -284,170 +292,151 @@
       100% { transform: scale(1); }
     }
 
-    .bottom-bar-wrap { position: fixed; bottom: 10px; left: 0; right: 0; padding: 0 12px; z-index: 30; }
+    /* BOTTOM BAR */
+    .bottom-bar-wrap { position: fixed; bottom: 8px; left: 0; right: 0; padding: 0 10px; z-index: 30; }
     .bottom-bar {
-      max-width: 956px; margin: 0 auto;
+      max-width: 960px; margin: 0 auto;
       background: rgba(14, 12, 8, 0.94);
       backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
-      padding: 12px 14px 14px; border-radius: 24px;
+      padding: 10px 12px 12px; border-radius: 22px;
       border: 2px solid var(--gold);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 208, 97, 0.35), var(--glass-highlight);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 0 24px rgba(245, 208, 97, 0.35), var(--glass-highlight);
     }
     .calc-box {
       background: rgba(255, 255, 255, 0.06);
       border: 1.5px solid rgba(245, 208, 97, 0.42);
-      border-radius: 16px; padding: 10px 12px; margin-bottom: 10px;
+      border-radius: 14px; padding: 8px 10px; margin-bottom: 8px;
     }
-    .calc-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: center; }
+    .calc-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; align-items: center; }
     .calc-inp {
-      width: 100%; padding: 10px 12px; border-radius: 11px;
+      width: 100%; padding: 8px 10px; border-radius: 10px;
       border: 1.5px solid rgba(245, 208, 97, 0.52);
       background: rgba(0, 0, 0, 0.5); color: var(--gold-light);
-      font-size: 1.1rem; font-weight: 800; outline: none;
+      font-size: 1rem; font-weight: 800; outline: none;
     }
-    .calc-inp:focus { border-color: var(--gold-bright); box-shadow: 0 0 14px var(--gold-glow-soft); }
     .change-box {
       background: rgba(245, 208, 97, 0.2); border: 1.5px solid var(--gold);
-      border-radius: 11px; padding: 6px 10px; text-align: center;
-      box-shadow: 0 0 12px var(--gold-glow-soft);
+      border-radius: 10px; padding: 5px 8px; text-align: center;
     }
-    .change-box small { display: block; font-size: 0.68rem; color: var(--ivory-muted); text-transform: uppercase; font-weight: 700; }
-    .change-box strong { font-size: 1.2rem; font-weight: 800; color: var(--gold-bright); text-shadow: 0 0 10px var(--gold-glow); }
+    .change-box small { display: block; font-size: 0.62rem; color: var(--ivory-muted); text-transform: uppercase; font-weight: 700; }
+    .change-box strong { font-size: 1.05rem; font-weight: 800; color: var(--gold-bright); }
     .change-box.short strong { color: var(--red); }
 
-    .quick-cash { display: flex; gap: 8px; margin-top: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .q-btns { display: flex; gap: 7px; }
+    .quick-cash { display: flex; gap: 6px; margin-top: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .q-btns { display: flex; gap: 5px; }
     .q-btn {
-      padding: 6px 12px; border-radius: 9px; border: 1.5px solid rgba(245, 208, 97, 0.45);
+      padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(245, 208, 97, 0.45);
       background: rgba(245, 208, 97, 0.16); color: var(--gold-light);
-      font-size: 0.82rem; font-weight: 800; cursor: pointer;
-      transition: transform 0.14s ease, background 0.2s ease;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer;
     }
-    .q-btn:active { transform: scale(0.9); background: var(--gold); color: #14110a; }
-    .print-toggle { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 700; color: var(--gold-light); }
+    .print-toggle { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; color: var(--gold-light); }
     .pt-btn {
-      padding: 6px 14px; border-radius: 9px; border: 1.5px solid rgba(245, 208, 97, 0.45);
+      padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(245, 208, 97, 0.45);
       background: rgba(255, 255, 255, 0.06); color: var(--ivory-muted);
-      font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: all 0.2s ease;
+      font-size: 0.75rem; font-weight: 800; cursor: pointer;
     }
-    .pt-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); box-shadow: 0 0 14px var(--gold-glow); }
+    .pt-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); }
 
-    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     .pay-btn {
-      padding: 10px; border-radius: 12px; border: 1.5px solid rgba(245, 208, 97, 0.35);
+      padding: 8px; border-radius: 10px; border: 1.5px solid rgba(245, 208, 97, 0.35);
       background: rgba(255, 255, 255, 0.06); color: var(--ivory-muted);
-      font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: all 0.22s ease;
+      font-size: 0.88rem; font-weight: 800; cursor: pointer;
     }
-    .pay-btn:active { transform: scale(0.95); }
-    .pay-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); box-shadow: 0 0 18px var(--gold-glow); }
-    .pay-btn.upi.active { background: rgba(96, 165, 250, 0.35); color: #fff; border-color: var(--blue); box-shadow: 0 0 16px rgba(96, 165, 250, 0.4); }
+    .pay-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); }
+    .pay-btn.upi.active { background: rgba(96, 165, 250, 0.35); color: #fff; border-color: var(--blue); }
 
-    .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .total-box small { display: block; font-size: 0.82rem; color: var(--ivory-muted); font-weight: 600; }
-    .total-box strong { font-size: 1.65rem; font-weight: 800; color: var(--gold-bright); text-shadow: 0 0 18px var(--gold-glow); display: inline-block; }
+    .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .total-box small { display: block; font-size: 0.75rem; color: var(--ivory-muted); font-weight: 600; }
+    .total-box strong { font-size: 1.48rem; font-weight: 800; color: var(--gold-bright); text-shadow: 0 0 16px var(--gold-glow); }
     .save-btn {
       background: linear-gradient(135deg, #fff1b8, #d4a333);
       color: #14110a; border: none;
-      padding: 14px 28px; border-radius: 14px; font-size: 1.05rem; font-weight: 800;
-      cursor: pointer; box-shadow: 0 0 26px var(--gold-glow);
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      padding: 12px 22px; border-radius: 12px; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 0 22px var(--gold-glow);
     }
-    .save-btn:active:not(:disabled) { transform: scale(0.93); }
     .save-btn:disabled { background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.4); box-shadow: none; }
     .save-btn:disabled::after { display: none; }
 
-    .panel { padding: 10px 14px 32px; animation: fadeInPanel 0.3s ease; }
+    .panel { padding: 10px 12px 28px; animation: fadeInPanel 0.3s ease; }
     @keyframes fadeInPanel {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .card { border-radius: 22px; padding: 18px; margin-bottom: 14px; }
+    .card { border-radius: 18px; padding: 14px; margin-bottom: 12px; }
     .order-top {
       display: flex; justify-content: space-between; align-items: center;
-      font-weight: 800; font-size: 1.05rem; margin-bottom: 8px;
-      padding-bottom: 10px; border-bottom: 1px solid rgba(245, 208, 97, 0.25);
+      font-weight: 800; font-size: 0.95rem; margin-bottom: 6px;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(245, 208, 97, 0.25);
     }
     .cust-meta {
-      font-size: 0.9rem; color: var(--gold-light);
+      font-size: 0.84rem; color: var(--gold-light);
       background: rgba(245, 208, 97, 0.14);
       border: 1px solid rgba(245, 208, 97, 0.35);
-      padding: 8px 12px; border-radius: 10px; margin-bottom: 10px; line-height: 1.5;
+      padding: 6px 10px; border-radius: 9px; margin-bottom: 8px;
     }
     .cust-meta a { color: var(--gold-bright); text-decoration: none; font-weight: 800; }
-
-    .time-pill {
-      display: inline-block; background: rgba(245, 208, 97, 0.2); color: var(--gold-light);
-      font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 7px; margin-left: 6px;
-    }
-    .badge { font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; border: 1px solid rgba(245, 208, 97, 0.35); }
+    .time-pill { display: inline-block; background: rgba(245, 208, 97, 0.2); color: var(--gold-light); font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 5px; }
+    .badge { font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; border: 1px solid rgba(245, 208, 97, 0.35); }
     .badge.parcel { background: rgba(245, 208, 97, 0.26); color: var(--gold-bright); }
     .badge.dine { background: var(--gold-light); color: #14110a; }
     .badge.mixed { background: rgba(96, 165, 250, 0.26); color: #bfdbfe; }
     .badge.cash { background: rgba(245, 208, 97, 0.22); color: var(--gold-light); }
     .badge.upi { background: rgba(96, 165, 250, 0.26); color: #bfdbfe; }
 
-    .item-line { display: flex; justify-content: space-between; color: var(--ivory); font-size: 0.96rem; margin: 6px 0; }
+    .item-line { display: flex; justify-content: space-between; color: var(--ivory); font-size: 0.88rem; margin: 5px 0; }
     .order-foot {
       display: flex; justify-content: space-between; align-items: center;
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(245, 208, 97, 0.2);
-      font-weight: 800; font-size: 1.05rem;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(245, 208, 97, 0.2);
+      font-weight: 800; font-size: 0.96rem;
     }
-    .action-row { display: flex; gap: 8px; margin-top: 12px; }
-    .act-btn {
-      flex: 1; padding: 11px 6px; border: 1.5px solid rgba(245, 208, 97, 0.38); border-radius: 12px;
-      font-size: 0.88rem; font-weight: 800; cursor: pointer; transition: transform 0.14s ease;
-    }
-    .act-btn:active { transform: scale(0.93); }
+    .action-row { display: flex; gap: 7px; margin-top: 10px; }
+    .act-btn { flex: 1; padding: 9px 5px; border: 1.5px solid rgba(245, 208, 97, 0.38); border-radius: 10px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
     .act-btn.edit { background: rgba(255, 248, 230, 0.18); color: var(--gold-light); }
     .act-btn.print { background: rgba(245, 208, 97, 0.26); color: var(--gold-bright); }
     .act-btn.del { background: rgba(239, 68, 68, 0.24); color: #fecaca; border-color: rgba(239, 68, 68, 0.42); }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .inp {
-      width: 100%; padding: 13px 14px; border-radius: 12px;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1.5px solid rgba(245, 208, 97, 0.38);
       background: rgba(0, 0, 0, 0.44); color: #fff;
-      font-size: 0.96rem; font-weight: 600; outline: none;
+      font-size: 0.9rem; font-weight: 600; outline: none;
     }
-    .inp::placeholder { color: rgba(253, 248, 236, 0.5); }
     .inp option { background: #14110a; color: #fff; }
-
     .primary-btn {
-      width: 100%; margin-top: 12px; padding: 14px; border: none;
-      border-radius: 14px; background: linear-gradient(135deg, #fff1b8, #d4a333);
-      color: #14110a; font-size: 1rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 0 20px var(--gold-glow);
+      width: 100%; margin-top: 10px; padding: 12px; border: none;
+      border-radius: 12px; background: linear-gradient(135deg, #fff1b8, #d4a333);
+      color: #14110a; font-size: 0.94rem; font-weight: 800; cursor: pointer;
     }
     .pdf-btn {
-      width: 100%; margin-bottom: 12px; padding: 14px; border-radius: 14px;
+      width: 100%; margin-bottom: 10px; padding: 12px; border-radius: 12px;
       background: var(--gold-light); border: none; color: #14110a;
-      font-size: 1rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 0 18px var(--gold-glow-soft);
+      font-size: 0.94rem; font-weight: 800; cursor: pointer;
     }
 
-    .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     .report-mini {
       background: rgba(0, 0, 0, 0.38); border: 1.5px solid rgba(245, 208, 97, 0.28);
-      padding: 14px 10px; border-radius: 16px; text-align: center;
+      padding: 12px 8px; border-radius: 14px; text-align: center;
     }
-    .report-mini small { display: block; font-size: 0.76rem; color: var(--ivory-muted); font-weight: 700; text-transform: uppercase; }
-    .report-mini strong { font-size: 1.25rem; font-weight: 800; color: #fff; }
+    .report-mini small { display: block; font-size: 0.7rem; color: var(--ivory-muted); font-weight: 700; text-transform: uppercase; }
+    .report-mini strong { font-size: 1.15rem; font-weight: 800; color: #fff; }
     .report-mini.cash-card { border-color: var(--gold); background: rgba(245, 208, 97, 0.14); }
     .report-mini.cash-card strong { color: var(--gold-bright); }
     .report-mini.upi-card { border-color: var(--blue); background: rgba(96, 165, 250, 0.14); }
     .report-mini.upi-card strong { color: #93c5fd; }
-    .report-mini.profit strong { color: var(--gold-bright); text-shadow: 0 0 12px var(--gold-glow); }
+    .report-mini.profit strong { color: var(--gold-bright); }
     .report-mini.loss strong { color: var(--red); }
 
-    table.item-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; color: var(--ivory); }
-    table.item-tbl th, table.item-tbl td { padding: 10px 6px; text-align: left; border-bottom: 1px solid rgba(245, 208, 97, 0.18); }
-    table.item-tbl th { color: var(--gold-bright); font-size: 0.78rem; text-transform: uppercase; }
+    table.item-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; color: var(--ivory); }
+    table.item-tbl th, table.item-tbl td { padding: 8px 4px; text-align: left; border-bottom: 1px solid rgba(245, 208, 97, 0.18); }
+    table.item-tbl th { color: var(--gold-bright); font-size: 0.72rem; text-transform: uppercase; }
     table.item-tbl td:last-child, table.item-tbl th:last-child { text-align: right; }
 
-    .empty-box { border-radius: 20px; text-align: center; padding: 36px 18px; color: var(--ivory-muted); font-weight: 600; font-size: 1rem; }
+    .empty-box { border-radius: 18px; text-align: center; padding: 30px 14px; color: var(--ivory-muted); font-weight: 600; font-size: 0.92rem; }
     .hidden { display: none; }
 
-    /* Fixed 1/1 Thermal Print Layout with Mom's MoMo Logo */
     #printReceipt { display: none; }
     @media print {
       @page { size: 80mm auto; margin: 0; }
@@ -508,7 +497,6 @@
     </div>
   </div>
 
-  <!-- BILLING VIEW -->
   <div id="billingView">
     <div id="editBanner" class="edit-banner hidden">
       <span id="editBannerText">Editing Order #1</span>
@@ -533,13 +521,11 @@
     <div id="menuContainer"></div>
   </div>
 
-  <!-- HISTORY VIEW -->
   <div id="historyView" class="panel hidden"></div>
 
-  <!-- EXPENSES VIEW -->
   <div id="expensesView" class="panel hidden">
     <div class="card glass">
-      <div style="font-weight:800;font-size:1.1rem;color:var(--gold-light);">Add Daily Expense</div>
+      <div style="font-weight:800;font-size:1rem;color:var(--gold-light);">Add Daily Expense</div>
       <div class="form-grid">
         <input type="text" id="expTitle" class="inp" placeholder="Item (Gas, Oil, Veg...)" />
         <input type="number" id="expAmount" class="inp" placeholder="Amount (₹)" min="1" />
@@ -562,9 +548,8 @@
     <div id="expenseList"></div>
   </div>
 
-  <!-- REPORTS VIEW -->
   <div id="reportsView" class="panel hidden">
-    <div class="filters" style="padding: 4px 0 12px;">
+    <div class="filters" style="padding: 4px 0 10px;">
       <button class="pill active" onclick="setReportPeriod('daily', this)">Daily</button>
       <button class="pill" onclick="setReportPeriod('weekly', this)">Weekly</button>
       <button class="pill" onclick="setReportPeriod('monthly', this)">Monthly</button>
@@ -574,10 +559,9 @@
   </div>
 </div>
 
-<!-- BOTTOM BAR -->
 <div class="bottom-bar-wrap" id="bottomBar">
   <div class="bottom-bar">
-    <div class="calc-box" id="cashCalcBox">
+    <div class="calc-box">
       <div class="calc-row">
         <input type="number" id="cashReceived" class="calc-inp" placeholder="Cash Received ₹" oninput="updateChange()" />
         <div class="change-box" id="changeBox">
@@ -613,11 +597,9 @@
   </div>
 </div>
 
-<!-- THERMAL PRINT RECEIPT -->
 <div id="printReceipt"></div>
 
 <script>
-  // Live Floating Gold Particles Background
   (function initParticles() {
     const canvas = document.getElementById("goldParticles");
     const ctx = canvas.getContext("2d");
@@ -628,29 +610,24 @@
     }
     window.addEventListener("resize", resize);
     resize();
-    for (let i = 0; i < 38; i++) {
+    for (let i = 0; i < 36; i++) {
       particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 2.2 + 0.6,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -Math.random() * 0.45 - 0.15,
-        alpha: Math.random() * 0.55 + 0.2
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.3, vy: -Math.random() * 0.4 - 0.15,
+        alpha: Math.random() * 0.5 + 0.2
       });
     }
     function draw() {
       ctx.clearRect(0, 0, w, h);
       for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx; p.y += p.vy;
         if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
         if (p.x < -10) p.x = w + 10;
         if (p.x > w + 10) p.x = -10;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(245, 208, 97, ${p.alpha})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = "rgba(245, 208, 97, 0.8)";
         ctx.fill();
       }
       requestAnimationFrame(draw);
@@ -662,7 +639,7 @@
   const SUPABASE_KEY = "sb_publishable_oD3bawSwszjgZP_0m6EEHQ_KENSTDh3";
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // Full & Half Plate Menu
+  // Paired Full & Half Menu (Displayed side-by-side in 2 columns)
   const MENU = [
     { cat: "Veg", id: "veg_stm_maida", name: "Veg Steamed Maida (Full)", price: 70, veg: true },
     { cat: "Veg", id: "veg_stm_maida_half", name: "Veg Steamed Maida (Half)", price: 35, veg: true },
@@ -750,19 +727,10 @@
     const rec = Number(document.getElementById("cashReceived").value || 0);
     const box = document.getElementById("changeBox");
     const out = document.getElementById("changeReturn");
-    if (!rec) {
-      box.classList.remove("short");
-      out.innerText = "₹0";
-      return;
-    }
+    if (!rec) { box.classList.remove("short"); out.innerText = "₹0"; return; }
     const diff = rec - total;
-    if (diff < 0) {
-      box.classList.add("short");
-      out.innerText = `-₹${Math.abs(diff)}`;
-    } else {
-      box.classList.remove("short");
-      out.innerText = `₹${diff}`;
-    }
+    if (diff < 0) { box.classList.add("short"); out.innerText = `-₹${Math.abs(diff)}`; }
+    else { box.classList.remove("short"); out.innerText = `₹${diff}`; }
   }
 
   function setFilter(cat, btn) {
@@ -778,11 +746,11 @@
     let delayIdx = 0;
     container.innerHTML = cats.map(cat => `
       <div class="section-title">${cat} Momos</div>
-      <div class="menu-list">
+      <div class="menu-grid">
         ${MENU.filter(i => i.cat === cat).map(i => {
           const entry = cart[i.id] || { dine: 0, parcel: 0 };
           const hasQty = (entry.dine + entry.parcel) > 0;
-          const delay = (delayIdx++ * 35) + "ms";
+          const delay = (delayIdx++ * 28) + "ms";
           return `
           <div class="item-card glass ${hasQty ? 'has-qty' : ''}" id="card_${i.id}" style="animation-delay:${delay}">
             <div class="item-head">
@@ -792,21 +760,21 @@
               </div>
               <span class="item-price">₹${i.price}</span>
             </div>
-            <div class="split-row">
-              <div class="qty-box dine">
-                <div class="qty-label">Dine-In (₹0)</div>
-                <div class="qty-ctrl">
-                  <button class="qty-btn" onclick="changeQty('${i.id}', 'dine', -1)">−</button>
-                  <span class="qty-val" id="dine_${i.id}">${entry.dine}</span>
-                  <button class="qty-btn" onclick="changeQty('${i.id}', 'dine', 1)">+</button>
+            <div>
+              <div class="mini-row dine">
+                <span class="mini-label">Dine (₹0)</span>
+                <div class="mini-ctrl">
+                  <button class="mini-btn" onclick="changeQty('${i.id}', 'dine', -1)">−</button>
+                  <span class="mini-val" id="dine_${i.id}">${entry.dine}</span>
+                  <button class="mini-btn" onclick="changeQty('${i.id}', 'dine', 1)">+</button>
                 </div>
               </div>
-              <div class="qty-box parcel">
-                <div class="qty-label">Parcel (+₹5/plate)</div>
-                <div class="qty-ctrl">
-                  <button class="qty-btn" onclick="changeQty('${i.id}', 'parcel', -1)">−</button>
-                  <span class="qty-val" id="parcel_${i.id}">${entry.parcel}</span>
-                  <button class="qty-btn" onclick="changeQty('${i.id}', 'parcel', 1)">+</button>
+              <div class="mini-row parcel">
+                <span class="mini-label">Pcl (+₹5)</span>
+                <div class="mini-ctrl">
+                  <button class="mini-btn" onclick="changeQty('${i.id}', 'parcel', -1)">−</button>
+                  <span class="mini-val" id="parcel_${i.id}">${entry.parcel}</span>
+                  <button class="mini-btn" onclick="changeQty('${i.id}', 'parcel', 1)">+</button>
                 </div>
               </div>
             </div>
@@ -910,12 +878,8 @@
 
     const img = document.getElementById("printLogoImg");
     const doPrint = () => setTimeout(() => window.print(), 250);
-    if (img && !img.complete) {
-      img.onload = doPrint;
-      img.onerror = doPrint;
-    } else {
-      doPrint();
-    }
+    if (img && !img.complete) { img.onload = doPrint; img.onerror = doPrint; }
+    else { doPrint(); }
   }
 
   async function saveOrder() {
@@ -925,7 +889,6 @@
     const custName = document.getElementById("custName").value.trim();
     const custPhone = document.getElementById("custPhone").value.trim();
     const custLocation = document.getElementById("custLocation").value.trim();
-
     const cashRec = payMode === "Cash" ? Number(document.getElementById("cashReceived").value || 0) : 0;
     const changeRet = (payMode === "Cash" && cashRec >= total) ? (cashRec - total) : 0;
 
@@ -939,30 +902,21 @@
 
     if (editingOrderIndex !== null) {
       const existing = orders[editingOrderIndex];
-      existing.order_type = orderType;
-      existing.items = itemsList;
-      existing.subtotal = subtotal;
-      existing.parcel_charge = parcelCharge;
-      existing.total = total;
-      existing.payment_mode = payMode;
-      existing.cash_received = cashRec;
-      existing.change_return = changeRet;
-      existing.customer_name = custName;
-      existing.customer_phone = custPhone;
-      existing.customer_location = custLocation;
+      existing.order_type = orderType; existing.items = itemsList;
+      existing.subtotal = subtotal; existing.parcel_charge = parcelCharge; existing.total = total;
+      existing.payment_mode = payMode; existing.cash_received = cashRec; existing.change_return = changeRet;
+      existing.customer_name = custName; existing.customer_phone = custPhone; existing.customer_location = custLocation;
       saveOrdersLocal(orders);
       const editedNo = existing.order_no;
       if (shouldPrint) printOrderReceipt(existing);
-      cancelEdit();
-      updateStats();
+      cancelEdit(); updateStats();
       alert(`Order #${editedNo} updated! Total: ₹${total}`);
       return;
     }
 
     const todayOrders = orders.filter(o => o.date === todayStr);
     const orderNo = todayOrders.length + 1;
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+    const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
 
     const newOrder = {
       order_no: orderNo, date: todayStr, time: timeStr,
@@ -974,14 +928,10 @@
 
     if (db && navigator.onLine) {
       const { error } = await db.from("orders").insert([{
-        order_no: newOrder.order_no,
-        order_date: newOrder.date,
-        order_time: newOrder.time,
+        order_no: newOrder.order_no, order_date: newOrder.date, order_time: newOrder.time,
         order_type: `${newOrder.order_type} (${newOrder.payment_mode})`,
-        items: newOrder.items,
-        subtotal: newOrder.subtotal,
-        parcel_charge: newOrder.parcel_charge,
-        total: newOrder.total
+        items: newOrder.items, subtotal: newOrder.subtotal,
+        parcel_charge: newOrder.parcel_charge, total: newOrder.total
       }]);
       if (!error) newOrder.synced = true;
     }
@@ -989,15 +939,11 @@
     orders.unshift(newOrder);
     saveOrdersLocal(orders);
     speakTamil(orderNo, total);
-
     if (shouldPrint) printOrderReceipt(newOrder);
 
-    cart = {};
-    clearCustomerFields();
+    cart = {}; clearCustomerFields();
     document.getElementById("cashReceived").value = "";
-    renderMenu();
-    updateTotal();
-    updateStats();
+    renderMenu(); updateTotal(); updateStats();
 
     const changeMsg = (payMode === "Cash" && cashRec >= total) ? `\nCash: ₹${cashRec} | Balance: ₹${changeRet}` : "";
     alert(`Order #${orderNo} saved (${payMode})! Total: ₹${total}${changeMsg}`);
@@ -1007,8 +953,7 @@
     const orders = getOrders();
     const o = orders[idx];
     if (!o) return;
-    editingOrderIndex = idx;
-    cart = {};
+    editingOrderIndex = idx; cart = {};
     o.items.forEach(it => {
       const m = MENU.find(x => x.name === it.name);
       if (!m) return;
@@ -1023,62 +968,43 @@
     document.getElementById("custLocation").value = o.customer_location || "";
     document.getElementById("editBannerText").innerText = `Editing Order #${o.order_no}`;
     document.getElementById("editBanner").classList.remove("hidden");
-    switchView("billing");
-    renderMenu();
-    updateTotal();
+    switchView("billing"); renderMenu(); updateTotal();
   }
 
   function cancelEdit() {
-    editingOrderIndex = null;
-    cart = {};
-    clearCustomerFields();
+    editingOrderIndex = null; cart = {}; clearCustomerFields();
     document.getElementById("cashReceived").value = "";
     document.getElementById("editBanner").classList.add("hidden");
-    renderMenu();
-    updateTotal();
+    renderMenu(); updateTotal();
   }
 
   function deleteOrder(idx) {
     if (!confirm("Indha order-ai delete pannalama?")) return;
-    const orders = getOrders();
-    orders.splice(idx, 1);
-    saveOrdersLocal(orders);
-    updateStats();
-    renderHistory();
+    const orders = getOrders(); orders.splice(idx, 1); saveOrdersLocal(orders);
+    updateStats(); renderHistory();
   }
 
   function renderHistory() {
     const all = getOrders();
     const todayEntries = all.map((o, idx) => ({ o, idx })).filter(x => x.o.date === todayStr);
     const el = document.getElementById("historyView");
-    if (todayEntries.length === 0) {
-      el.innerHTML = `<div class="empty-box glass">🥟 Innaiku innum orders illa.</div>`;
-      return;
-    }
+    if (todayEntries.length === 0) { el.innerHTML = `<div class="empty-box glass">🥟 Innaiku innum orders illa.</div>`; return; }
     el.innerHTML = todayEntries.map(({ o, idx }) => {
       const pm = o.payment_mode || "Cash";
       const badgeCls = o.order_type === "Parcel" ? "parcel" : (o.order_type === "Mixed" ? "mixed" : "dine");
       const hasCust = o.customer_name || o.customer_phone || o.customer_location;
-      const custHtml = hasCust ? `
-        <div class="cust-meta">
-          ${o.customer_name ? `👤 <b>${o.customer_name}</b>` : ""}
-          ${o.customer_phone ? ` &nbsp;•&nbsp; 📞 <a href="tel:${o.customer_phone}">${o.customer_phone}</a>` : ""}
-          ${o.customer_location ? `<br/>📍 ${o.customer_location}` : ""}
-        </div>` : "";
+      const custHtml = hasCust ? `<div class="cust-meta">${o.customer_name ? `👤 <b>${o.customer_name}</b>` : ""}${o.customer_phone ? ` &nbsp;•&nbsp; 📞 <a href="tel:${o.customer_phone}">${o.customer_phone}</a>` : ""}${o.customer_location ? `<br/>📍 ${o.customer_location}` : ""}</div>` : "";
       return `
       <div class="card glass">
         <div class="order-top">
           <span>#${o.order_no}<span class="time-pill">🕒 ${o.time}</span></span>
-          <span>
-            <span class="badge ${pm === 'UPI' ? 'upi' : 'cash'}">${pm}</span>
-            <span class="badge ${badgeCls}">${o.order_type}</span>
-          </span>
+          <span><span class="badge ${pm === 'UPI' ? 'upi' : 'cash'}">${pm}</span> <span class="badge ${badgeCls}">${o.order_type}</span></span>
         </div>
         ${custHtml}
         ${o.items.map(i => `<div class="item-line"><span>${i.name} × ${i.qty}</span><b>${i.type || o.order_type}</b></div>`).join("")}
         <div class="order-foot">
-          <span>₹${o.total}${o.change_return > 0 ? ` <small style="font-weight:600;color:var(--gold);">(Paid ₹${o.cash_received}, Bal ₹${o.change_return})</small>` : ""}</span>
-          <span style="font-size:0.8rem;color:${o.synced ? '#4ade80' : '#f5d061'};">${o.synced ? 'Cloud' : 'Local'}</span>
+          <span>₹${o.total}${o.change_return > 0 ? ` <small style="color:var(--gold);">(Paid ₹${o.cash_received}, Bal ₹${o.change_return})</small>` : ""}</span>
+          <span style="font-size:0.75rem;color:${o.synced ? '#4ade80' : '#f5d061'};">${o.synced ? 'Cloud' : 'Local'}</span>
         </div>
         <div class="action-row">
           <button class="act-btn print" onclick="printOrderReceipt(getOrders()[${idx}])">🖨️ Print</button>
@@ -1096,24 +1022,15 @@
     const pay = document.getElementById("expPay").value;
     if (!title || !amount || amount <= 0) { alert("Expense name & amount enter pannunga!"); return; }
     const list = getExpenses();
-    list.unshift({
-      date: todayStr,
-      time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true }),
-      title, amount, cat, pay
-    });
+    list.unshift({ date: todayStr, time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true }), title, amount, cat, pay });
     saveExpensesLocal(list);
-    document.getElementById("expTitle").value = "";
-    document.getElementById("expAmount").value = "";
-    updateStats();
-    renderExpenses();
+    document.getElementById("expTitle").value = ""; document.getElementById("expAmount").value = "";
+    updateStats(); renderExpenses();
   }
 
   function deleteExpense(idx) {
-    const list = getExpenses();
-    list.splice(idx, 1);
-    saveExpensesLocal(list);
-    updateStats();
-    renderExpenses();
+    const list = getExpenses(); list.splice(idx, 1); saveExpensesLocal(list);
+    updateStats(); renderExpenses();
   }
 
   function renderExpenses() {
@@ -1121,26 +1038,13 @@
     const todayEntries = all.map((e, idx) => ({ e, idx })).filter(x => x.e.date === todayStr);
     const total = todayEntries.reduce((s, x) => s + Number(x.e.amount), 0);
     const el = document.getElementById("expenseList");
-    if (todayEntries.length === 0) {
-      el.innerHTML = `<div class="empty-box glass">💸 Innaiku expenses ethuvum add pannala.</div>`;
-      return;
-    }
-    el.innerHTML = `
-      <div class="card glass" style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;">
-        <span>Today Total Expense</span><span style="color:var(--red);">₹${total}</span>
-      </div>
-      ${todayEntries.map(({ e, idx }) => `
+    if (todayEntries.length === 0) { el.innerHTML = `<div class="empty-box glass">💸 Innaiku expenses ethuvum add pannala.</div>`; return; }
+    el.innerHTML = `<div class="card glass" style="display:flex;justify-content:space-between;font-weight:800;"><span>Today Total Expense</span><span style="color:var(--red);">₹${total}</span></div>` +
+      todayEntries.map(({ e, idx }) => `
         <div class="card glass" style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-weight:700;font-size:1.02rem;">${e.title}</div>
-            <small style="color:var(--ivory-muted);font-size:0.82rem;">${e.cat} • ${e.pay} • ${e.time}</small>
-          </div>
-          <div style="text-align:right;">
-            <div style="font-weight:800;color:var(--red);font-size:1.05rem;">₹${e.amount}</div>
-            <button onclick="deleteExpense(${idx})" style="border:none;background:none;color:var(--ivory-muted);font-size:0.8rem;cursor:pointer;">Delete</button>
-          </div>
-        </div>`).join("")}
-    `;
+          <div><div style="font-weight:700;">${e.title}</div><small style="color:var(--ivory-muted);font-size:0.78rem;">${e.cat} • ${e.pay} • ${e.time}</small></div>
+          <div style="text-align:right;"><div style="font-weight:800;color:var(--red);">₹${e.amount}</div><button onclick="deleteExpense(${idx})" style="border:none;background:none;color:var(--ivory-muted);font-size:0.75rem;cursor:pointer;">Delete</button></div>
+        </div>`).join("");
   }
 
   function setReportPeriod(period, btn) {
@@ -1152,8 +1056,7 @@
 
   function inPeriod(dateStr, period) {
     if (!dateStr) return false;
-    const now = new Date();
-    const d = new Date(dateStr + "T00:00:00");
+    const now = new Date(); const d = new Date(dateStr + "T00:00:00");
     if (period === "daily") return dateStr === todayStr;
     if (period === "weekly") { const diff = (now - d) / 86400000; return diff >= 0 && diff < 7; }
     if (period === "monthly") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
@@ -1163,7 +1066,6 @@
   function renderReports() {
     const orders = getOrders().filter(o => inPeriod(o.date, reportPeriod));
     const expenses = getExpenses().filter(e => inPeriod(e.date, reportPeriod));
-
     const totalSales = orders.reduce((s, o) => s + Number(o.total || 0), 0);
     const cashSales = orders.filter(o => (o.payment_mode || "Cash") === "Cash").reduce((s, o) => s + Number(o.total || 0), 0);
     const upiSales = orders.filter(o => o.payment_mode === "UPI").reduce((s, o) => s + Number(o.total || 0), 0);
@@ -1181,12 +1083,11 @@
     });
     const itemRows = Object.values(itemMap).sort((a, b) => (b.dine + b.parcel) - (a.dine + a.parcel));
     const label = reportPeriod === "daily" ? "Daily Report (Today)" : (reportPeriod === "weekly" ? "Weekly Report (Last 7 Days)" : "Monthly Report");
-
     lastReportData = { label, ordersCount: orders.length, totalSales, cashSales, upiSales, totalExp, profit, itemRows };
 
     document.getElementById("reportContent").innerHTML = `
       <div class="card glass">
-        <div style="font-weight:800;font-size:1.1rem;color:var(--gold-light);">${label}</div>
+        <div style="font-weight:800;color:var(--gold-light);">${label}</div>
         <div class="report-grid">
           <div class="report-mini cash-card"><small>💵 Total Cash</small><strong>₹${cashSales}</strong></div>
           <div class="report-mini upi-card"><small>📱 Total UPI / GPay</small><strong>₹${upiSales}</strong></div>
@@ -1197,16 +1098,13 @@
         </div>
       </div>
       <div class="card glass">
-        <div style="font-weight:800;font-size:1.05rem;color:var(--gold-light);">Item-wise Sales Summary</div>
-        ${itemRows.length === 0 ? `<div style="color:var(--ivory-muted);font-size:0.9rem;margin-top:8px;">No item sales in this period.</div>` : `
+        <div style="font-weight:800;color:var(--gold-light);">Item-wise Sales Summary</div>
+        ${itemRows.length === 0 ? `<div style="color:var(--ivory-muted);font-size:0.85rem;margin-top:6px;">No item sales in this period.</div>` : `
           <table class="item-tbl">
             <thead><tr><th>Item</th><th>Dine</th><th>Pcl</th><th>Sales</th></tr></thead>
-            <tbody>
-              ${itemRows.map(r => `<tr><td><b>${r.name}</b></td><td>${r.dine}</td><td>${r.parcel}</td><td><b>₹${r.rev}</b></td></tr>`).join("")}
-            </tbody>
+            <tbody>${itemRows.map(r => `<tr><td><b>${r.name}</b></td><td>${r.dine}</td><td>${r.parcel}</td><td><b>₹${r.rev}</b></td></tr>`).join("")}</tbody>
           </table>`}
-      </div>
-    `;
+      </div>`;
   }
 
   function downloadPDF() {
@@ -1214,39 +1112,22 @@
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
     const r = lastReportData;
-
-    doc.setFontSize(18);
-    doc.text("Mom's MoMo — Sales Report", 14, 18);
-    doc.setFontSize(11);
-    doc.text(`${r.label}   |   Date: ${todayStr}`, 14, 26);
-
-    doc.line(14, 30, 196, 30);
-    doc.setFontSize(12);
+    doc.setFontSize(18); doc.text("Mom's MoMo — Sales Report", 14, 18);
+    doc.setFontSize(11); doc.text(`${r.label}   |   Date: ${todayStr}`, 14, 26);
+    doc.line(14, 30, 196, 30); doc.setFontSize(12);
     doc.text(`Total Orders     : ${r.ordersCount}`, 14, 40);
     doc.text(`Total Sales      : Rs. ${r.totalSales}`, 14, 48);
     doc.text(`Total Cash Sales : Rs. ${r.cashSales}`, 14, 56);
     doc.text(`Total UPI/GPay   : Rs. ${r.upiSales}`, 14, 64);
     doc.text(`Expenses         : Rs. ${r.totalExp}`, 14, 72);
     doc.text(`Net Profit       : Rs. ${r.profit}`, 14, 80);
-
-    doc.line(14, 86, 196, 86);
-    doc.setFontSize(13);
-    doc.text("Item-wise Breakdown", 14, 96);
-    doc.setFontSize(10);
-    let y = 104;
-    doc.text("Item Name", 14, y);
-    doc.text("Dine-In", 105, y);
-    doc.text("Parcel", 135, y);
-    doc.text("Amount", 165, y);
-    y += 6;
+    doc.line(14, 86, 196, 86); doc.setFontSize(13); doc.text("Item-wise Breakdown", 14, 96);
+    doc.setFontSize(10); let y = 104;
+    doc.text("Item Name", 14, y); doc.text("Dine-In", 105, y); doc.text("Parcel", 135, y); doc.text("Amount", 165, y); y += 6;
     r.itemRows.forEach(row => {
-      doc.text(row.name, 14, y);
-      doc.text(String(row.dine), 110, y);
-      doc.text(String(row.parcel), 140, y);
-      doc.text(`Rs. ${row.rev}`, 165, y);
-      y += 7;
+      doc.text(row.name, 14, y); doc.text(String(row.dine), 110, y);
+      doc.text(String(row.parcel), 140, y); doc.text(`Rs. ${row.rev}`, 165, y); y += 7;
     });
-
     doc.save(`MomsMoMo_${reportPeriod}_${todayStr}.pdf`);
   }
 
@@ -1272,11 +1153,7 @@
 
   window.addEventListener("online", updateNet);
   window.addEventListener("offline", updateNet);
-  updateNet();
-
-  renderMenu();
-  updateTotal();
-  updateStats();
+  updateNet(); renderMenu(); updateTotal(); updateStats();
 </script>
 </body>
 </html>
