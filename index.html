@@ -35,9 +35,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      font-size: 19px;
-    }
+    html { font-size: 19px; }
 
     body {
       margin: 0;
@@ -49,10 +47,7 @@
       position: relative;
     }
 
-    .app-wrap {
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    .app-wrap { max-width: 980px; margin: 0 auto; }
 
     /* LIVE LIQUID-GOLD WALLPAPER BACKGROUND */
     .ambient-bg {
@@ -89,15 +84,8 @@
       100% { transform: translate(-20px, 40px) scale(1.06) rotate(-8deg); }
     }
 
-    /* Floating Gold Particles Canvas */
-    #goldParticles {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-    }
+    #goldParticles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 
-    /* Glass Cards with Luminous Glow */
     .glass {
       background: var(--glass-bg);
       backdrop-filter: blur(26px) saturate(185%);
@@ -107,7 +95,6 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    /* Header */
     header {
       margin: 14px 14px 0;
       padding: 16px 20px;
@@ -153,38 +140,25 @@
     .status.offline { background: rgba(245, 208, 97, 0.2); color: var(--gold); border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow-soft); }
     .status.offline .status-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 
-    /* Stats */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 14px 14px 0; }
     .stat-card { padding: 16px 10px; border-radius: 20px; text-align: center; }
     .stat-card small { color: var(--ivory-muted); font-size: 0.72rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.6px; }
     .stat-card strong { font-size: 1.48rem; font-weight: 800; color: #fff; display: block; margin-top: 4px; }
     .stat-card.accent strong { color: var(--gold-bright); text-shadow: 0 0 20px var(--gold-glow); }
 
-    /* Shimmer Animation for Primary Gold Buttons */
-    .shimmer-btn {
-      position: relative;
-      overflow: hidden;
-    }
+    .shimmer-btn { position: relative; overflow: hidden; }
     .shimmer-btn::after {
-      content: "";
-      position: absolute;
-      top: 0; left: -120%;
-      width: 65%; height: 100%;
+      content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
       background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.52) 50%, transparent 80%);
-      animation: shimmerSweep 3.4s infinite;
-      pointer-events: none;
+      animation: shimmerSweep 3.4s infinite; pointer-events: none;
     }
     @keyframes shimmerSweep {
       0% { left: -120%; }
       55%, 100% { left: 160%; }
     }
 
-    /* Tabs */
     .tabs-wrap { padding: 14px 14px 6px; }
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px; border-radius: 18px; gap: 6px;
-    }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; border-radius: 18px; gap: 6px; }
     .tab {
       padding: 14px 6px; border: none; background: transparent;
       color: var(--ivory-muted); border-radius: 14px;
@@ -198,7 +172,6 @@
       box-shadow: 0 0 24px var(--gold-glow);
     }
 
-    /* Customer Card */
     .cust-card { margin: 10px 14px 6px; padding: 14px 16px; border-radius: 20px; }
     .cust-title {
       font-size: 0.82rem; font-weight: 800; color: var(--gold-bright);
@@ -217,7 +190,6 @@
     .cust-inp::placeholder { color: rgba(253, 248, 236, 0.5); }
     .cust-inp.full { grid-column: span 2; }
 
-    /* Filters */
     .filters { display: flex; gap: 10px; padding: 10px 14px 6px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .pill {
@@ -246,7 +218,6 @@
       border-radius: 9px; padding: 7px 14px; font-size: 0.85rem; font-weight: 800; cursor: pointer;
     }
 
-    /* Menu Cards with Slide-In Animation */
     .section-title { font-size: 0.88rem; font-weight: 800; color: var(--gold-bright); margin: 18px 16px 10px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 10px var(--gold-glow-soft); }
     .menu-list { display: flex; flex-direction: column; gap: 14px; padding: 0 14px; }
 
@@ -313,14 +284,11 @@
       100% { transform: scale(1); }
     }
 
-    /* Bottom Bar */
     .bottom-bar-wrap { position: fixed; bottom: 10px; left: 0; right: 0; padding: 0 12px; z-index: 30; }
     .bottom-bar {
-      max-width: 956px;
-      margin: 0 auto;
+      max-width: 956px; margin: 0 auto;
       background: rgba(14, 12, 8, 0.94);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
       padding: 12px 14px 14px; border-radius: 24px;
       border: 2px solid var(--gold);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 208, 97, 0.35), var(--glass-highlight);
@@ -388,7 +356,6 @@
     .save-btn:disabled { background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.4); box-shadow: none; }
     .save-btn:disabled::after { display: none; }
 
-    /* Panels */
     .panel { padding: 10px 14px 32px; animation: fadeInPanel 0.3s ease; }
     @keyframes fadeInPanel {
       from { opacity: 0; transform: translateY(10px); }
@@ -465,6 +432,10 @@
     }
     .report-mini small { display: block; font-size: 0.76rem; color: var(--ivory-muted); font-weight: 700; text-transform: uppercase; }
     .report-mini strong { font-size: 1.25rem; font-weight: 800; color: #fff; }
+    .report-mini.cash-card { border-color: var(--gold); background: rgba(245, 208, 97, 0.14); }
+    .report-mini.cash-card strong { color: var(--gold-bright); }
+    .report-mini.upi-card { border-color: var(--blue); background: rgba(96, 165, 250, 0.14); }
+    .report-mini.upi-card strong { color: #93c5fd; }
     .report-mini.profit strong { color: var(--gold-bright); text-shadow: 0 0 12px var(--gold-glow); }
     .report-mini.loss strong { color: var(--red); }
 
@@ -479,21 +450,13 @@
     /* Fixed 1/1 Thermal Print Layout with Mom's MoMo Logo */
     #printReceipt { display: none; }
     @media print {
-      @page {
-        size: 80mm auto;
-        margin: 0;
-      }
+      @page { size: 80mm auto; margin: 0; }
       html { font-size: 12px !important; }
       body { padding: 0 !important; margin: 0 !important; background: #fff !important; }
       body > *:not(#printReceipt) { display: none !important; }
       #printReceipt {
-        display: block !important;
-        width: 72mm;
-        padding: 8px;
-        background: #fff;
-        color: #000;
-        font-family: monospace;
-        font-size: 12px;
+        display: block !important; width: 72mm; padding: 8px;
+        background: #fff; color: #000; font-family: monospace; font-size: 12px;
       }
       .pr-center { text-align: center; }
       .pr-logo-img { width: 42mm; max-width: 120px; height: auto; display: block; margin: 0 auto 4px; }
@@ -699,15 +662,24 @@
   const SUPABASE_KEY = "sb_publishable_oD3bawSwszjgZP_0m6EEHQ_KENSTDh3";
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  // Full & Half Plate Menu
   const MENU = [
-    { cat: "Veg", id: "veg_stm_maida", name: "Veg Steamed Maida", price: 70, veg: true },
-    { cat: "Veg", id: "veg_stm_ragi", name: "Veg Steamed Ragi", price: 80, veg: true },
-    { cat: "Veg", id: "veg_fri_maida", name: "Veg Fried Maida", price: 85, veg: true },
-    { cat: "Paneer", id: "pan_stm_maida", name: "Paneer Steamed Maida", price: 80, veg: true },
-    { cat: "Paneer", id: "pan_stm_ragi", name: "Paneer Steamed Ragi", price: 90, veg: true },
-    { cat: "Paneer", id: "pan_fri_maida", name: "Paneer Fried Maida", price: 95, veg: true },
-    { cat: "Chicken", id: "chk_stm", name: "Chicken Steamed", price: 100, veg: false },
-    { cat: "Chicken", id: "chk_fri", name: "Chicken Fried", price: 115, veg: false }
+    { cat: "Veg", id: "veg_stm_maida", name: "Veg Steamed Maida (Full)", price: 70, veg: true },
+    { cat: "Veg", id: "veg_stm_maida_half", name: "Veg Steamed Maida (Half)", price: 35, veg: true },
+    { cat: "Veg", id: "veg_stm_ragi", name: "Veg Steamed Ragi (Full)", price: 80, veg: true },
+    { cat: "Veg", id: "veg_stm_ragi_half", name: "Veg Steamed Ragi (Half)", price: 40, veg: true },
+    { cat: "Veg", id: "veg_fri_maida", name: "Veg Fried Maida (Full)", price: 85, veg: true },
+    { cat: "Veg", id: "veg_fri_maida_half", name: "Veg Fried Maida (Half)", price: 43, veg: true },
+    { cat: "Paneer", id: "pan_stm_maida", name: "Paneer Steamed Maida (Full)", price: 80, veg: true },
+    { cat: "Paneer", id: "pan_stm_maida_half", name: "Paneer Steamed Maida (Half)", price: 40, veg: true },
+    { cat: "Paneer", id: "pan_stm_ragi", name: "Paneer Steamed Ragi (Full)", price: 90, veg: true },
+    { cat: "Paneer", id: "pan_stm_ragi_half", name: "Paneer Steamed Ragi (Half)", price: 45, veg: true },
+    { cat: "Paneer", id: "pan_fri_maida", name: "Paneer Fried Maida (Full)", price: 95, veg: true },
+    { cat: "Paneer", id: "pan_fri_maida_half", name: "Paneer Fried Maida (Half)", price: 48, veg: true },
+    { cat: "Chicken", id: "chk_stm", name: "Chicken Steamed (Full)", price: 100, veg: false },
+    { cat: "Chicken", id: "chk_stm_half", name: "Chicken Steamed (Half)", price: 50, veg: false },
+    { cat: "Chicken", id: "chk_fri", name: "Chicken Fried (Full)", price: 115, veg: false },
+    { cat: "Chicken", id: "chk_fri_half", name: "Chicken Fried (Half)", price: 58, veg: false }
   ];
 
   const PARCEL_CHARGE_PER_PLATE = 5;
@@ -810,7 +782,7 @@
         ${MENU.filter(i => i.cat === cat).map(i => {
           const entry = cart[i.id] || { dine: 0, parcel: 0 };
           const hasQty = (entry.dine + entry.parcel) > 0;
-          const delay = (delayIdx++ * 45) + "ms";
+          const delay = (delayIdx++ * 35) + "ms";
           return `
           <div class="item-card glass ${hasQty ? 'has-qty' : ''}" id="card_${i.id}" style="animation-delay:${delay}">
             <div class="item-head">
@@ -1216,10 +1188,10 @@
       <div class="card glass">
         <div style="font-weight:800;font-size:1.1rem;color:var(--gold-light);">${label}</div>
         <div class="report-grid">
+          <div class="report-mini cash-card"><small>💵 Total Cash</small><strong>₹${cashSales}</strong></div>
+          <div class="report-mini upi-card"><small>📱 Total UPI / GPay</small><strong>₹${upiSales}</strong></div>
           <div class="report-mini"><small>Total Sales</small><strong>₹${totalSales}</strong></div>
           <div class="report-mini"><small>Expenses</small><strong style="color:var(--red);">₹${totalExp}</strong></div>
-          <div class="report-mini"><small>💵 Cash</small><strong>₹${cashSales}</strong></div>
-          <div class="report-mini"><small>📱 UPI</small><strong>₹${upiSales}</strong></div>
           <div class="report-mini"><small>Orders</small><strong>${orders.length}</strong></div>
           <div class="report-mini ${profit >= 0 ? 'profit' : 'loss'}"><small>Net Profit</small><strong>₹${profit}</strong></div>
         </div>
@@ -1250,12 +1222,12 @@
 
     doc.line(14, 30, 196, 30);
     doc.setFontSize(12);
-    doc.text(`Total Orders : ${r.ordersCount}`, 14, 40);
-    doc.text(`Total Sales  : Rs. ${r.totalSales}`, 14, 48);
-    doc.text(`Cash Sales   : Rs. ${r.cashSales}`, 14, 56);
-    doc.text(`UPI Sales    : Rs. ${r.upiSales}`, 14, 64);
-    doc.text(`Expenses     : Rs. ${r.totalExp}`, 14, 72);
-    doc.text(`Net Profit   : Rs. ${r.profit}`, 14, 80);
+    doc.text(`Total Orders     : ${r.ordersCount}`, 14, 40);
+    doc.text(`Total Sales      : Rs. ${r.totalSales}`, 14, 48);
+    doc.text(`Total Cash Sales : Rs. ${r.cashSales}`, 14, 56);
+    doc.text(`Total UPI/GPay   : Rs. ${r.upiSales}`, 14, 64);
+    doc.text(`Expenses         : Rs. ${r.totalExp}`, 14, 72);
+    doc.text(`Net Profit       : Rs. ${r.profit}`, 14, 80);
 
     doc.line(14, 86, 196, 86);
     doc.setFontSize(13);
