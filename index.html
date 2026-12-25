@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mom's MoMo — Royal Gold POS</title>
+  <title>Mom's MoMo — Animated Royal Gold POS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,15 +15,15 @@
       --gold-bright: #ffe28a;
       --gold-dark: #c5962c;
       --gold-light: #fff8e6;
-      --gold-glow: rgba(245, 208, 97, 0.55);
-      --gold-glow-soft: rgba(245, 208, 97, 0.25);
+      --gold-glow: rgba(245, 208, 97, 0.58);
+      --gold-glow-soft: rgba(245, 208, 97, 0.28);
       --ivory: #fdf8ec;
       --ivory-muted: rgba(253, 248, 236, 0.82);
-      --obsidian: #070708;
-      --glass-bg: rgba(24, 21, 14, 0.78);
-      --glass-border: rgba(245, 208, 97, 0.58);
+      --obsidian: #060607;
+      --glass-bg: rgba(20, 17, 11, 0.72);
+      --glass-border: rgba(245, 208, 97, 0.55);
       --glass-highlight: inset 0 1px 0 0 rgba(255, 248, 220, 0.45), inset 0 -1px 0 0 rgba(245, 208, 97, 0.16);
-      --glass-shadow: 0 14px 38px -8px rgba(0, 0, 0, 0.8), 0 0 18px rgba(245, 208, 97, 0.18);
+      --glass-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.85), 0 0 20px rgba(245, 208, 97, 0.18);
       --red: #f87171;
       --blue: #60a5fa;
       --green: #4ade80;
@@ -42,7 +42,7 @@
     body {
       margin: 0;
       color: var(--ivory);
-      padding-bottom: 300px;
+      padding-bottom: 305px;
       min-height: 100vh;
       background: var(--obsidian);
       overflow-x: hidden;
@@ -54,37 +54,60 @@
       margin: 0 auto;
     }
 
-    /* Bright Radiant Ambient Background */
+    /* LIVE LIQUID-GOLD WALLPAPER BACKGROUND */
     .ambient-bg {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 10%, #2d2310 0%, #0d0b07 52%, #050506 100%);
+      background:
+        radial-gradient(circle at 18% 12%, #3b2d12 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, #2b210e 0%, transparent 48%),
+        linear-gradient(125deg, #090806 0%, #141008 40%, #070605 70%, #171209 100%);
+      background-size: 200% 200%;
+      animation: bgShift 18s ease-in-out infinite alternate;
     }
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 50% 100%; }
+    }
+
     .orb {
       position: absolute;
       border-radius: 50%;
       filter: blur(85px);
       opacity: 0.48;
-      animation: float 14s ease-in-out infinite alternate;
+      animation: orbFloat 14s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 380px; height: 380px; background: #e6b83c; top: -100px; left: -60px; }
-    .orb-2 { width: 350px; height: 350px; background: #f5d061; bottom: 40px; right: -90px; animation-delay: -5s; opacity: 0.36; }
-    .orb-3 { width: 300px; height: 300px; background: #fff4cc; top: 42%; left: 32%; animation-delay: -9s; opacity: 0.16; }
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, 34px) scale(1.12); }
+    .orb-1 { width: 420px; height: 420px; background: radial-gradient(circle, #ffd966, #b88924); top: -120px; left: -80px; }
+    .orb-2 { width: 380px; height: 380px; background: radial-gradient(circle, #f5d061, #8a6518); bottom: 20px; right: -100px; animation-delay: -5s; opacity: 0.38; }
+    .orb-3 { width: 320px; height: 320px; background: radial-gradient(circle, #fff3c4, #c5962c); top: 40%; left: 30%; animation-delay: -9s; opacity: 0.18; }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(35px, -25px) scale(1.12) rotate(12deg); }
+      100% { transform: translate(-20px, 40px) scale(1.06) rotate(-8deg); }
     }
 
+    /* Floating Gold Particles Canvas */
+    #goldParticles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Glass Cards with Luminous Glow */
     .glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
       border: 1.5px solid var(--glass-border);
       box-shadow: var(--glass-shadow), var(--glass-highlight);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
+    /* Header */
     header {
       margin: 14px 14px 0;
       padding: 16px 20px;
@@ -96,17 +119,21 @@
     .header-top { display: flex; justify-content: space-between; align-items: center; }
     .brand { display: flex; align-items: center; gap: 14px; }
     .logo-badge {
-      width: 58px; height: 58px;
+      width: 60px; height: 60px;
       background: #fff;
       border: 2px solid var(--gold);
-      box-shadow: 0 0 18px var(--gold-glow);
       border-radius: 50%;
       overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
+      animation: logoPulse 3.5s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(245, 208, 97, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 28px rgba(245, 208, 97, 0.85); transform: scale(1.04); }
     }
     .logo-badge img { width: 100%; height: 100%; object-fit: cover; }
-    .brand h1 { margin: 0; font-size: 1.48rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 0 12px var(--gold-glow-soft); letter-spacing: -0.3px; }
+    .brand h1 { margin: 0; font-size: 1.48rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 0 14px var(--gold-glow-soft); letter-spacing: -0.3px; }
     .brand small { font-size: 0.84rem; color: var(--gold-bright); font-weight: 600; display: block; }
 
     .status {
@@ -116,18 +143,43 @@
       color: #dcfce7;
       padding: 8px 16px; border-radius: 99px;
       display: flex; align-items: center; gap: 7px;
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
+      box-shadow: 0 0 16px rgba(74, 222, 128, 0.35);
     }
-    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: dotBlink 1.8s infinite; }
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
     .status.offline { background: rgba(245, 208, 97, 0.2); color: var(--gold); border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow-soft); }
     .status.offline .status-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 
+    /* Stats */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 14px 14px 0; }
     .stat-card { padding: 16px 10px; border-radius: 20px; text-align: center; }
     .stat-card small { color: var(--ivory-muted); font-size: 0.72rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.6px; }
     .stat-card strong { font-size: 1.48rem; font-weight: 800; color: #fff; display: block; margin-top: 4px; }
-    .stat-card.accent strong { color: var(--gold-bright); text-shadow: 0 0 18px var(--gold-glow); }
+    .stat-card.accent strong { color: var(--gold-bright); text-shadow: 0 0 20px var(--gold-glow); }
 
+    /* Shimmer Animation for Primary Gold Buttons */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-btn::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 65%; height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.52) 50%, transparent 80%);
+      animation: shimmerSweep 3.4s infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    /* Tabs */
     .tabs-wrap { padding: 14px 14px 6px; }
     .tabs {
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -137,13 +189,16 @@
       padding: 14px 6px; border: none; background: transparent;
       color: var(--ivory-muted); border-radius: 14px;
       font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      transition: all 0.25s ease;
     }
+    .tab:active { transform: scale(0.94); }
     .tab.active {
       background: linear-gradient(135deg, #fff1b8, #d4a333);
       color: #14110a;
-      box-shadow: 0 0 22px var(--gold-glow);
+      box-shadow: 0 0 24px var(--gold-glow);
     }
 
+    /* Customer Card */
     .cust-card { margin: 10px 14px 6px; padding: 14px 16px; border-radius: 20px; }
     .cust-title {
       font-size: 0.82rem; font-weight: 800; color: var(--gold-bright);
@@ -154,13 +209,15 @@
     .cust-inp {
       width: 100%; padding: 12px 14px; border-radius: 12px;
       border: 1.5px solid rgba(245, 208, 97, 0.42);
-      background: rgba(0, 0, 0, 0.46); color: #fff;
+      background: rgba(0, 0, 0, 0.48); color: #fff;
       font-size: 0.95rem; font-weight: 600; outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .cust-inp:focus { border-color: var(--gold-bright); box-shadow: 0 0 14px var(--gold-glow-soft); }
+    .cust-inp:focus { border-color: var(--gold-bright); box-shadow: 0 0 16px var(--gold-glow-soft); }
     .cust-inp::placeholder { color: rgba(253, 248, 236, 0.5); }
     .cust-inp.full { grid-column: span 2; }
 
+    /* Filters */
     .filters { display: flex; gap: 10px; padding: 10px 14px 6px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .pill {
@@ -169,10 +226,12 @@
       border: 1.5px solid rgba(245, 208, 97, 0.35);
       color: var(--ivory-muted); font-size: 0.9rem; font-weight: 700;
       white-space: nowrap; cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .pill:active { transform: scale(0.92); }
     .pill.active {
       background: var(--gold-light); border-color: var(--gold-light); color: #14110a;
-      box-shadow: 0 0 18px var(--gold-glow);
+      box-shadow: 0 0 20px var(--gold-glow);
     }
 
     .edit-banner {
@@ -180,21 +239,31 @@
       background: rgba(245, 208, 97, 0.22); border: 1.5px solid var(--gold);
       color: var(--gold-light); font-size: 0.92rem; font-weight: 700;
       display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 0 16px var(--gold-glow-soft);
+      box-shadow: 0 0 18px var(--gold-glow-soft);
     }
     .edit-banner button {
       background: var(--gold); color: #14110a; border: none;
       border-radius: 9px; padding: 7px 14px; font-size: 0.85rem; font-weight: 800; cursor: pointer;
     }
 
+    /* Menu Cards with Slide-In Animation */
     .section-title { font-size: 0.88rem; font-weight: 800; color: var(--gold-bright); margin: 18px 16px 10px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 10px var(--gold-glow-soft); }
     .menu-list { display: flex; flex-direction: column; gap: 14px; padding: 0 14px; }
 
-    .item-card { border-radius: 22px; padding: 18px; }
+    .item-card {
+      border-radius: 22px; padding: 18px;
+      animation: cardSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes cardSlideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .item-card.has-qty {
       border-color: var(--gold-bright);
-      box-shadow: 0 0 28px rgba(245, 208, 97, 0.42), var(--glass-highlight);
+      box-shadow: 0 0 30px rgba(245, 208, 97, 0.48), var(--glass-highlight);
+      transform: scale(1.01);
     }
+
     .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .item-name-wrap { display: flex; align-items: center; gap: 11px; }
     .diet-dot { width: 18px; height: 18px; border-radius: 5px; border: 2px solid #4ade80; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -209,7 +278,7 @@
     }
 
     .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .qty-box { border-radius: 16px; padding: 12px 10px; }
+    .qty-box { border-radius: 16px; padding: 12px 10px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .qty-box.dine {
       background: linear-gradient(145deg, #fffaf0 0%, #f0e3c3 100%);
       border: 1.5px solid #fff;
@@ -226,13 +295,23 @@
     .qty-ctrl { display: flex; align-items: center; justify-content: space-between; border-radius: 12px; padding: 4px; }
     .qty-box.dine .qty-ctrl { background: rgba(20, 17, 10, 0.09); }
     .qty-box.parcel .qty-ctrl { background: rgba(0, 0, 0, 0.42); }
-    .qty-btn { width: 48px; height: 48px; border: none; font-size: 1.5rem; font-weight: 800; border-radius: 11px; cursor: pointer; }
-    .qty-btn:active { transform: scale(0.92); }
+    .qty-btn {
+      width: 48px; height: 48px; border: none; font-size: 1.5rem; font-weight: 800;
+      border-radius: 11px; cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .qty-btn:active { transform: scale(0.84); }
     .qty-box.dine .qty-btn { background: #1e1b14; color: var(--gold-light); }
     .qty-box.parcel .qty-btn { background: linear-gradient(135deg, #fff1b8, #d4a333); color: #14110a; box-shadow: 0 0 12px var(--gold-glow); }
-    .qty-val { font-weight: 800; font-size: 1.3rem; min-width: 32px; text-align: center; }
+    .qty-val { font-weight: 800; font-size: 1.3rem; min-width: 32px; text-align: center; display: inline-block; }
     .qty-box.dine .qty-val { color: #14110a; }
     .qty-box.parcel .qty-val { color: #fff; }
+    .pop { animation: qtyPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes qtyPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
 
     /* Bottom Bar */
     .bottom-bar-wrap { position: fixed; bottom: 10px; left: 0; right: 0; padding: 0 12px; z-index: 30; }
@@ -244,14 +323,12 @@
       -webkit-backdrop-filter: blur(28px);
       padding: 12px 14px 14px; border-radius: 24px;
       border: 2px solid var(--gold);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 26px rgba(245, 208, 97, 0.35), var(--glass-highlight);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 208, 97, 0.35), var(--glass-highlight);
     }
     .calc-box {
       background: rgba(255, 255, 255, 0.06);
       border: 1.5px solid rgba(245, 208, 97, 0.42);
-      border-radius: 16px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      border-radius: 16px; padding: 10px 12px; margin-bottom: 10px;
     }
     .calc-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: center; }
     .calc-inp {
@@ -276,12 +353,14 @@
       padding: 6px 12px; border-radius: 9px; border: 1.5px solid rgba(245, 208, 97, 0.45);
       background: rgba(245, 208, 97, 0.16); color: var(--gold-light);
       font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease;
     }
+    .q-btn:active { transform: scale(0.9); background: var(--gold); color: #14110a; }
     .print-toggle { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 700; color: var(--gold-light); }
     .pt-btn {
       padding: 6px 14px; border-radius: 9px; border: 1.5px solid rgba(245, 208, 97, 0.45);
       background: rgba(255, 255, 255, 0.06); color: var(--ivory-muted);
-      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: all 0.2s ease;
     }
     .pt-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); box-shadow: 0 0 14px var(--gold-glow); }
 
@@ -289,23 +368,32 @@
     .pay-btn {
       padding: 10px; border-radius: 12px; border: 1.5px solid rgba(245, 208, 97, 0.35);
       background: rgba(255, 255, 255, 0.06); color: var(--ivory-muted);
-      font-size: 0.95rem; font-weight: 800; cursor: pointer;
+      font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: all 0.22s ease;
     }
+    .pay-btn:active { transform: scale(0.95); }
     .pay-btn.active { background: var(--gold-light); color: #14110a; border-color: var(--gold-light); box-shadow: 0 0 18px var(--gold-glow); }
     .pay-btn.upi.active { background: rgba(96, 165, 250, 0.35); color: #fff; border-color: var(--blue); box-shadow: 0 0 16px rgba(96, 165, 250, 0.4); }
 
     .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .total-box small { display: block; font-size: 0.82rem; color: var(--ivory-muted); font-weight: 600; }
-    .total-box strong { font-size: 1.65rem; font-weight: 800; color: var(--gold-bright); text-shadow: 0 0 18px var(--gold-glow); }
+    .total-box strong { font-size: 1.65rem; font-weight: 800; color: var(--gold-bright); text-shadow: 0 0 18px var(--gold-glow); display: inline-block; }
     .save-btn {
       background: linear-gradient(135deg, #fff1b8, #d4a333);
       color: #14110a; border: none;
       padding: 14px 28px; border-radius: 14px; font-size: 1.05rem; font-weight: 800;
-      cursor: pointer; box-shadow: 0 0 24px var(--gold-glow);
+      cursor: pointer; box-shadow: 0 0 26px var(--gold-glow);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    .save-btn:active:not(:disabled) { transform: scale(0.93); }
     .save-btn:disabled { background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.4); box-shadow: none; }
+    .save-btn:disabled::after { display: none; }
 
-    .panel { padding: 10px 14px 32px; }
+    /* Panels */
+    .panel { padding: 10px 14px 32px; animation: fadeInPanel 0.3s ease; }
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .card { border-radius: 22px; padding: 18px; margin-bottom: 14px; }
     .order-top {
       display: flex; justify-content: space-between; align-items: center;
@@ -316,8 +404,7 @@
       font-size: 0.9rem; color: var(--gold-light);
       background: rgba(245, 208, 97, 0.14);
       border: 1px solid rgba(245, 208, 97, 0.35);
-      padding: 8px 12px; border-radius: 10px; margin-bottom: 10px;
-      line-height: 1.5;
+      padding: 8px 12px; border-radius: 10px; margin-bottom: 10px; line-height: 1.5;
     }
     .cust-meta a { color: var(--gold-bright); text-decoration: none; font-weight: 800; }
 
@@ -341,8 +428,9 @@
     .action-row { display: flex; gap: 8px; margin-top: 12px; }
     .act-btn {
       flex: 1; padding: 11px 6px; border: 1.5px solid rgba(245, 208, 97, 0.38); border-radius: 12px;
-      font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      font-size: 0.88rem; font-weight: 800; cursor: pointer; transition: transform 0.14s ease;
     }
+    .act-btn:active { transform: scale(0.93); }
     .act-btn.edit { background: rgba(255, 248, 230, 0.18); color: var(--gold-light); }
     .act-btn.print { background: rgba(245, 208, 97, 0.26); color: var(--gold-bright); }
     .act-btn.del { background: rgba(239, 68, 68, 0.24); color: #fecaca; border-color: rgba(239, 68, 68, 0.42); }
@@ -396,14 +484,8 @@
         margin: 0;
       }
       html { font-size: 12px !important; }
-      body {
-        padding: 0 !important;
-        margin: 0 !important;
-        background: #fff !important;
-      }
-      body > *:not(#printReceipt) {
-        display: none !important;
-      }
+      body { padding: 0 !important; margin: 0 !important; background: #fff !important; }
+      body > *:not(#printReceipt) { display: none !important; }
       #printReceipt {
         display: block !important;
         width: 72mm;
@@ -414,8 +496,8 @@
         font-size: 12px;
       }
       .pr-center { text-align: center; }
-      .pr-logo-img { width: 58mm; max-width: 150px; height: auto; display: block; margin: 0 auto 4px; }
-      .pr-title { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+      .pr-logo-img { width: 42mm; max-width: 120px; height: auto; display: block; margin: 0 auto 4px; }
+      .pr-title { font-size: 17px; font-weight: 800; letter-spacing: 0.8px; color: #000; margin: 2px 0; }
       .pr-sub { font-size: 10px; margin-bottom: 6px; }
       .pr-line { border-top: 1px dashed #000; margin: 6px 0; }
       .pr-row { display: flex; justify-content: space-between; margin: 3px 0; }
@@ -430,13 +512,14 @@
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
 </div>
+<canvas id="goldParticles"></canvas>
 
 <div class="app-wrap">
   <header class="glass">
     <div class="header-top">
       <div class="brand">
         <div class="logo-badge">
-          <img src="logo.png" alt="Mom's MoMo Logo" onerror="this.style.display='none'; this.parentElement.innerText='🥟';" />
+          <img src="https://sudarsen-k-r.github.io/Billing/logo.png" alt="Mom's MoMo Logo" onerror="this.style.display='none'; this.parentElement.innerText='🥟';" />
         </div>
         <div>
           <h1>Mom's MoMo</h1>
@@ -455,7 +538,7 @@
 
   <div class="tabs-wrap">
     <div class="tabs glass">
-      <button class="tab active" id="tabBilling" onclick="switchView('billing')">🧾 Bill</button>
+      <button class="tab active shimmer-btn" id="tabBilling" onclick="switchView('billing')">🧾 Bill</button>
       <button class="tab" id="tabHistory" onclick="switchView('history')">🕒 History</button>
       <button class="tab" id="tabExpenses" onclick="switchView('expenses')">💸 Expense</button>
       <button class="tab" id="tabReports" onclick="switchView('reports')">📊 Reports</button>
@@ -511,7 +594,7 @@
           <option value="UPI">📱 UPI</option>
         </select>
       </div>
-      <button class="primary-btn" onclick="addExpense()">+ Save Expense</button>
+      <button class="primary-btn shimmer-btn" onclick="addExpense()">+ Save Expense</button>
     </div>
     <div id="expenseList"></div>
   </div>
@@ -523,7 +606,7 @@
       <button class="pill" onclick="setReportPeriod('weekly', this)">Weekly</button>
       <button class="pill" onclick="setReportPeriod('monthly', this)">Monthly</button>
     </div>
-    <button class="pdf-btn" onclick="downloadPDF()">📄 Download PDF Report</button>
+    <button class="pdf-btn shimmer-btn" onclick="downloadPDF()">📄 Download PDF Report</button>
     <div id="reportContent"></div>
   </div>
 </div>
@@ -562,7 +645,7 @@
         <small id="cartSummary">0 Dine-In • 0 Parcel</small>
         <strong id="grandTotal">₹0</strong>
       </div>
-      <button class="save-btn" id="saveBtn" onclick="saveOrder()" disabled>Save Order →</button>
+      <button class="save-btn shimmer-btn" id="saveBtn" onclick="saveOrder()" disabled>Save Order →</button>
     </div>
   </div>
 </div>
@@ -571,6 +654,47 @@
 <div id="printReceipt"></div>
 
 <script>
+  // Live Floating Gold Particles Background
+  (function initParticles() {
+    const canvas = document.getElementById("goldParticles");
+    const ctx = canvas.getContext("2d");
+    let w, h, particles = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    for (let i = 0; i < 38; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.45 - 0.15,
+        alpha: Math.random() * 0.55 + 0.2
+      });
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 208, 97, ${p.alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = "rgba(245, 208, 97, 0.8)";
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
   const SUPABASE_URL = "https://xegtbimprhidxtonlxgk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_oD3bawSwszjgZP_0m6EEHQ_KENSTDh3";
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -606,6 +730,13 @@
   function saveOrdersLocal(list) { localStorage.setItem("moms_momo_orders", JSON.stringify(list)); }
   function getExpenses() { return JSON.parse(localStorage.getItem("moms_momo_expenses") || "[]"); }
   function saveExpensesLocal(list) { localStorage.setItem("moms_momo_expenses", JSON.stringify(list)); }
+
+  function popEl(el) {
+    if (!el) return;
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  }
 
   function updateStats() {
     const todayOrders = getOrders().filter(o => o.date === todayStr);
@@ -672,14 +803,16 @@
   function renderMenu() {
     const container = document.getElementById("menuContainer");
     const cats = activeFilter === "All" ? ["Veg", "Paneer", "Chicken"] : [activeFilter];
+    let delayIdx = 0;
     container.innerHTML = cats.map(cat => `
       <div class="section-title">${cat} Momos</div>
       <div class="menu-list">
         ${MENU.filter(i => i.cat === cat).map(i => {
           const entry = cart[i.id] || { dine: 0, parcel: 0 };
           const hasQty = (entry.dine + entry.parcel) > 0;
+          const delay = (delayIdx++ * 45) + "ms";
           return `
-          <div class="item-card glass ${hasQty ? 'has-qty' : ''}" id="card_${i.id}">
+          <div class="item-card glass ${hasQty ? 'has-qty' : ''}" id="card_${i.id}" style="animation-delay:${delay}">
             <div class="item-head">
               <div class="item-name-wrap">
                 <span class="diet-dot ${i.veg ? '' : 'nonveg'}"></span>
@@ -716,7 +849,9 @@
     cart[id][type] = Math.max(0, cart[id][type] + delta);
     const total = cart[id].dine + cart[id].parcel;
     if (total === 0) delete cart[id];
-    document.getElementById(`${type}_${id}`).innerText = cart[id] ? cart[id][type] : 0;
+    const valEl = document.getElementById(`${type}_${id}`);
+    valEl.innerText = cart[id] ? cart[id][type] : 0;
+    popEl(valEl);
     document.getElementById(`card_${id}`).classList.toggle("has-qty", total > 0);
     updateTotal();
   }
@@ -741,7 +876,9 @@
     const { dineCount, parcelCount, totalItems, parcelCharge, total } = calcTotals();
     const extra = parcelCharge > 0 ? ` (+₹${parcelCharge})` : "";
     document.getElementById("cartSummary").innerText = `${dineCount} Dine-In • ${parcelCount} Parcel${extra}`;
-    document.getElementById("grandTotal").innerText = `₹${total}`;
+    const gt = document.getElementById("grandTotal");
+    gt.innerText = `₹${total}`;
+    popEl(gt);
     const btn = document.getElementById("saveBtn");
     btn.disabled = totalItems === 0;
     btn.innerText = editingOrderIndex !== null ? "Update Order ✓" : "Save Order →";
@@ -762,7 +899,7 @@
     document.getElementById("custLocation").value = "";
   }
 
-    function printOrderReceipt(order) {
+  function printOrderReceipt(order) {
     const el = document.getElementById("printReceipt");
     const custBlock = (order.customer_name || order.customer_phone || order.customer_location)
       ? `<div class="pr-line"></div>
@@ -778,7 +915,6 @@
     el.innerHTML = `
       <div class="pr-center">
         <img id="printLogoImg" src="https://sudarsen-k-r.github.io/Billing/logo.png" class="pr-logo-img" alt="Mom's MoMo" onerror="this.style.display='none';" />
-
         <div class="pr-title">MOM'S MOMO</div>
         <div class="pr-sub">Delicious Steamed &amp; Fried Momos</div>
       </div>
@@ -809,7 +945,6 @@
       doPrint();
     }
   }
-
 
   async function saveOrder() {
     const { totalItems, subtotal, parcelCharge, total, orderType } = calcTotals();
@@ -1146,7 +1281,9 @@
   function switchView(view) {
     ["billing", "history", "expenses", "reports"].forEach(v => {
       document.getElementById(v + "View").classList.toggle("hidden", view !== v);
-      document.getElementById("tab" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("active", view === v);
+      const tab = document.getElementById("tab" + v.charAt(0).toUpperCase() + v.slice(1));
+      tab.classList.toggle("active", view === v);
+      tab.classList.toggle("shimmer-btn", view === v);
     });
     document.getElementById("bottomBar").classList.toggle("hidden", view !== "billing");
     if (view === "history") renderHistory();
